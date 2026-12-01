@@ -14,7 +14,7 @@
 
 **Finish with:** A risk-ranked charter covering every required area and your first three tests.
 
-[Step-by-step help for Session 04](../walkthroughs/04-allocation-test-charter.md) — smaller steps, checkpoints and troubleshooting. [Saving and asking for help](../LAB_HELP.md).
+[Step-by-step help for Session 04](../walkthroughs/04-allocation-test-charter.md) — smaller steps, checkpoints and troubleshooting. [See what a good charter looks like](../walkthroughs/04-charter-example.md) — a partly filled-in example of the template. [Saving and asking for help](../LAB_HELP.md).
 
 ## Mac / Linux / Windows
 
@@ -47,7 +47,7 @@ Create a risk-based test charter that a manual tester, an automation engineer, a
 1. List the user, goal, state before/after, and non-goals.
 2. Ask an AI tool for additional cases, then label which you keep, reject, or need clarified.
 3. Rank the top risks by harm, likelihood, and detectability.
-4. Use [the charter template](../templates/test-charter.md) to specify evidence and synthetic data needs.
+4. Use [the charter template](../templates/test-charter.md) to specify evidence and synthetic data needs. It has places for your AI suggestion labels, your first three tests and their write-ups. [Worked example](../walkthroughs/04-charter-example.md).
 5. Present the three tests you would run first and why.
 
 ## Deliverables and rubric

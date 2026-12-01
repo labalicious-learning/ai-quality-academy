@@ -10,7 +10,7 @@
 
 ## 1. Open the request and template
 
-Read [the feature request and required coverage](../labs/04-allocation-test-charter.md), then [the classroom requirements](../fixtures/allocation-requirements.md), especially R8. Copy [the charter template](../templates/test-charter.md) into local `submissions/session-04/charter.md`. Use a text editor or approved document app on any OS.
+Read [the feature request and required coverage](../labs/04-allocation-test-charter.md), then [the classroom requirements](../fixtures/allocation-requirements.md), especially R8. Copy [the charter template](../templates/test-charter.md) into local `submissions/session-04/charter.md`. Use a text editor or approved document app on any OS. Keep [the worked example](04-charter-example.md) open beside it to see what each part should look like.
 
 **Charter** means a focused plan describing what to investigate, why it matters and what evidence to gather. **Risk** means something that could cause harm. You do not have to know a formal scoring system.
 
