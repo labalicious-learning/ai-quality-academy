@@ -103,7 +103,7 @@
       const d = read(c), b = c.querySelector('.cb-badge');
       const n = ['risk', 'level', 'who', 'test', 'expected', 'evidence'].filter(k => filled(d[k])).length + (d.source ? 1 : 0);
       b.className = 'cb-badge' + (n >= 7 ? ' done' : n ? ' part' : '');
-      b.textContent = n >= 7 ? 'Done' : n ? 'In progress' : 'Not started';
+      b.textContent = n >= 7 ? 'All boxes filled' : n ? 'In progress' : 'Not started';
     });
   }
   function checklist() {
@@ -116,8 +116,8 @@
       [filled(f.inScope) && filled(f.outScope), 'In scope and out of scope are both written down'],
       [areaDone === AREAS.length, `All 7 required risk areas have a risk, a level and an expected result (${areaDone} of 7 done)`],
       [areaDone > 0 && sourced, 'Every risk says whether its expected result comes from a rule or a question'],
-      [f.aiRows.filter(r => filled(r.suggestion) && r.verdict).length >= 3, 'At least three AI suggestions are marked keep, reject or needs clarification'],
-      [f.tests.every(t => filled(t.name) && filled(t.reason) && filled(t.expected)), 'Your first three tests have a name, a reason and an expected result'],
+      [f.aiRows.filter(r => filled(r.suggestion) && r.verdict).length >= 1, 'AI (or partner) suggestions are marked keep, reject or needs clarification, with a reason'],
+      [f.tests.every(t => ['name', 'reason', 'rule', 'setup', 'steps', 'expected', 'evidence', 'how'].every(k => filled(t[k]))), 'Your first three tests are fully written up: name, reason, rule or question, setup, steps, expected result, evidence and how to run it'],
       [filled(f.decisions), 'Open decisions and who makes them are listed']
     ];
     document.getElementById('cb-checklist').innerHTML = '';
