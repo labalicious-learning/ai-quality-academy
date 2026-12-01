@@ -28,7 +28,7 @@ Jump to a letter: [0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E
 | **Agent (AI agent)** | An AI tool that can take actions, such as reading files or running commands, not only chat. | An apprentice with tools. You still check the work. | 02 |
 | **AGENTS.md** | A file in the course folder that gives the AI helper its instructions and limits. | Site rules posted at the gate. | 02 |
 | **AI client** | The program you type into that talks to an AI model, such as Codex or OpenCode. | The truck cab and dashboard you drive from. | 00 |
-| **AIQAA (Labalicious Certified AIQAA)** | The course's skills certification. Jared awards it after reviewing your product, its history and your GitHub practice. AIQAA stands for AI Quality Assurance Analyst. | A license given after an inspector reviews your actual work. | 00 |
+| **AIQAA (Labalicious Certified AIQAA)** | The course's skills certification. Jared awards it after reviewing your product, its history and your GitHub practice. AIQAA stands for AI Quality Assurance Analyst. | Like a manufacturer's installer certification: one company reviewed your work. It is not a state license. | 00 |
 | **AIQAA-1.0** | The version name of the certification standard your project is judged against. | The code edition the inspection is based on. | 04 |
 | **AL-01** | The ID of the one sample allocation (reserved spot) in the practice app. | A lot number. | 00 |
 | **Alias** | A made-up name you use in public course work instead of your real name. |   | 00 |

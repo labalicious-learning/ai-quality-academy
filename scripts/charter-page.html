@@ -58,6 +58,7 @@
 
 <form id="cb-form" class="cb-form" autocomplete="off" hidden>
 <p id="cb-status" class="cb-status" role="status" aria-live="polite">Your work saves in this browser as you type. Nothing is uploaded.</p>
+<p class="cb-hint cb-backup"><b>Important:</b> your draft lives only in <i>this</i> browser on <i>this</i> computer. It will not follow you to another device, and clearing your browser history erases it. Press <b>Download charter.md</b> at the bottom whenever you stop working, as your backup.</p>
 
 <!-- ============ PART 1 ============ -->
 <section class="cb-panel">
@@ -243,7 +244,7 @@
 
 <div class="cb-field">
   <span class="cb-label">AI suggestions you reviewed</span>
-  <p class="cb-hint">For each idea the AI gave you: keep it, reject it, or ask about it.</p>
+  <p class="cb-hint">For each idea the AI gave you: keep it, reject it, or ask about it. No AI access? Have a partner challenge your list instead, and say so.</p>
   <details class="cb-info"><summary>What goes here?</summary>
     <p><b>Keep:</b> a real risk. <b>Reject:</b> wrong, or invents a rule. <b>Needs clarification:</b> a good idea, but it depends on something nobody has decided yet.</p>
     <p><b>Lab 04 examples:</b> "Test a double click" → Keep. "Refunds are blocked after 48 hours" → Reject: made-up rule. "What if the deposit is reversed after reserving?" → Needs clarification.</p>
@@ -278,6 +279,7 @@
 <details class="cb-info" open><summary>Why only three?</summary>
   <p>You never have time to check everything. A good tester picks the checks that protect people the most, and does those first. A roofer checks the flashing around the chimney before admiring the shingles.</p>
   <p>Pick from your <b>High</b> risks. Explain the order. Then write each test so someone else could do it without calling you.</p>
+  <p><b>Tip:</b> start with just one risk card and one test, then ask your instructor or a classmate to look at it before you do the rest. Fixing the pattern early saves rework.</p>
 </details>
 <div id="cb-tests"></div>
 <template id="cb-test-tpl">
@@ -312,6 +314,7 @@
 <!-- ============ PART 5 ============ -->
 <section class="cb-panel cb-finish">
 <h2><span class="cb-step">5</span> Check and save</h2>
+<p class="cb-hint">This list only checks that boxes are filled in. It cannot tell whether your answers are right. Your instructor reviews that.</p>
 <ul id="cb-checklist" class="cb-checklist"></ul>
 <div class="cb-actions">
   <button type="button" class="cb-btn" id="cb-download">Download charter.md</button>
