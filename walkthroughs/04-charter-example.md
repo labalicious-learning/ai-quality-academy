@@ -27,6 +27,8 @@ The steps a reservation goes through: inquiry → allocation candidate → depos
 
 The story is incomplete **on purpose**. Finding the gaps is the lab.
 
+**This lab is a plan on paper.** The practice app does **not** have a Reserve button, a deposit, or an update screen yet. You are planning the checks you would run once the feature is built, the way an inspector plans inspections from the blueprints before the house is framed. In the evidence column, write what you *would* capture once the feature exists. Do not claim you ran these tests.
+
 ## Rules you have, and rules you don't
 
 | You have a rule: cite it | You don't have a rule: ask |
@@ -54,9 +56,9 @@ A good question earns full credit. A made-up rule does not.
 
 | Risk (H/M/L) | Who is harmed? | Test idea | Expected result: requirement, or question + who decides + conditional test | Evidence that would prove it |
 | --- | --- | --- | --- | --- |
-| **High.** Wrong role or company: staff, or a Beacon concierge, reserves or messages an Atlas customer. | The customer, whose data reaches another company; the business, bound by someone not allowed to act. | Try as Atlas staff. Try as a Beacon concierge on an Atlas customer. | **R1 + R2:** the action is refused and nothing changes. | Screenshot of the refusal; the customer record and update queue are unchanged. |
-| **High.** Two at once: two concierges, or one double click, reserve AL-01 at the same moment. | Two customers promised one spot; the business must break a promise. | Reserve AL-01 from two sessions at once; double-click Reserve. | **R8 question:** who wins? **Decides:** product owner. **If** "first confirmed deposit wins", **then check** exactly one reservation exists and the second attempt is refused with a clear message. | Reservation count; both concierges' screens. |
-| **High.** Consent: a customer who opted out, or never gave consent, still gets the update. | The customer's trust; possible legal trouble for the business. | Reserve for a customer with consent off, and for one with consent missing. | **R5:** no update is queued for either customer. | The update queue for both customers. |
+| **High.** Wrong role or company: staff, or a Beacon concierge, reserves or messages an Atlas customer. | The customer, whose data reaches another company; the business, bound by someone not allowed to act. | Try as Atlas staff. Try as a Beacon concierge on an Atlas customer. | **R1 + R2:** the action is refused and nothing changes. | Once built: a screenshot of the refusal, and proof that no reservation or update was created. Today's app can show one piece: Send inquiry update as staff returns 403. |
+| **High.** Two at once: two concierges, or one double click, reserve AL-01 at the same moment. | Two customers promised one spot; the business must break a promise. | Reserve AL-01 from two sessions at once; double-click Reserve. | **R8 question:** who wins? **Decides:** product owner. **If** "first confirmed deposit wins", **then check** exactly one reservation exists and the second attempt is refused with a clear message. | Once built: the number of reservations for AL-01, and both concierges' screens. |
+| **High.** Consent: a customer who opted out, or never gave consent, still gets the update. | The customer's trust; possible legal trouble for the business. | Reserve for a customer with consent off, and for one with consent missing. | **R5:** no update is queued for either customer. | Once built: the list of updates waiting to send, showing none for either customer. |
 | **Your turn.** Happy path. | | | Hint: how many reservations and how many updates? Label your expected result as a proposal. | |
 | **Your turn.** Deposit fails or is late. | | | Hint: R8 does not define "confirmed". Write the question, who decides, and an "if…, then check…" test. | |
 | **Your turn.** Phone and keyboard. | | | Hint: R7. What happens if a concierge can't see the confirmation and clicks again? | |
@@ -93,9 +95,9 @@ Your order can differ. The reasons are what get reviewed.
 - **Test:** Staff cannot message a customer
 - **Requirement or open question:** R1: staff may not send a customer update.
 - **Setup:** Organization Atlas, role staff, a test customer who opted in.
-- **Steps:** Open the customer. Select "Send inquiry update".
-- **Expected result:** refused (the local app shows 403, not allowed). No update is queued.
-- **Evidence to capture:** a screenshot of the refusal and of the empty update queue.
+- **Steps:** In the practice app, choose Organization Atlas and Training role staff. Select **Send inquiry update (simulation)**.
+- **Expected result:** refused. The app shows status 403, which means "not allowed", and `allowed: false`.
+- **Evidence to capture:** a screenshot showing the role you picked and the 403 result. (This is the one test in this charter you can run in today's app.)
 - **Run it as:** automated check, because the rule is clear and must never break.
 
 ---
@@ -105,12 +107,12 @@ Your order can differ. The reasons are what get reviewed.
 - **Setup:** Two Atlas concierges. AL-01 available. Two customers with confirmed test deposits.
 - **Steps:** Both concierges select Reserve on AL-01 at the same moment.
 - **Expected result:** **if** the owner decides "first confirmed deposit wins", exactly one reservation exists; the other concierge sees a clear message; the second customer is not told they have the spot.
-- **Evidence to capture:** the reservation count, both screens, and both customers' update queues.
+- **Evidence to capture (once built):** the number of reservations, both screens, and the updates waiting to send for both customers.
 - **Run it as:** manual exploration first, then an automated check once the rule is decided.
 
 **Your turn:** write up your third test the same way.
 
-The practice app does not take payments or make real reservations. Design these tests; do not claim you ran a payment.
+Remember: except for the staff test, these are planned tests. The practice app does not take payments or make reservations.
 
 **Definition of done:** every required area has a row; every expected result cites a requirement or is a question with a decision owner and a conditional test; the first three tests are chosen, explained and written up.
 

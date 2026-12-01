@@ -10,7 +10,7 @@
 
 ## Quick start
 
-**First action:** Read the feature request and R8, then copy the charter template.
+**First action:** Read the feature request and R8, then open the [charter builder](https://learn.labalicious.com/charter-builder.html). It walks you through every part of the charter, with a plain-language explanation and example for each box. Prefer a plain file? Copy [the charter template](../templates/test-charter.md) instead.
 
 **Finish with:** A risk-ranked charter covering every required area and your first three tests.
 
