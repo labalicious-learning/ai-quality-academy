@@ -1,0 +1,324 @@
+<link rel="stylesheet" href="assets/charter.css">
+<p class="cb-crumbs"><a href="labs/04-allocation-test-charter.html">← Lab 04</a><a href="walkthroughs/04-charter-example.html">Worked example</a><a href="GLOSSARY.html">Glossary</a></p>
+<h1>Lab 04 · Build your test charter</h1>
+<p class="cb-lead">Fill in your charter one box at a time. Every box has a <span class="cb-i-demo" aria-hidden="true">i</span> <b>What goes here?</b> button that explains the box in plain words, with an everyday example and a Lab 04 example.</p>
+
+<aside class="cb-callout cb-callout-teal">
+  <h2>New to this? Start here</h2>
+  <p>A <b>test charter</b> is a short plan for checking something <i>before</i> real people rely on it.</p>
+  <p><b>Think of a pre-job walkthrough.</b> Before a remodel, a good contractor walks the house. They note what could go wrong (a soft spot in the subfloor, wiring that is not to code), who would get hurt or lose money, what they will check first, and what the homeowner still has to decide. They write it down so the whole crew works from the same plan.</p>
+  <p>That is exactly what you are doing here, for a piece of software instead of a house.</p>
+</aside>
+
+<section class="cb-panel" aria-labelledby="cb-story-h">
+  <h2 id="cb-story-h">The job you are walking through</h2>
+  <blockquote class="cb-story">"A concierge can reserve an allocation after confirming a deposit, and the customer receives an update."</blockquote>
+  <div class="cb-words">
+    <div><b>Allocation</b><span>A reserved spot at a fictional event. <b>AL-01</b> is one spot's ID number, like a lot number on a plat map.</span></div>
+    <div><b>Concierge</b><span>The person who deals with customers. Allowed to message them.</span></div>
+    <div><b>Staff</b><span>An internal helper. <i>Not</i> allowed to message customers.</span></div>
+    <div><b>Deposit</b><span>Money paid up front to hold the spot, like a deposit to put a job on the schedule.</span></div>
+    <div><b>Atlas / Beacon</b><span>Two separate companies using the same app. Like two contractors renting space in one shop: neither should see the other's customer files.</span></div>
+  </div>
+
+  <h3>The steps a reservation goes through</h3>
+  <figure class="cb-figure">
+    <svg viewBox="0 0 860 210" role="img" aria-labelledby="flow-t flow-d">
+      <title id="flow-t">Reservation steps and where they can break</title>
+      <desc id="flow-d">Five steps in a row: inquiry, spot picked, deposit pending, reserved, customer notified. Under each step is a common way it can go wrong.</desc>
+      <g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">
+        <g fill="#e4f3eb" stroke="#126b62" stroke-width="2">
+          <rect x="10" y="20" width="140" height="56" rx="10"/><rect x="185" y="20" width="140" height="56" rx="10"/><rect x="360" y="20" width="140" height="56" rx="10"/><rect x="535" y="20" width="140" height="56" rx="10"/><rect x="710" y="20" width="140" height="56" rx="10"/>
+        </g>
+        <g fill="#18232e" font-weight="700"><text x="80" y="53">1 · Inquiry</text><text x="255" y="53">2 · Spot picked</text><text x="430" y="53">3 · Deposit pending</text><text x="605" y="53">4 · Reserved</text><text x="780" y="53">5 · Notified</text></g>
+        <g stroke="#55646d" stroke-width="2" marker-end="url(#arr)"><line x1="152" y1="48" x2="181" y2="48"/><line x1="327" y1="48" x2="356" y2="48"/><line x1="502" y1="48" x2="531" y2="48"/><line x1="677" y1="48" x2="706" y2="48"/></g>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55646d"/></marker></defs>
+        <g fill="#fbeceb" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3">
+          <rect x="10" y="100" width="140" height="92" rx="8"/><rect x="185" y="100" width="140" height="92" rx="8"/><rect x="360" y="100" width="140" height="92" rx="8"/><rect x="535" y="100" width="140" height="92" rx="8"/><rect x="710" y="100" width="140" height="92" rx="8"/>
+        </g>
+        <g fill="#7a1b15" font-size="13">
+          <text x="80" y="124">Wrong company</text><text x="80" y="143">sees the</text><text x="80" y="162">customer</text>
+          <text x="255" y="124">Two people</text><text x="255" y="143">grab the</text><text x="255" y="162">same spot</text>
+          <text x="430" y="124">Deposit fails</text><text x="430" y="143">or shows up</text><text x="430" y="162">late</text>
+          <text x="605" y="124">Concierge can't</text><text x="605" y="143">see it worked,</text><text x="605" y="162">clicks again</text>
+          <text x="780" y="124">Message goes to</text><text x="780" y="143">someone who</text><text x="780" y="162">said "no"</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Green: what is supposed to happen. Red: what could go wrong at that step. Each red box is a possible row for your risk table.</figcaption>
+  </figure>
+  <aside class="cb-callout cb-callout-amber">
+    <h3>This lab is a plan on paper</h3>
+    <p>The practice app does <b>not</b> have a Reserve button, a deposit, or an update screen yet. You are planning the checks you would run once the feature is built, the way an inspector plans inspections from the blueprints before the house is framed.</p>
+    <p>In the evidence boxes, write what you <i>would</i> capture once it exists. Do not claim you ran these tests. One piece you <i>can</i> try today: in the practice app, pick role <b>staff</b> and press <b>Send inquiry update</b>. You should be refused (403).</p>
+  </aside>
+</section>
+
+<noscript><p class="cb-callout">This builder needs JavaScript. You can still use the <a href="templates/test-charter.html">plain charter template</a> and the <a href="walkthroughs/04-charter-example.html">worked example</a>.</p></noscript>
+
+<form id="cb-form" class="cb-form" autocomplete="off" hidden>
+<p id="cb-status" class="cb-status" role="status" aria-live="polite">Your work saves in this browser as you type. Nothing is uploaded.</p>
+
+<!-- ============ PART 1 ============ -->
+<section class="cb-panel">
+<h2><span class="cb-step">1</span> Describe the job</h2>
+
+<div class="cb-field">
+  <label for="f-feature">Feature or workflow</label>
+  <p class="cb-hint">The thing you are testing, in one sentence.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>What it means:</b> Name the job. Keep it to one sentence so everyone agrees on what is being checked.</p>
+    <p><b>Everyday example:</b> "Replace the back deck stairs." Not "work on the house."</p>
+    <p><b>Lab 04 example:</b> "A concierge reserves an event spot after a deposit is confirmed, and the customer gets an update."</p>
+  </details>
+  <textarea id="f-feature" name="feature" rows="2"></textarea>
+</div>
+
+<div class="cb-field">
+  <label for="f-user">User and goal</label>
+  <p class="cb-hint">Who is using it, and what they are trying to get done.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>What it means:</b> The person doing the work in the software, and what "done" means to them.</p>
+    <p><b>Everyday example:</b> "The homeowner wants to get safely from the deck to the yard."</p>
+    <p><b>Lab 04 example:</b> "An Atlas concierge wants to lock in spot AL-01 for a customer who paid a deposit, and let the customer know."</p>
+  </details>
+  <textarea id="f-user" name="user" rows="2"></textarea>
+</div>
+
+<div class="cb-field">
+  <label for="f-why">Why this matters</label>
+  <p class="cb-hint">What a customer or the business could lose if this goes wrong.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>What it means:</b> The stakes. Money, safety, trust, privacy, a broken promise. This is what makes some checks more important than others.</p>
+    <p><b>Everyday example:</b> "If a stair tread fails, someone gets hurt and we are liable."</p>
+    <p><b>Lab 04 example:</b> "A customer could pay and get no spot, two customers could be promised one spot, or a customer could get a message they asked not to get."</p>
+  </details>
+  <textarea id="f-why" name="why" rows="3"></textarea>
+</div>
+
+<div class="cb-field">
+  <span class="cb-label" id="scope-l">In scope / out of scope</span>
+  <p class="cb-hint">What this charter covers, and what it deliberately does not.</p>
+  <details class="cb-info" open><summary>What goes here?</summary>
+    <p><b>What it means:</b> <b>In scope</b> is the work you agreed to check. <b>Out of scope</b> is work you are deliberately <i>not</i> checking this time. Writing both down stops arguments later about what you were supposed to cover.</p>
+    <p><b>Everyday example:</b> it is the same as a landscaping contract.</p>
+    <figure class="cb-figure cb-scope">
+      <svg viewBox="0 0 620 230" role="img" aria-labelledby="scope-t scope-d">
+        <title id="scope-t">In scope and out of scope, shown as a landscaping job</title>
+        <desc id="scope-d">Inside a fence labeled in scope: mow front yard, edge the walkway, trim shrubs. Outside the fence labeled out of scope: remove the oak tree, fix the sprinklers, backyard.</desc>
+        <g font-family="system-ui,sans-serif" font-size="14">
+          <rect x="10" y="30" width="330" height="185" rx="12" fill="#e4f3eb" stroke="#126b62" stroke-width="3"/>
+          <text x="26" y="22" font-weight="800" fill="#126b62">IN SCOPE · in the contract</text>
+          <g fill="#18232e"><text x="34" y="72">✓ Mow the front yard</text><text x="34" y="112">✓ Edge the walkway</text><text x="34" y="152">✓ Trim the front shrubs</text><text x="34" y="192">✓ Haul away clippings</text></g>
+          <text x="370" y="22" font-weight="800" fill="#995c22">OUT OF SCOPE · not this job</text>
+          <g fill="#faf0de" stroke="#995c22" stroke-width="1.5" stroke-dasharray="5 4"><rect x="365" y="40" width="245" height="44" rx="8"/><rect x="365" y="96" width="245" height="44" rx="8"/><rect x="365" y="152" width="245" height="44" rx="8"/></g>
+          <g fill="#5c3a12"><text x="381" y="67">✗ Remove the oak tree</text><text x="381" y="123">✗ Fix the sprinklers</text><text x="381" y="179">✗ The backyard</text></g>
+        </g>
+      </svg>
+      <figcaption>Out of scope does not mean unimportant. The sprinklers may matter a lot; they are just a different job, maybe a change order.</figcaption>
+    </figure>
+    <p><b>Lab 04 example:</b> In: who may reserve, one reservation per spot, deposit before reservation, the customer update, consent, phone and keyboard use, the record of what happened. Out: real payments, real email delivery, the wording of the message.</p>
+  </details>
+  <div class="cb-two">
+    <div><label for="f-in" class="cb-sub cb-in">In scope</label><textarea id="f-in" name="inScope" rows="4" aria-describedby="scope-l"></textarea></div>
+    <div><label for="f-out" class="cb-sub cb-out">Out of scope</label><textarea id="f-out" name="outScope" rows="4" aria-describedby="scope-l"></textarea></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section class="cb-panel">
+<h2><span class="cb-step">2</span> What could go wrong: your risk table</h2>
+<details class="cb-info" open><summary>How to fill in a risk card</summary>
+  <p>Each card is one thing that could go wrong. You need <b>at least one card for each of the seven required areas</b>; they are already listed for you. Add more if you think of them.</p>
+  <p><b>The golden rule:</b> every expected result must come from one of two places.</p>
+  <div class="cb-rule">
+    <div class="cb-rule-yes"><b>A rule exists → cite it.</b><br>R1 to R7 in the <a href="fixtures/allocation-requirements.html">requirements</a>. Like checking work against the building code.</div>
+    <div class="cb-rule-ask"><b>No rule → ask, don't guess.</b><br>R8 leaves deposits, refunds and "two at once" undecided. Write the question, who decides, and "if they decide ___, then check ___." Like asking the homeowner before you pick the tile.</div>
+  </div>
+  <p>A good question gets full credit. A made-up rule does not.</p>
+</details>
+
+<figure class="cb-figure cb-matrix">
+  <svg viewBox="0 0 520 300" role="img" aria-labelledby="mx-t mx-d">
+    <title id="mx-t">How to rate a risk: harm and likelihood</title>
+    <desc id="mx-d">A three by three grid. Across the bottom, how likely it is to happen: low, medium, high. Up the side, how bad the harm is: low, medium, high. Top right is high priority, bottom left is low priority.</desc>
+    <g font-family="system-ui,sans-serif" font-size="13">
+      <g stroke="#fff" stroke-width="3">
+        <rect x="90" y="20" width="130" height="80" fill="#faf0de"/><rect x="220" y="20" width="130" height="80" fill="#f6c9c4"/><rect x="350" y="20" width="130" height="80" fill="#ef9a91"/>
+        <rect x="90" y="100" width="130" height="80" fill="#e4f3eb"/><rect x="220" y="100" width="130" height="80" fill="#faf0de"/><rect x="350" y="100" width="130" height="80" fill="#f6c9c4"/>
+        <rect x="90" y="180" width="130" height="80" fill="#e4f3eb"/><rect x="220" y="180" width="130" height="80" fill="#e4f3eb"/><rect x="350" y="180" width="130" height="80" fill="#faf0de"/>
+      </g>
+      <g text-anchor="middle" fill="#18232e"><text x="155" y="65">Medium</text><text x="285" y="65">High</text><text x="415" y="58" font-weight="800">HIGH</text><text x="415" y="76">check first</text><text x="155" y="145">Low</text><text x="285" y="145">Medium</text><text x="415" y="145">High</text><text x="155" y="225">Low</text><text x="285" y="225">Low</text><text x="415" y="225">Medium</text></g>
+      <g text-anchor="middle" fill="#55646d"><text x="155" y="280">Unlikely</text><text x="285" y="280">Could happen</text><text x="415" y="280">Likely</text></g>
+      <g text-anchor="end" fill="#55646d"><text x="82" y="64">Serious</text><text x="82" y="144">Annoying</text><text x="82" y="224">Minor</text></g>
+      <text x="285" y="298" text-anchor="middle" fill="#18232e" font-weight="700">How likely is it?</text>
+      <text x="16" y="140" text-anchor="middle" fill="#18232e" font-weight="700" transform="rotate(-90 16 140)">How bad is it?</text>
+    </g>
+  </svg>
+  <figcaption>Bump a risk up one level if nobody would notice it failing. A loose railing you can see is less dangerous than rot hidden under the decking.</figcaption>
+</figure>
+
+<p class="cb-hint">Click a card to open it. The colored edge shows the risk level you picked.</p>
+<div id="cb-risks"></div>
+<button type="button" class="cb-btn cb-btn-ghost" id="cb-add-risk">+ Add another risk</button>
+
+<template id="cb-risk-tpl">
+  <details class="cb-card">
+    <summary><span class="cb-area"></span><span class="cb-badge">Not started</span><button type="button" class="cb-remove" aria-label="Remove this risk">Remove</button></summary>
+    <div class="cb-card-grid">
+      <div class="cb-field cb-span2"><label>What could go wrong?</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>Describe the failure in plain words: who does what, and what goes wrong. <b>Everyday:</b> "The new stair rail pulls loose when someone leans on it."</p></details>
+        <textarea data-k="risk" rows="2"></textarea></div>
+      <div class="cb-field"><label>Risk level</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>High, Medium or Low. Use the grid above: how bad is it, and how likely is it? Bump it up if nobody would notice.</p></details>
+        <select data-k="level"><option value="">Choose…</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+      <div class="cb-field"><label>Who is harmed?</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>A real person or the business, and how. Not just "it breaks". <b>Everyday:</b> "The homeowner's kid falls; we pay the claim."</p></details>
+        <textarea data-k="who" rows="2"></textarea></div>
+      <div class="cb-field cb-span2"><label>Test idea</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>What you would actually do to check. <b>Everyday:</b> "Lean 200 pounds on the rail at each post." <b>Lab 04:</b> "Try to reserve while signed in as staff."</p></details>
+        <textarea data-k="test" rows="2"></textarea></div>
+      <div class="cb-field cb-span2"><label>Expected result: rule, or question</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>If a rule exists, name it and say what should happen: "<b>R1:</b> refused, nothing changes." If no rule exists, write the question, who decides, and the conditional test: "<b>R8 question:</b> who wins? <b>Decides:</b> product owner. <b>If</b> first deposit wins, <b>then check</b> only one reservation exists."</p></details>
+        <div class="cb-source" role="radiogroup" aria-label="Where the expected result comes from">
+          <label><input type="radio" data-k="source" value="rule"> A rule exists (R1–R7)</label>
+          <label><input type="radio" data-k="source" value="question"> No rule: I am asking (R8)</label>
+        </div>
+        <textarea data-k="expected" rows="3"></textarea></div>
+      <div class="cb-field cb-span2"><label>Evidence that would prove it (once built)</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>What you would look at, or capture, to know for sure once the feature exists. A screenshot, a count, a record. <b>Everyday:</b> "A photo of the inspector's sign-off."</p></details>
+        <textarea data-k="evidence" rows="2"></textarea></div>
+    </div>
+  </details>
+</template>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section class="cb-panel">
+<h2><span class="cb-step">3</span> Fill in the rest of the plan</h2>
+
+<div class="cb-field">
+  <label for="f-happy">Happy path</label>
+  <p class="cb-hint">What "it worked" looks like, with exact counts.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>What it means:</b> The normal case where everything goes right. The "happy" path is the one with no surprises.</p>
+    <p><b>Everyday example:</b> "Crew shows up, stairs go in, inspector passes them, homeowner signs off." </p>
+    <p><b>Lab 04 example:</b> "An Atlas concierge, a customer who opted in, a confirmed test deposit → AL-01 shows reserved <b>once</b> → <b>one</b> update queued." Label counts you chose as a <b>proposal</b>.</p>
+  </details>
+  <textarea id="f-happy" name="happy" rows="3"></textarea>
+</div>
+
+<div class="cb-field">
+  <label for="f-negative">Negative and boundary cases</label>
+  <p class="cb-hint">The "what if" cases: wrong person, too much, too little, at the limit.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>Negative case:</b> someone does something they should <i>not</i> be able to do, and the system must refuse. <b>Boundary case:</b> right at the edge of a limit.</p>
+    <p><b>Everyday example:</b> Negative: "Someone without a key tries the lockbox." Boundary: "A 36-inch railing when code says at least 36 inches. Exactly at the line. Does it pass?"</p>
+    <p><b>Lab 04 example:</b> staff tries; a Beacon concierge tries; double click; two concierges at once; deposit fails; customer opted out; phone width (375 pixels); keyboard only.</p>
+  </details>
+  <textarea id="f-negative" name="negative" rows="3"></textarea>
+</div>
+
+<div class="cb-field">
+  <label for="f-data">Synthetic data and accounts needed</label>
+  <p class="cb-hint">The pretend people and records you need to run your tests.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>What it means:</b> "Synthetic" means made up for testing. You never test with real customers or real money.</p>
+    <p><b>Everyday example:</b> Practicing a tile layout on scrap plywood before you touch the real floor.</p>
+    <p><b>Lab 04 example:</b> Atlas concierge, Atlas staff, Beacon concierge; one customer who opted in, one who opted out, one with no answer; spot AL-01; a deposit that works, one that fails, one that is late.</p>
+  </details>
+  <textarea id="f-data" name="data" rows="3"></textarea>
+</div>
+
+<div class="cb-field">
+  <label for="f-ai">AI help you asked for</label>
+  <p class="cb-hint">The question you gave the AI tool.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>What it means:</b> AI is a helper that suggests ideas. It is like asking an experienced coworker "what am I missing?" Useful, but you still decide.</p>
+    <p><b>Prompt you can copy:</b> "Using only this request and requirements R1 to R8, what test cases am I missing? Do not invent business rules. If R8 leaves something undecided, list it as a question."</p>
+  </details>
+  <textarea id="f-ai" name="ai" rows="3"></textarea>
+</div>
+
+<div class="cb-field">
+  <span class="cb-label">AI suggestions you reviewed</span>
+  <p class="cb-hint">For each idea the AI gave you: keep it, reject it, or ask about it.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>Keep:</b> a real risk. <b>Reject:</b> wrong, or invents a rule. <b>Needs clarification:</b> a good idea, but it depends on something nobody has decided yet.</p>
+    <p><b>Lab 04 examples:</b> "Test a double click" → Keep. "Refunds are blocked after 48 hours" → Reject: made-up rule. "What if the deposit is reversed after reserving?" → Needs clarification.</p>
+  </details>
+  <div id="cb-ai-rows"></div>
+  <button type="button" class="cb-btn cb-btn-ghost" id="cb-add-ai">+ Add AI suggestion</button>
+  <template id="cb-ai-tpl">
+    <div class="cb-ai-row">
+      <input type="text" data-k="suggestion" aria-label="AI suggestion" placeholder="What the AI suggested">
+      <select data-k="verdict" aria-label="Your decision"><option value="">Decision…</option><option>Keep</option><option>Reject</option><option>Needs clarification</option></select>
+      <input type="text" data-k="why" aria-label="Why" placeholder="Why">
+      <button type="button" class="cb-remove" aria-label="Remove this suggestion">✕</button>
+    </div>
+  </template>
+</div>
+
+<div class="cb-field">
+  <label for="f-decisions">Decisions needed before testing</label>
+  <p class="cb-hint">Open questions, who must answer them, and which tests wait on them.</p>
+  <details class="cb-info"><summary>What goes here?</summary>
+    <p><b>What it means:</b> The list of things you cannot test yet because someone in charge has not decided.</p>
+    <p><b>Everyday example:</b> "Homeowner has not picked the railing style. Rail install waits on that."</p>
+    <p><b>Lab 04 example:</b> "Who wins when two people reserve at once? Product owner. Waits: my 'two at once' test."</p>
+  </details>
+  <textarea id="f-decisions" name="decisions" rows="3"></textarea>
+</div>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section class="cb-panel">
+<h2><span class="cb-step">4</span> Your first three tests</h2>
+<details class="cb-info" open><summary>Why only three?</summary>
+  <p>You never have time to check everything. A good tester picks the checks that protect people the most, and does those first. A roofer checks the flashing around the chimney before admiring the shingles.</p>
+  <p>Pick from your <b>High</b> risks. Explain the order. Then write each test so someone else could do it without calling you.</p>
+</details>
+<div id="cb-tests"></div>
+<template id="cb-test-tpl">
+  <article class="cb-card cb-test">
+    <header><span class="cb-area"></span></header>
+    <div class="cb-card-grid">
+      <div class="cb-field cb-span2"><label>Test name</label><input type="text" data-k="name"></div>
+      <div class="cb-field cb-span2"><label>Why this one, in this order?</label><textarea data-k="reason" rows="2"></textarea></div>
+      <div class="cb-field cb-span2"><label>Rule or open question</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>The requirement this test checks (for example, R1), or the R8 question it waits on.</p></details>
+        <input type="text" data-k="rule"></div>
+      <div class="cb-field"><label>Setup</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>What must be in place before you start: which user, which company, which test customer. Like staging materials before the crew arrives.</p></details>
+        <textarea data-k="setup" rows="3"></textarea></div>
+      <div class="cb-field"><label>Steps</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>Exactly what to click or do, in order. Numbered, like a work order.</p></details>
+        <textarea data-k="steps" rows="3"></textarea></div>
+      <div class="cb-field"><label>Expected result</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>What you should see if it works correctly. Specific and countable: "refused, and the update list stays empty".</p></details>
+        <textarea data-k="expected" rows="3"></textarea></div>
+      <div class="cb-field"><label>Evidence to capture</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>What you save to prove it: screenshot, count, record. Like before-and-after photos for the job file.</p></details>
+        <textarea data-k="evidence" rows="3"></textarea></div>
+      <div class="cb-field cb-span2"><label>How to run it</label>
+        <details class="cb-info"><summary>What goes here?</summary><p><b>Manual:</b> a person does it by hand. <b>Automated:</b> a computer repeats it every time the software changes, like a smoke detector that is always on. <b>AI-assisted:</b> AI helps explore. <b>Human approval:</b> a person must sign off.</p></details>
+        <select data-k="how"><option value="">Choose…</option><option>Manual exploration</option><option>Automated check</option><option>AI-assisted exploration</option><option>Human approval</option></select></div>
+    </div>
+  </article>
+</template>
+</section>
+
+<!-- ============ PART 5 ============ -->
+<section class="cb-panel cb-finish">
+<h2><span class="cb-step">5</span> Check and save</h2>
+<ul id="cb-checklist" class="cb-checklist"></ul>
+<div class="cb-actions">
+  <button type="button" class="cb-btn" id="cb-download">Download charter.md</button>
+  <button type="button" class="cb-btn cb-btn-ghost" id="cb-copy">Copy as text</button>
+  <button type="button" class="cb-btn cb-btn-danger" id="cb-clear">Start over</button>
+</div>
+<p class="cb-hint">Save the downloaded file as <code>submissions/session-04/charter.md</code>, then follow <a href="SUBMISSIONS.html">the submission guide</a>.</p>
+</section>
+</form>
+<script src="assets/charter.js"></script>
