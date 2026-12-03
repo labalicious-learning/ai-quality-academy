@@ -49,3 +49,8 @@ test('no course deck leaks instructor material into the student edition', async 
     assert.ok(!/<!--(?!\s*_?\w+\s*:[^\n]*-->)/.test(s), name + ': note left in student edition');
   }
 });
+
+test('Windows line endings (CRLF) split the same way', () => {
+  const s = studentEdition(deck.replace(/\n/g, '\r\n'));
+  assert.ok(!s.includes('Timing plan') && s.includes('# Student slide'));
+});

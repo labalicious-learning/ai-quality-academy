@@ -6,7 +6,8 @@
 
 const DIRECTIVE = /^<!--\s*_?(class|paginate|header|footer|backgroundColor|backgroundImage|color|theme|style)\s*:[^\n]*-->$/;
 
-function parts(source) {
+function parts(raw) {
+  const source = raw.replace(/\r\n/g, '\n');
   const m = source.match(/^---\n[\s\S]*?\n---\n/);
   if (!m) throw new Error('deck has no front matter');
   return { front: m[0], slides: source.slice(m[0].length).split(/\n---\n/) };
