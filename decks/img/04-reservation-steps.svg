@@ -1,0 +1,22 @@
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 210" role="img" aria-labelledby="flow-t flow-d">
+      <title id="flow-t">Reservation steps and where they can break</title>
+      <desc id="flow-d">Five steps in a row: inquiry, spot picked, deposit pending, reserved, customer notified. Under each step is a common way it can go wrong.</desc>
+      <g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">
+        <g fill="#e4f3eb" stroke="#126b62" stroke-width="2">
+          <rect x="10" y="20" width="140" height="56" rx="10"/><rect x="185" y="20" width="140" height="56" rx="10"/><rect x="360" y="20" width="140" height="56" rx="10"/><rect x="535" y="20" width="140" height="56" rx="10"/><rect x="710" y="20" width="140" height="56" rx="10"/>
+        </g>
+        <g fill="#18232e" font-weight="700"><text x="80" y="53">1 · Inquiry</text><text x="255" y="53">2 · Spot picked</text><text x="430" y="53">3 · Deposit pending</text><text x="605" y="53">4 · Reserved</text><text x="780" y="53">5 · Notified</text></g>
+        <g stroke="#55646d" stroke-width="2" marker-end="url(#arr)"><line x1="152" y1="48" x2="181" y2="48"/><line x1="327" y1="48" x2="356" y2="48"/><line x1="502" y1="48" x2="531" y2="48"/><line x1="677" y1="48" x2="706" y2="48"/></g>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55646d"/></marker></defs>
+        <g fill="#fbeceb" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3">
+          <rect x="10" y="100" width="140" height="92" rx="8"/><rect x="185" y="100" width="140" height="92" rx="8"/><rect x="360" y="100" width="140" height="92" rx="8"/><rect x="535" y="100" width="140" height="92" rx="8"/><rect x="710" y="100" width="140" height="92" rx="8"/>
+        </g>
+        <g fill="#7a1b15" font-size="13">
+          <text x="80" y="124">Wrong company</text><text x="80" y="143">sees the</text><text x="80" y="162">customer</text>
+          <text x="255" y="124">Two people</text><text x="255" y="143">grab the</text><text x="255" y="162">same spot</text>
+          <text x="430" y="124">Deposit fails</text><text x="430" y="143">or shows up</text><text x="430" y="162">late</text>
+          <text x="605" y="124">Concierge can't</text><text x="605" y="143">see it worked,</text><text x="605" y="162">clicks again</text>
+          <text x="780" y="124">Message goes to</text><text x="780" y="143">someone who</text><text x="780" y="162">said "no"</text>
+        </g>
+      </g>
+    </svg>

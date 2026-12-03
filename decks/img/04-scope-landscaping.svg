@@ -1,0 +1,12 @@
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" role="img" aria-labelledby="scope-t scope-d">
+        <title id="scope-t">In scope and out of scope, shown as a landscaping job</title>
+        <desc id="scope-d">Inside a fence labeled in scope: mow front yard, edge the walkway, trim shrubs. Outside the fence labeled out of scope: remove the oak tree, fix the sprinklers, backyard.</desc>
+        <g font-family="system-ui,sans-serif" font-size="14">
+          <rect x="10" y="30" width="330" height="185" rx="12" fill="#e4f3eb" stroke="#126b62" stroke-width="3"/>
+          <text x="26" y="22" font-weight="800" fill="#126b62">IN SCOPE · in the contract</text>
+          <g fill="#18232e"><text x="34" y="72">✓ Mow the front yard</text><text x="34" y="112">✓ Edge the walkway</text><text x="34" y="152">✓ Trim the front shrubs</text><text x="34" y="192">✓ Haul away clippings</text></g>
+          <text x="370" y="22" font-weight="800" fill="#995c22">OUT OF SCOPE · not this job</text>
+          <g fill="#faf0de" stroke="#995c22" stroke-width="1.5" stroke-dasharray="5 4"><rect x="365" y="40" width="245" height="44" rx="8"/><rect x="365" y="96" width="245" height="44" rx="8"/><rect x="365" y="152" width="245" height="44" rx="8"/></g>
+          <g fill="#5c3a12"><text x="381" y="67">✗ Remove the oak tree</text><text x="381" y="123">✗ Fix the sprinklers</text><text x="381" y="179">✗ The backyard</text></g>
+        </g>
+      </svg>

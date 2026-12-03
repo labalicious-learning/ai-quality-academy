@@ -91,8 +91,8 @@ try{
   assert.equal(await page.$$eval('#reader-content script,#reader-content img,#reader-content a[href^="javascript:"]',e=>e.length),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'reader mobile overflow');
  }
- for(const file of await readdir(path.join(root,'slides'))){
-   await page.goto(base+'slides/'+file);
+ for(const file of [...(await readdir(path.join(root,'slides'))).map(f=>'slides/'+f),...(await readdir(path.join(root,'slides/instructor'))).map(f=>'slides/instructor/'+f)].filter(f=>f.endsWith('.html'))){
+   await page.goto(base+file);
    const results=await page.$$eval('section',ss=>ss.map(s=>({over:s.scrollHeight>s.clientHeight+2 || s.scrollWidth>s.clientWidth+2})));
    assert.ok(!results.some(s=>s.over),'slide overflow: '+file);slides+=results.length;
  }

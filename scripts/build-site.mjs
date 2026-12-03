@@ -1,4 +1,4 @@
-import {readFile,readdir,writeFile,mkdir,cp,stat} from 'node:fs/promises';
+import {readFile,readdir,writeFile,mkdir,cp,stat,rm} from 'node:fs/promises';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileLinksPlugin} from '../site/file-links.js';
@@ -8,6 +8,7 @@ import {sessionGuides} from './session-guides.mjs';
 import {signupSection} from './signup.mjs';
 import {courseContext} from './course-context.mjs';
 import {collectResources,resourceList,sessionBody} from './class-materials.mjs';
+import {studentEdition,instructorEdition} from './deck-editions.mjs';
 const root=path.resolve(import.meta.dirname,'..');process.chdir(root);
 const out=path.join(root,'dist');await mkdir(out,{recursive:true});
 const config=JSON.parse(await readFile('site.config.json','utf8'));
@@ -30,13 +31,26 @@ await cp('examples/shift-garden',path.join(out,'examples/shift-garden'),{recursi
 await cp('node_modules/markdown-it/dist/markdown-it.min.js',path.join(out,'assets/markdown-it.min.js'));
 await cp('node_modules/markdown-it/LICENSE',path.join(out,'assets/markdown-it.LICENSE.txt'));
 const marp=path.join(root,'node_modules/@marp-team/marp-cli/marp-cli.js');
-for(const format of process.argv.includes('--exports')?['html','pdf','pptx']:['html']){
- const folder=format==='html'?'slides':format;
- const args=[marp,'--input-dir','decks','--output',path.join(out,folder),'--theme-set','theme/academy.css','--theme','academy'];
- // Browser-heavy exports can exhaust hosted runners when five decks run at once.
- if(format!=='html')args.push('--'+format,'--no-parallel','--browser-timeout','90');
- const result=spawnSync(process.execPath,args,{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);
+// One source per session in decks/; split into the student edition and the instructor edition.
+const deckBuild=path.join(root,'.deck-build');
+await rm(deckBuild,{recursive:true,force:true});
+for(const [edition,make] of [['student',studentEdition],['instructor',instructorEdition]]){
+ await mkdir(path.join(deckBuild,edition),{recursive:true});
+ await cp('decks/img',path.join(deckBuild,edition,'img'),{recursive:true});
+ for(const name of (await readdir('decks')).filter(n=>n.endsWith('.md')))await writeFile(path.join(deckBuild,edition,name),make(await readFile('decks/'+name,'utf8')));
 }
+for(const format of process.argv.includes('--exports')?['html','pdf','pptx']:['html']){
+ for(const edition of ['student','instructor']){
+  const folder=(format==='html'?'slides':format)+(edition==='instructor'?'/instructor':'');
+  const args=[marp,'--input-dir',path.join(deckBuild,edition),'--output',path.join(out,folder),'--theme-set','theme/academy.css','--theme','academy','--allow-local-files'];
+  // Browser-heavy exports can exhaust hosted runners when five decks run at once.
+  if(format!=='html')args.push('--'+format,'--no-parallel','--browser-timeout','90');
+  if(format==='pdf'&&edition==='instructor')args.push('--pdf-notes');
+  const result=spawnSync(process.execPath,args,{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);
+  if(format==='html')await cp('decks/img',path.join(out,folder,'img'),{recursive:true});
+ }
+}
+await rm(deckBuild,{recursive:true,force:true});
 const roots=['lessons','labs','walkthroughs','templates','fixtures','instructor'];
 const labFiles=(await readdir('labs')).filter(n=>n.endsWith('.md')).sort();
 const lessonFiles=(await readdir('lessons')).filter(n=>n.endsWith('.md')).sort();

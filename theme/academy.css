@@ -17,3 +17,13 @@ td { background:#fff; }
 blockquote { border-left:7px solid #168478; background:#e8efea; padding:18px 24px; color:#172a35; }
 li { margin-bottom:12px; }
 section::after { color:#168478; font-size:17px; }
+/* Instructor-only slides (removed from the student edition). */
+section.instructor { background:#fbf3e2; background-image:none; border-top:12px solid #c98a1a; font-size:25px; }
+section.instructor::before { content:"INSTRUCTOR ONLY"; position:absolute; top:22px; right:76px; font-size:15px; font-weight:700; letter-spacing:2px; color:#8a5a00; }
+section.instructor h1 { font-size:40px; margin-bottom:22px; }
+section.instructor table { font-size:20px; }
+section.instructor li { margin-bottom:6px; }
+/* Plain-language word cards: trade comparison first, course word second. */
+section.words table { font-size:21px; }
+section.words td:first-child { font-weight:700; color:#116b62; white-space:nowrap; }
+section img { max-height:440px; }
