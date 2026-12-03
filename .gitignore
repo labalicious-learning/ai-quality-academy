@@ -3,3 +3,4 @@ dist/
 submissions/
 test-results/
 .DS_Store
+.deck-build/

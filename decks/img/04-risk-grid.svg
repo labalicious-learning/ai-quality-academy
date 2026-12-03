@@ -1,0 +1,16 @@
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-labelledby="mx-t mx-d">
+    <title id="mx-t">How to rate a risk: harm and likelihood</title>
+    <desc id="mx-d">A three by three grid. Across the bottom, how likely it is to happen: low, medium, high. Up the side, how bad the harm is: low, medium, high. Top right is high priority, bottom left is low priority.</desc>
+    <g font-family="system-ui,sans-serif" font-size="13">
+      <g stroke="#fff" stroke-width="3">
+        <rect x="90" y="20" width="130" height="80" fill="#faf0de"/><rect x="220" y="20" width="130" height="80" fill="#f6c9c4"/><rect x="350" y="20" width="130" height="80" fill="#ef9a91"/>
+        <rect x="90" y="100" width="130" height="80" fill="#e4f3eb"/><rect x="220" y="100" width="130" height="80" fill="#faf0de"/><rect x="350" y="100" width="130" height="80" fill="#f6c9c4"/>
+        <rect x="90" y="180" width="130" height="80" fill="#e4f3eb"/><rect x="220" y="180" width="130" height="80" fill="#e4f3eb"/><rect x="350" y="180" width="130" height="80" fill="#faf0de"/>
+      </g>
+      <g text-anchor="middle" fill="#18232e"><text x="155" y="65">Medium</text><text x="285" y="65">High</text><text x="415" y="58" font-weight="800">HIGH</text><text x="415" y="76">check first</text><text x="155" y="145">Low</text><text x="285" y="145">Medium</text><text x="415" y="145">High</text><text x="155" y="225">Low</text><text x="285" y="225">Low</text><text x="415" y="225">Medium</text></g>
+      <g text-anchor="middle" fill="#55646d"><text x="155" y="280">Unlikely</text><text x="285" y="280">Could happen</text><text x="415" y="280">Likely</text></g>
+      <g text-anchor="end" fill="#55646d"><text x="82" y="64">Serious</text><text x="82" y="144">Annoying</text><text x="82" y="224">Minor</text></g>
+      <text x="285" y="298" text-anchor="middle" fill="#18232e" font-weight="700">How likely is it?</text>
+      <text x="16" y="140" text-anchor="middle" fill="#18232e" font-weight="700" transform="rotate(-90 16 140)">How bad is it?</text>
+    </g>
+  </svg>
