@@ -151,26 +151,29 @@ document.addEventListener('click', e => {
 const store = {get:k => {try {return localStorage.getItem(k);} catch {return null;}}, set:(k, v) => {try {v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);} catch {}}};
 function renderLabs() {
   const chosen = store.get('clab-lab');
-  el('lab-grid').innerHTML = LABS.map(l => '<button type="button" class="lab-card' + (l.screen ? '' : ' no-app') + '" data-lab="' + l.no + '" aria-pressed="' + (l.no === chosen) + '">' +
-    '<span class="lab-no">Lab ' + l.no + '</span><b>' + esc(l.title) + '</b><span class="uses">' + (l.screen ? 'Uses: ' + esc(SCREENS.find(s => s[0] === l.screen)[1]) : 'Does not use this app') + '</span></button>').join('');
-  for (const b of el('lab-grid').querySelectorAll('button')) b.onclick = () => {store.set('clab-lab', b.dataset.lab); renderLabs(); el('lab-guide').scrollIntoView({block:'nearest'});};
   const lab = LABS.find(l => l.no === chosen);
+  // With a lab chosen, the picker shrinks to a row of chips so the lab's own steps are the one focus.
+  el('lab-grid').className = lab ? 'lab-chips' : 'lab-grid';
+  el('lab-grid').innerHTML = LABS.map(l => '<button type="button" class="lab-card' + (l.screen ? '' : ' no-app') + '" data-lab="' + l.no + '" aria-pressed="' + (l.no === chosen) + '"' + (lab ? ' aria-label="Lab ' + l.no + ': ' + esc(l.title) + '"' : '') + '>' +
+    '<span class="lab-no">' + (lab ? '' : 'Lab ') + l.no + '</span>' + (lab ? '' : '<b>' + esc(l.title) + '</b><span class="uses">' + (l.screen ? 'Uses: ' + esc(SCREENS.find(s => s[0] === l.screen)[1]) : 'Does not use this app') + '</span>') + '</button>').join('');
+  for (const b of el('lab-grid').querySelectorAll('button')) b.onclick = () => {store.set('clab-lab', b.dataset.lab); renderLabs(); el('lab-guide').scrollIntoView({block:'nearest'});};
   el('lab-guide').hidden = !lab;
+  el('labs-sub').textContent = lab ? 'Switch labs with the numbers below.' : 'Choose one. You can change it any time.';
   if (!lab) return;
   const link = SITE + 'labs/' + lab.file + '.html', help = SITE + 'walkthroughs/' + lab.file + '.html';
+  const links = '<p class="guide-links">' + (lab.charter ? '<a href="' + SITE + 'charter-builder.html" target="_blank" rel="noopener">Charter builder ' + icon('i-external') + '</a>' : '') +
+    '<a href="' + link + '" target="_blank" rel="noopener">Lab page ' + icon('i-external') + '</a><a href="' + help + '" target="_blank" rel="noopener">Step-by-step help ' + icon('i-external') + '</a></p>';
   if (!lab.screen) {
-    el('lab-guide').innerHTML = '<div class="guide-head"><div><p class="eyebrow">You\'re doing Lab ' + lab.no + '</p><h3>' + esc(lab.title) + '</h3><p class="hint">This lab does not use the practice app. Everything you need is on the lab page.</p></div></div>' +
-      '<div class="guide-actions"><a class="btn btn-primary" href="' + link + '" target="_blank" rel="noopener">Open the lab page ' + icon('i-external') + '</a><button type="button" class="btn btn-quiet" id="clear-lab">Choose another lab</button></div>';
+    el('lab-guide').innerHTML = '<div class="guide-main"><p class="eyebrow">You\'re doing Lab ' + lab.no + '</p><h3>' + esc(lab.title) + '</h3><p class="hint">This lab does not use the practice app. Everything you need is on the lab page.</p></div>' +
+      '<div class="guide-side"><a class="btn btn-primary" href="' + link + '" target="_blank" rel="noopener">Open the lab page ' + icon('i-external') + '</a>' + links + '<button type="button" class="btn btn-quiet btn-sm" id="clear-lab">Choose another lab</button></div>';
   } else {
     const s = {mode:'buggy', tenant:'Atlas', role:'staff', ...lab.setup};
     const screen = SCREENS.find(x => x[0] === lab.screen)[1];
-    el('lab-guide').innerHTML = '<div class="guide-head"><div><p class="eyebrow">You\'re doing Lab ' + lab.no + ': start here</p><h3>' + esc(lab.title) + '</h3>' +
-      '<p class="hint">Screen: <b>' + esc(screen) + '</b>. Set up as: <b>' + (s.mode === 'fixed' ? 'Candidate B' : 'Candidate A') + ' · ' + s.tenant + ' · ' + roleName[s.role] + '</b>.</p></div></div>' +
-      '<ol class="guide-steps">' + lab.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
-      '<div class="guide-actions"><button type="button" class="btn btn-primary" id="start-lab">Set up and open ' + esc(screen) + ' ' + icon('i-arrow') + '</button>' +
-      '<button type="button" class="btn btn-quiet" id="clear-lab">Choose another lab</button></div>' +
-      '<p class="guide-links">' + (lab.charter ? '<a href="' + SITE + 'charter-builder.html" target="_blank" rel="noopener">Charter builder ' + icon('i-external') + '</a>' : '') +
-      '<a href="' + link + '" target="_blank" rel="noopener">Lab page ' + icon('i-external') + '</a><a href="' + help + '" target="_blank" rel="noopener">Step-by-step help ' + icon('i-external') + '</a></p>';
+    el('lab-guide').innerHTML = '<div class="guide-main"><p class="eyebrow">You\'re doing Lab ' + lab.no + ': start here</p><h3>' + esc(lab.title) + '</h3>' +
+      '<ol class="guide-steps">' + lab.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' +
+      '<div class="guide-side"><dl class="guide-facts"><div><dt>Screen</dt><dd>' + esc(screen) + '</dd></div><div><dt>Set up as</dt><dd>' + (s.mode === 'fixed' ? 'Candidate B' : 'Candidate A') + ' · ' + s.tenant + ' · ' + roleName[s.role] + '</dd></div></dl>' +
+      '<button type="button" class="btn btn-primary" id="start-lab">Set up and open ' + esc(screen) + ' ' + icon('i-arrow') + '</button>' + links +
+      '<button type="button" class="btn btn-quiet btn-sm" id="clear-lab">Choose another lab</button></div>';
     el('start-lab').onclick = () => {
       for (const [k, v] of Object.entries(s)) el(k).value = v;
       resetObservations();
@@ -208,15 +211,15 @@ function showAllocation(r) {
 
 // ---------- Contacts ----------
 function contactRows(list) {
-  el('contacts-table').hidden = false;
-  el('contacts-table').tBodies[0].innerHTML = list.length ? list.map(c => '<tr><td class="mono">' + esc(c.id) + '</td><td class="primary">' + esc(c.name) + '</td><td>' + esc(c.tenant) + '</td><td>' + esc(c.interest) + '</td><td>' + (c.consent ? '<span class="pill ok">yes</span>' : '<span class="pill">no</span>') + '</td></tr>').join('') :
+  el('contacts-table').hidden = false; el('contacts-empty').hidden = true;
+  el('contacts-table').tBodies[0].innerHTML = list.length ? list.map(c => '<tr><td class="mono">' + esc(c.id) + '</td><td class="primary">' + esc(c.name) + '</td><td>' + esc(c.tenant) + '</td><td>' + esc(c.interest) + '</td><td>' + (c.consent ? '<span class="pill ok">yes</span>' : '<span class="pill">no, opted out</span>') + '</td></tr>').join('') :
     '<tr class="empty-row"><td colspan="5">No contacts.</td></tr>';
   labelCells(el('contacts-table'));
 }
 
 // ---------- Inbox → CRM ----------
 function eventRows(list) {
-  el('events-table').tBodies[0].innerHTML = list.length ? list.map(e => '<tr><td class="mono">' + esc(e.messageId) + '</td><td>' + (e.state === 'review' ? '<span class="pill wait">review</span>' : '<span class="pill ok">' + esc(e.state) + '</span>') + '</td><td>' + (e.queued ? 'yes' : 'no') + '</td><td>' + (e.consent ? 'yes' : 'no') + '</td><td>' + esc(e.confidence) + '</td></tr>').join('') :
+  el('events-table').tBodies[0].innerHTML = list.length ? list.map(e => '<tr><td class="mono">' + esc(e.messageId) + '</td><td>' + (e.state === 'review' ? '<span class="pill wait">needs review</span>' : '<span class="pill ok">filed</span>') + '</td><td>' + (e.queued ? 'queued' : 'not queued') + '</td><td>' + (e.consent ? 'yes' : 'no') + '</td><td>' + esc(e.confidence) + '</td></tr>').join('') :
     '<tr class="empty-row"><td colspan="5">No events stored yet for this candidate.</td></tr>';
   labelCells(el('events-table'));
 }
@@ -231,7 +234,7 @@ function explainIngest(r) {
 }
 
 // ---------- Events: Lab 04 reservation flow ----------
-let lastEvent = null, finished = null;
+let lastEvent = null, finished = null, toastTimer;
 function loadEvent() {
   run('event', '/api/event', undefined, r => {
     el('rs-empty').hidden = r.status === 200; el('rs-area').hidden = r.status !== 200;
@@ -248,17 +251,28 @@ function loadEvent() {
     const picked = el('rs-customer').value;
     el('rs-customer').innerHTML = customers.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + ' · ' + (c.consent ? 'accepts messages' : 'opted out') + '</option>').join('');
     if (customers.some(c => c.id === picked)) el('rs-customer').value = picked;
-    el('rs-table').tBodies[0].innerHTML = reservations.length ? reservations.slice().reverse().map(x => '<tr><td class="mono">' + esc(x.id) + '</td><td class="primary">' + esc(x.customer) + '</td><td>' + pill(x.status) + '</td><td>' + esc(x.deposit) + '</td><td>' + esc(x.update) + '</td><td>' +
-      (x.status === 'cancelled' ? '' : '<button type="button" class="btn btn-danger btn-sm" data-undo="' + esc(x.id) + '">Undo</button>') + '</td></tr>').join('') :
-      '<tr class="empty-row"><td colspan="6">No reservations yet. Pick a customer and press <b>Reserve a seat</b>.</td></tr>';
-    labelCells(el('rs-table'));
-    for (const b of el('rs-table').querySelectorAll('[data-undo]')) b.onclick = () => undoReservation(b.dataset.undo);
+    el('seats-sub').textContent = (event.capacity - event.seatsLeft) + ' taken · ' + event.capacity + ' total';
+    el('rs-count').textContent = reservations.filter(x => x.status !== 'cancelled').length;
+    el('rs-list').innerHTML = reservations.length ? reservations.slice().reverse().map(x => '<li class="rs-item" data-id="' + esc(x.id) + '" data-status="' + esc(x.status) + '">' +
+      '<span class="rs-seat mono">' + esc(x.id) + '</span><span class="rs-main"><b>' + esc(x.customer) + '</b><span class="rs-meta">Deposit: ' + esc(x.deposit) + ' · Update: ' + esc(x.update) + '</span></span>' +
+      '<span class="rs-side">' + pill(x.status) + (x.status === 'cancelled' ? '' : '<button type="button" class="btn btn-danger btn-sm" data-undo="' + esc(x.id) + '">Undo</button>') + '</span></li>').join('') :
+      '<li class="rs-empty">No reservations yet. They appear here as soon as you reserve a seat.</li>';
+    for (const b of el('rs-list').querySelectorAll('[data-undo]')) b.onclick = () => undoReservation(b.dataset.undo);
     const target = reservations.slice().reverse().find(x => ['deposit pending', 'deposit failed'].includes(x.status));
     el('deposit-panel').disabled = !target;
     el('deposit-panel').dataset.target = target ? target.id : '';
-    el('deposit-for').textContent = target ? target.id + ' · ' + target.customer : 'the held seat';
+    el('deposit-for').textContent = target ? ' for ' + target.id + ' · ' + target.customer : '';
     const step = target ? 2 : finished ? 4 : 1;
-    ['st-1', 'st-2', 'st-3'].forEach((id, i) => {el(id).className = i + 1 < step ? 'is-done' : i + 1 === step ? 'is-current' : '';});
+    ['st-1', 'st-2', 'st-3'].forEach((id, i) => {
+      const state = i + 1 < step ? 'is-done' : i + 1 === step ? 'is-current' : '';
+      el(id).className = state;
+      el(id).querySelector('.st-state').textContent = state === 'is-done' ? 'Done' : state ? 'Now' : 'Up next';
+    });
+    el('panel-1').classList.toggle('is-current', step === 1);
+    el('deposit-panel').classList.toggle('is-current', step === 2);
+    el('rs-next').innerHTML = step === 1 ? '<b>Next:</b> pick a customer and press <b>Reserve a seat</b>.' :
+      step === 2 ? '<b>Next:</b> confirm the deposit for <b>' + esc(target.id) + '</b> (' + esc(target.customer) + ')' + (target.status === 'deposit failed' ? '. The last deposit failed; choose what the payment desk reports now.' : '.') :
+      '<b>Done:</b> ' + esc(finished) + ' is reserved. Check the Customer inbox and the Activity log.';
   }, () => {el('rs-area').hidden = true; el('rs-empty').hidden = false; el('rs-empty').innerHTML = icon('i-alert') + '<h2>Could not reach the practice server</h2><p>Check that the terminal running npm start is still open, then reload this page.</p>';});
 }
 function afterChange() {loadEvent();}
@@ -307,19 +321,43 @@ function undoReservation(id) {
   }, () => offline('rs-feedback'));
 }
 function loadInbox() {
-  const id = el('inbox-customer').value, name = el('inbox-customer').selectedOptions[0].textContent.split(' (')[0];
+  const id = el('inbox-customer').value, opt = el('inbox-customer').selectedOptions[0].textContent, name = opt.split(' (')[0];
+  const build = el('mode').value === 'fixed' ? 'Candidate B' : 'Candidate A';
   run('inbox', '/api/inbox?contact=' + encodeURIComponent(id), undefined, r => {
-    el('inbox-list').innerHTML = r.body.length ? r.body.slice().reverse().map(m => '<li><span class="avatar" aria-hidden="true">A</span><span><span class="from">' + esc(m.from) + ' · about seat ' + esc(m.reservation) + '</span><span class="subj">' + esc(m.subject) + '</span><p class="body">' + esc(m.body) + '</p></span></li>').join('') :
-      '<li><span class="empty-mail">No messages for ' + esc(name) + ' in ' + (el('mode').value === 'fixed' ? 'Candidate B' : 'Candidate A') + '.</span></li>';
-  }, () => {el('inbox-list').innerHTML = '<li><span class="empty-mail">Could not reach the practice server.</span></li>';});
+    const msgs = r.body.slice().reverse();
+    el('inbox-count').textContent = msgs.length + ' message' + (msgs.length === 1 ? '' : 's') + ' · ' + build;
+    if (!msgs.length) {
+      el('inbox-list').innerHTML = '';
+      el('inbox-read').innerHTML = '<div class="mail-empty">' + icon('i-mail') + '<b>No messages for ' + esc(name) + '</b><span>Updates sent from Events appear here.</span></div>';
+      return;
+    }
+    el('inbox-list').innerHTML = msgs.map((m, i) => '<li><button type="button" class="mail-item' + (i === 0 ? ' is-open' : '') + '" data-i="' + i + '" aria-pressed="' + (i === 0) + '"><span class="avatar" aria-hidden="true">A</span><span class="mail-text"><span class="from">' + esc(m.from) + '</span><span class="subj">' + esc(m.subject) + '</span><span class="snippet">' + esc(m.body) + '</span></span></button></li>').join('');
+    const open = i => {
+      const m = msgs[i];
+      for (const b of el('inbox-list').querySelectorAll('.mail-item')) {b.classList.toggle('is-open', b.dataset.i == i); b.setAttribute('aria-pressed', b.dataset.i == i);}
+      el('inbox-read').innerHTML = '<article class="mail-msg"><h2>' + esc(m.subject) + '</h2><dl class="mail-head"><div><dt>From</dt><dd>' + esc(m.from) + '</dd></div><div><dt>To</dt><dd>' + esc(opt) + '</dd></div><div><dt>About</dt><dd>Seat <span class="mono">' + esc(m.reservation) + '</span></dd></div></dl><p>' + esc(m.body) + '</p></article>';
+    };
+    for (const b of el('inbox-list').querySelectorAll('.mail-item')) b.onclick = () => open(Number(b.dataset.i));
+    open(0);
+  }, () => {el('inbox-list').innerHTML = ''; el('inbox-read').innerHTML = '<div class="mail-empty">' + icon('i-alert') + '<b>Could not reach the practice server.</b></div>';});
 }
 function loadAudit() {
   run('audit', '/api/audit', undefined, r => {
-    el('audit-table').tBodies[0].innerHTML = r.body.length ? r.body.map(a => '<tr><td class="mono">' + a.seq + '</td><td>' + esc(a.actor) + '</td><td class="primary">' + esc(a.action) + '</td><td class="mono">' + esc(a.record) + '</td><td>' + esc(a.detail) + '</td></tr>').join('') :
-      '<tr class="empty-row"><td colspan="5">Nothing recorded for ' + esc(el('tenant').value) + ' yet. Reserve a seat on <a href="#reservations">Events</a>, then come back.</td></tr>';
-    labelCells(el('audit-table'));
-  }, () => {el('audit-table').tBodies[0].innerHTML = '<tr class="empty-row"><td colspan="5">Could not reach the practice server.</td></tr>';});
+    const kind = a => /undone|cancel/i.test(a) ? 'undo' : /not sent|failed|processing/i.test(a) ? 'warn' : /sent|reserved|paid/i.test(a) ? 'ok' : '';
+    el('audit-list').innerHTML = r.body.length ? r.body.map(a => '<li class="tl-item ' + kind(a.action) + '"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><span class="what">' + esc(a.action) + '</span>' +
+      '<span class="tl-meta"><span>' + esc(a.actor) + '</span><span>Seat <b class="mono">' + esc(a.record) + '</b></span><span>' + esc(a.detail) + '</span></span></div><span class="tl-step">Step ' + a.seq + '</span></li>').join('') :
+      '<li class="tl-empty">Nothing recorded for ' + esc(el('tenant').value) + ' yet. Reserve a seat on <a href="#reservations">Events</a>, then come back.</li>';
+  }, () => {el('audit-list').innerHTML = '<li class="tl-empty">Could not reach the practice server.</li>';});
 }
+// Shows what the pasted email says, field by field, as you type.
+function describeEvent() {
+  let e;
+  try {e = JSON.parse(el('event').value);} catch {el('event-parsed').innerHTML = '<div class="bad"><dt>Box</dt><dd>Not valid JSON yet. Check the quotes, commas and braces.</dd></div>'; return;}
+  const show = v => v === undefined ? '<i>missing</i>' : esc(JSON.stringify(v));
+  el('event-parsed').innerHTML = '<div><dt>Message ID</dt><dd>' + show(e.messageId) + '</dd></div><div><dt>Accepts messages</dt><dd>' + show(e.consent) + '</dd></div><div><dt>Confidence</dt><dd>' + show(e.confidence) + '</dd></div>' +
+    (e.oauth ? '<div><dt>Login</dt><dd>' + show(e.oauth) + '</dd></div>' : '') + (e.attachment ? '<div><dt>Attachment</dt><dd>' + show(e.attachment) + '</dd></div>' : '');
+}
+el('event').addEventListener('input', describeEvent);
 
 // ---------- Button handlers ----------
 el('load').onclick = () => {
@@ -339,7 +377,7 @@ el('detail').onclick = () => {
   run('contacts', '/api/contacts/' + encodeURIComponent(id), undefined, r => {
     raw('contacts', r);
     if (r.status === 200) {contactRows([r.body]); message('contacts-summary', 'ok', 'Found contact ' + r.body.id + ': ' + r.body.name + ', ' + r.body.tenant + '.', ' You are looking as ' + el('tenant').value + '.');}
-    else {el('contacts-table').hidden = true; message('contacts-summary', 'wait', 'Not found (' + r.status + ').', ' The server says ' + el('tenant').value + ' has no contact "' + id + '" it can see.');}
+    else {el('contacts-table').hidden = true; el('contacts-empty').hidden = false; message('contacts-summary', 'wait', 'Not found (' + r.status + ').', ' The server says ' + el('tenant').value + ' has no contact "' + id + '" it can see.');}
   }, () => {el('contacts').textContent = 'Request failed. Check the local server; no API outcome verified.'; offline('contacts-summary');});
 };
 el('send').onclick = () => {
@@ -394,7 +432,7 @@ function resetObservations() {
   el('allocation-help').innerHTML = 'Press <b>Load allocation</b> to ask the server for this record.';
   for (const id of ['contacts', 'send-result', 'event-result', 'allocation-raw']) el(id).textContent = 'No request yet';
   for (const id of ['contacts-summary', 'send-summary', 'event-summary', 'rs-feedback']) el(id).textContent = '';
-  el('contacts-table').hidden = true;
+  el('contacts-table').hidden = true; el('contacts-empty').hidden = false;
   eventRows([]); el('events-table').tBodies[0].innerHTML = '<tr class="empty-row"><td colspan="5">Press <b>View stored events</b> to see what the server has saved.</td></tr>';
   el('choice').textContent = 'No package selected';
   el('reserve-confirm').hidden = true; finished = null;
@@ -404,6 +442,7 @@ function resetObservations() {
 for (const id of ['mode', 'tenant', 'role']) el(id).onchange = () => {
   resetObservations();
   el('setup-changed').textContent = 'Test setup changed to ' + el('mode').selectedOptions[0].textContent + ' · ' + el('tenant').value + ' · ' + roleName[el('role').value] + '. Earlier results were cleared so they do not mix with this setup.';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => {el('setup-changed').textContent = '';}, 5000);
 };
 
 buildTips();
@@ -411,4 +450,5 @@ renderMap();
 renderLabs();
 setIntro(store.get('clab-intro-hidden') !== '1');
 describeBuild();
+describeEvent();
 go(views.some(v => v.dataset.view === location.hash.slice(1)) ? location.hash.slice(1) : 'start');

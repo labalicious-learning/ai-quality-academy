@@ -118,9 +118,9 @@
   </section>
 
   <section aria-labelledby="labs-title">
-    <div class="section-head"><h2 id="labs-title">Which lab are you doing?</h2><p>Choose one. You can change it any time.</p></div>
-    <div id="lab-guide" class="lab-guide card" hidden aria-live="polite"></div>
+    <div class="section-head"><h2 id="labs-title">Which lab are you doing?</h2><p id="labs-sub">Choose one. You can change it any time.</p></div>
     <div id="lab-grid" class="lab-grid"></div>
+    <div id="lab-guide" class="lab-guide card" hidden aria-live="polite"></div>
   </section>
 
   <section aria-labelledby="map-title">
@@ -136,69 +136,83 @@
       <p class="eyebrow">Bookings · used in Lab 04</p>
       <h1 id="events-title">Events</h1>
       <p class="lead">Reserve a seat for a customer, confirm their deposit, and send them an update.</p>
+      <details class="info" data-about="reservations"></details>
     </div>
     <div class="page-actions"><button type="button" class="btn btn-quiet" id="rs-reset">Start Lab 04 over</button></div>
   </header>
-  <details class="info" data-about="reservations"></details>
 
   <div id="rs-empty" class="empty card" hidden></div>
   <div id="rs-area">
     <article class="event-card card" aria-labelledby="event-name">
-      <div class="event-date" aria-hidden="true"><span>MAY</span><b>15</b></div>
+      <div class="event-art" aria-hidden="true"><span id="event-month">MAY</span><b id="event-day">15</b></div>
       <div class="event-body">
-        <p class="eyebrow"><span id="event-org" class="org-chip">Atlas</span> <span id="event-id">EV-01</span></p>
+        <p class="event-tags"><span id="event-org" class="org-chip">Atlas</span><span class="pill ok">On sale</span><span class="event-id" id="event-id">EV-01</span></p>
         <h2 id="event-name">Spring Community Festival</h2>
-        <p class="event-meta"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span id="event-when"></span></span><span><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span id="event-venue"></span></span></p>
+        <dl class="event-facts">
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>When</dt><dd id="event-when"></dd></div>
+          <div><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Where</dt><dd id="event-venue"></dd></div>
+        </dl>
       </div>
       <div class="seats">
         <span class="seats-label">Seats left <span class="tip" data-tip="seats"></span></span>
-        <span class="seats-num"><b id="seats-left">–</b> <span>of <span id="seats-total">20</span></span></span>
+        <span class="seats-num"><b id="seats-left">–</b><span>of <span id="seats-total">20</span></span></span>
         <span class="meter" aria-hidden="true"><span id="seats-meter"></span></span>
+        <span class="seats-sub" id="seats-sub"></span>
       </div>
     </article>
 
     <div class="rs-grid">
-      <article class="card" aria-labelledby="new-rs-title">
+      <article class="card flow" aria-labelledby="new-rs-title">
         <h2 id="new-rs-title" class="card-title">New reservation <span class="tip" data-tip="reservation"></span></h2>
-        <ol class="stepper" aria-label="Reservation steps">
-          <li id="st-1" class="is-current"><span>1</span>Reserve a seat</li>
-          <li id="st-2"><span>2</span>Confirm deposit</li>
-          <li id="st-3"><span>3</span>Customer updated</li>
+        <ol class="stepper" aria-label="Reservation progress">
+          <li id="st-1"><span class="dot">1</span><span class="st-text">Reserve a seat<small class="st-state"></small></span></li>
+          <li id="st-2"><span class="dot">2</span><span class="st-text">Confirm deposit<small class="st-state"></small></span></li>
+          <li id="st-3"><span class="dot">3</span><span class="st-text">Customer updated<small class="st-state"></small></span></li>
         </ol>
+        <p id="rs-next" class="next-step"></p>
 
-        <div class="step-block">
-          <div class="field">
-            <span class="field-label"><label for="rs-customer">Customer</label><span class="tip" data-tip="customer"></span></span>
-            <select id="rs-customer"></select>
+        <section class="step-panel" id="panel-1" aria-labelledby="panel-1-title">
+          <h3 id="panel-1-title" class="step-title"><span class="dot">1</span>Reserve a seat</h3>
+          <div class="step-block">
+            <div class="field">
+              <span class="field-label"><label for="rs-customer">Customer</label><span class="tip" data-tip="customer"></span></span>
+              <select id="rs-customer"></select>
+            </div>
+            <button type="button" class="btn btn-primary" id="reserve">Reserve a seat</button>
           </div>
-          <button type="button" class="btn btn-primary" id="reserve">Reserve a seat</button>
-        </div>
-        <p id="rs-feedback" class="feedback" role="status" aria-live="polite"></p>
+          <p id="rs-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </section>
 
-        <fieldset class="step-block deposit" id="deposit-panel" disabled>
-          <legend>Confirm the deposit for <b id="deposit-for">the held seat</b> <span class="tip" data-tip="deposit"></span></legend>
-          <p class="deposit-locked">Step 2 opens after you reserve a seat.</p>
-          <p class="hint">Pretend you are the payment desk. Pick what the payment company told you, then press Confirm deposit.</p>
+        <fieldset class="step-panel deposit" id="deposit-panel" disabled>
+          <legend class="step-title"><span class="dot">2</span>Confirm the deposit<span class="deposit-for" id="deposit-for"></span> <span class="tip" data-tip="deposit"></span></legend>
+          <p class="deposit-locked">Opens after you reserve a seat.</p>
+          <p class="hint">You are the payment desk. Pick what the payment company reported, then press Confirm deposit.</p>
           <div class="radios">
             <label><input type="radio" name="outcome" value="received" checked> <span><b>Deposit received</b><small>The money arrived.</small></span></label>
             <label><input type="radio" name="outcome" value="failed"> <span><b>Deposit failed</b><small>The card was declined.</small></span></label>
             <label><input type="radio" name="outcome" value="delayed"> <span><b>Still processing</b><small>The bank has not answered yet.</small></span></label>
           </div>
           <button type="button" class="btn btn-primary" id="confirm-deposit">Confirm deposit</button>
-          <p class="r8-note"><b>Not decided yet (R8):</b> the business has not said what should happen when a deposit fails or is late, when a seat is undone, or when two people reserve at once. Whatever this build does is one behavior to observe. It is not the rule.</p>
         </fieldset>
 
         <div id="reserve-confirm" class="rs-confirm" hidden></div>
       </article>
 
-      <article class="card" aria-labelledby="rs-list-title">
-        <h2 id="rs-list-title" class="card-title">Reservations for this event <span class="tip" data-tip="statuses"></span></h2>
-        <div class="table-wrap"><table class="table" id="rs-table">
-          <thead><tr><th scope="col">Seat</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col">Deposit</th><th scope="col">Update</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
-          <tbody></tbody>
-        </table></div>
-        <p class="table-foot">After each step, also check the <a href="#customer-inbox">Customer inbox</a> and the <a href="#activity">Activity log</a>.</p>
-      </article>
+      <div class="side-stack">
+        <article class="card" aria-labelledby="rs-list-title">
+          <h2 id="rs-list-title" class="card-title">Reservations <span class="count" id="rs-count">0</span> <span class="tip" data-tip="statuses"></span></h2>
+          <ul class="rs-list" id="rs-list"></ul>
+        </article>
+        <article class="card check-card" aria-labelledby="check-title">
+          <h2 id="check-title" class="card-title">After each step, check</h2>
+          <a class="check-link" href="#customer-inbox"><span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>Customer inbox</b><span class="d">Did the right customer get one update?</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="check-link" href="#activity"><span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg></span><span><b>Activity log</b><span class="d">Is every step recorded, including undo?</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <aside class="quiet-note" aria-label="Rules not decided yet">
+          <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><b>Not decided yet (R8).</b> The business has not said what should happen when a deposit fails or is late, when a seat is undone, or when two people reserve at once. What this build does is one behavior to observe. It is not the rule.</p>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -210,12 +224,20 @@
       <p class="eyebrow">Bookings · used in Labs 00, 01, 05 and 07</p>
       <h1 id="crm-title">Allocation dashboard</h1>
       <p class="lead">Look up seat <b>AL-01</b>, a reservation that is already in the system.</p>
+      <details class="info" data-about="crm"></details>
     </div>
     <div class="page-actions"><button type="button" class="btn btn-primary" id="load">Load allocation</button></div>
   </header>
-  <details class="info" data-about="crm"></details>
-  <article class="card result-card" aria-labelledby="alloc-card-title">
-    <h2 id="alloc-card-title" class="card-title">Allocation AL-01 <span class="tip" data-tip="allocation"></span></h2>
+  <article class="card record" aria-labelledby="alloc-card-title">
+    <header class="record-head">
+      <span class="record-icon" aria-hidden="true"><svg class="ico"><use href="#i-ticket"/></svg></span>
+      <div><h2 id="alloc-card-title">Allocation AL-01 <span class="tip" data-tip="allocation"></span></h2><p class="record-sub">Spring Community Festival · Atlas</p></div>
+    </header>
+    <dl class="record-facts">
+      <div><dt>Record</dt><dd class="mono">AL-01</dd></div>
+      <div><dt>Event</dt><dd>EV-01</dd></div>
+      <div><dt>Organization</dt><dd>Atlas</dd></div>
+    </dl>
     <div class="result" id="alloc-result" data-state="idle">
       <svg class="ico result-ico" aria-hidden="true"><use href="#i-ticket"/></svg>
       <div><output id="allocation" aria-live="polite">Not loaded</output><p id="allocation-help" class="result-help">Press <b>Load allocation</b> to ask the server for this record.</p></div>
@@ -231,29 +253,34 @@
       <p class="eyebrow">Customers · used in Labs 02, 05 and 06</p>
       <h1 id="contacts-title">Contacts</h1>
       <p class="lead">The customer list for the organization picked in Test setup.</p>
+      <details class="info" data-about="contacts"></details>
     </div>
-    <div class="page-actions"><button type="button" class="btn btn-primary" id="list">List contacts</button></div>
   </header>
-  <details class="info" data-about="contacts"></details>
   <article class="card">
-    <div class="lookup">
-      <div class="field">
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="list">List contacts</button>
+      <span class="toolbar-or">or look up one</span>
+      <div class="lookup">
         <span class="field-label"><label for="contact">Contact ID</label><span class="tip" data-tip="contactId"></span></span>
-        <input id="contact" value="A-101" autocomplete="off" spellcheck="false">
+        <div class="lookup-row"><input id="contact" value="A-101" autocomplete="off" spellcheck="false"><button type="button" class="btn btn-secondary" id="detail">View contact</button></div>
       </div>
-      <button type="button" class="btn btn-secondary" id="detail">View contact</button>
     </div>
     <p id="contacts-summary" class="feedback" role="status" aria-live="polite"></p>
+    <div id="contacts-empty" class="empty-inline">No contacts shown yet. Press <b>List contacts</b>, or type an ID and press <b>View contact</b>.</div>
     <div class="table-wrap"><table class="table" id="contacts-table" hidden>
       <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Organization</th><th scope="col">Interest</th><th scope="col">Accepts messages <span class="tip" data-tip="consent"></span></th></tr></thead>
       <tbody></tbody>
     </table></div>
     <details class="tech"><summary>Technical details</summary><pre id="contacts">No request yet</pre></details>
   </article>
-  <article class="card" aria-labelledby="send-title">
-    <h2 id="send-title" class="card-title">Send an inquiry update <span class="tip" data-tip="send"></span></h2>
-    <p class="hint">Asks the server whether your Training role may message customers. It is a simulation: nothing is actually sent.</p>
-    <button type="button" class="btn btn-secondary" id="send">Send inquiry update (simulation)</button>
+  <article class="card send-card" aria-labelledby="send-title">
+    <div class="send-row">
+      <div>
+        <h2 id="send-title" class="card-title">Send an inquiry update <span class="tip" data-tip="send"></span></h2>
+        <p class="hint">Asks whether your Training role may message customers. Nothing is actually sent.</p>
+      </div>
+      <button type="button" class="btn btn-secondary" id="send">Send inquiry update (simulation)</button>
+    </div>
     <p id="send-summary" class="feedback" role="status" aria-live="polite"></p>
     <details class="tech"><summary>Technical details</summary><pre id="send-result">No request yet</pre></details>
   </article>
@@ -266,16 +293,22 @@
       <p class="eyebrow">Bookings · used in Lab 04</p>
       <h1 id="inbox-title">Customer inbox</h1>
       <p class="lead">What a customer would see in their email. Pick a customer to look over their shoulder.</p>
+      <details class="info" data-about="inbox"></details>
     </div>
     <div class="page-actions"><button type="button" class="btn btn-secondary" id="inbox-refresh">Refresh inbox</button></div>
   </header>
-  <details class="info" data-about="inbox"></details>
   <article class="card mail">
-    <div class="field mail-pick">
-      <span class="field-label"><label for="inbox-customer">Customer</label><span class="tip" data-tip="inboxCustomer"></span></span>
-      <select id="inbox-customer"><option value="A-101">Alex Example (A-101, Atlas)</option><option value="A-102">Avery Example (A-102, Atlas)</option><option value="B-201">Blair Example (B-201, Beacon)</option></select>
+    <div class="mail-top">
+      <div class="field mail-pick">
+        <span class="field-label"><label for="inbox-customer">Customer</label><span class="tip" data-tip="inboxCustomer"></span></span>
+        <select id="inbox-customer"><option value="A-101">Alex Example (A-101, Atlas)</option><option value="A-102">Avery Example (A-102, Atlas)</option><option value="B-201">Blair Example (B-201, Beacon)</option></select>
+      </div>
+      <p class="mail-count" id="inbox-count"></p>
     </div>
-    <ul id="inbox-list" class="mail-list" aria-live="polite"></ul>
+    <div class="mail-layout">
+      <ul id="inbox-list" class="mail-list" aria-label="Messages"></ul>
+      <div id="inbox-read" class="mail-read" aria-live="polite"></div>
+    </div>
   </article>
 </section>
 
@@ -286,15 +319,12 @@
       <p class="eyebrow">Bookings · used in Lab 04</p>
       <h1 id="activity-title">Activity log</h1>
       <p class="lead">Every reservation step, who did it, and when. Also called an <b>audit trail</b>.</p>
+      <details class="info" data-about="audit"></details>
     </div>
     <div class="page-actions"><button type="button" class="btn btn-secondary" id="audit-refresh">Refresh log</button></div>
   </header>
-  <details class="info" data-about="audit"></details>
   <article class="card">
-    <div class="table-wrap"><table class="table" id="audit-table">
-      <thead><tr><th scope="col">#</th><th scope="col">Who</th><th scope="col">What happened</th><th scope="col">Seat</th><th scope="col">Customer</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
+    <ol id="audit-list" class="timeline" aria-label="Activity, newest first"></ol>
   </article>
 </section>
 
@@ -305,14 +335,18 @@
       <p class="eyebrow">Customers · used in Lab 09</p>
       <h1 id="integration-title">Inbox → CRM</h1>
       <p class="lead">Pretend an email just arrived. Deliver it to the customer system and see what gets saved.</p>
+      <details class="info" data-about="integration"></details>
     </div>
   </header>
-  <details class="info" data-about="integration"></details>
   <div class="two-col">
     <article class="card">
-      <h2 class="card-title"><label for="event">Synthetic event JSON</label> <span class="tip" data-tip="json"></span></h2>
-      <p class="hint">Paste a case from the lab's case cards, replacing everything in the box.</p>
-      <textarea id="event" spellcheck="false">{"messageId":"m-001","consent":false,"confidence":0.95}</textarea>
+      <h2 class="card-title"><svg class="ico title-ico" aria-hidden="true"><use href="#i-mail"/></svg>Incoming email</h2>
+      <div class="field">
+        <span class="field-label"><label for="event">Synthetic event JSON</label><span class="tip" data-tip="json"></span></span>
+        <textarea id="event" spellcheck="false" aria-describedby="event-hint">{"messageId":"m-001","consent":false,"confidence":0.95}</textarea>
+      </div>
+      <p class="hint" id="event-hint">A sample email, written as JSON. Paste a case from the lab's case cards, replacing everything in the box.</p>
+      <dl class="parsed" id="event-parsed" aria-live="polite"></dl>
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="ingest">Deliver event</button>
         <button type="button" class="btn btn-secondary" id="events">View stored events</button>
@@ -321,12 +355,12 @@
       <details class="tech"><summary>Technical details</summary><pre id="event-result">No request yet</pre></details>
     </article>
     <article class="card">
-      <h2 class="card-title">Stored events <span class="tip" data-tip="stored"></span></h2>
+      <h2 class="card-title"><svg class="ico title-ico" aria-hidden="true"><use href="#i-users"/></svg>Saved in the customer system <span class="tip" data-tip="stored"></span></h2>
       <div class="table-wrap"><table class="table" id="events-table">
-        <thead><tr><th scope="col">Message ID</th><th scope="col">State</th><th scope="col">Queued update</th><th scope="col">Consent</th><th scope="col">Confidence</th></tr></thead>
+        <thead><tr><th scope="col">Message</th><th scope="col">Filed as</th><th scope="col">Customer update</th><th scope="col">Accepts messages</th><th scope="col">Confidence</th></tr></thead>
         <tbody><tr class="empty-row"><td colspan="5">Press <b>View stored events</b> to see what the server has saved.</td></tr></tbody>
       </table></div>
-      <p class="table-foot">Events stay in memory until the server restarts. Nothing is sent anywhere.</p>
+      <p class="table-foot">Saved events stay in memory until the server restarts. Nothing is sent anywhere.</p>
     </article>
   </div>
 </section>
@@ -338,23 +372,28 @@
       <p class="eyebrow">Marketing · used in Lab 08</p>
       <h1 id="showroom-title">Launch preview</h1>
       <p class="lead">The public page visitors see. Check that it looks right and works on a phone and with a keyboard.</p>
+      <details class="info" data-about="showroom"></details>
     </div>
     <div class="field theme-field">
       <span class="field-label"><label for="theme">Theme</label><span class="tip" data-tip="theme"></span></span>
       <select id="theme"><option>Community festival</option><option>Gaming tournament</option><option>Creative pop-up shop</option><option>Community Launch owners event</option></select>
     </div>
   </header>
-  <details class="info" data-about="showroom"></details>
   <div class="browser" aria-label="Preview of the public page" role="group">
     <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>communitylaunch.example/launch</em></div>
     <div class="showroom">
+      <div class="site-nav" aria-hidden="true"><b>Community Launch</b><span>Events</span><span>About</span><span>Contact</span></div>
       <div class="showroom-hero">
         <p class="showroom-kicker">Community Launch presents</p>
         <h2 id="brand">Community festival</h2>
-        <p class="showroom-meta">Saturday, May 15 · Riverside Park Pavilion</p>
+        <p class="showroom-meta">Saturday, May 15 · 10 a.m.–4 p.m. · Riverside Park Pavilion</p>
+        <p class="showroom-blurb">Food trucks, local makers, live music and a kids' corner. One day, one park, everyone welcome.</p>
       </div>
       <div class="package">
+        <p class="package-tag">Most popular</p>
         <h3>Your next great experience</h3>
+        <p class="package-price"><b>$25</b> per person</p>
+        <ul class="package-list"><li>All-day entry</li><li>Reserved seat at the main stage</li><li>Two food tokens</li></ul>
         <p class="caption">Select your preferred package. Spaces are limited.</p>
         <button type="button" class="btn btn-primary" id="choose">Choose package</button>
         <output id="choice" aria-live="polite">No package selected</output>

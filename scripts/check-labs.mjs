@@ -109,7 +109,7 @@ try {
 
   // Lab 04: reserve, confirm the deposit, customer update, activity log. Candidate B shows the comparison behavior.
   const reset=()=>page.evaluate(()=>Promise.all(['buggy','fixed'].map(m=>fetch('/api/practice/reset?mode='+m,{method:'POST'}))));
-  const rows=()=>page.$$eval('#rs-table tbody tr:not(.empty-row)',r=>r.map(x=>[...x.cells].slice(0,5).map(c=>c.textContent)));
+  const rows=()=>page.$$eval('#rs-list .rs-item',r=>r.map(x=>[x.dataset.id,x.querySelector('b').textContent,x.dataset.status]));
   const settle=()=>page.evaluate(()=>new Promise(r=>setTimeout(r,250)));
   for(const mode of ['buggy','fixed']) {
     await reset();
@@ -117,6 +117,7 @@ try {
     await open('reservations');await settle();
     assert.equal(await page.$eval('#seats-left',e=>e.textContent),'3');
     assert.equal(await page.$eval('#deposit-panel',e=>e.disabled),true);
+    assert.match(await page.$eval('#rs-next',e=>e.textContent),/Next: pick a customer/);
     await page.select('#rs-customer','A-101');
     await page.click('#reserve',{count:2});await settle();
     assert.equal((await rows()).length,mode==='buggy'?2:1,'double click');
@@ -136,7 +137,7 @@ try {
     await page.setViewport({width:1440,height:1000});
     await page.click('[data-undo="AL-02"]');await settle();
     await open('activity');await settle();
-    const log=await page.$$eval('#audit-table tbody td:nth-child(3)',c=>c.map(x=>x.textContent));
+    const log=await page.$$eval('#audit-list .what',c=>c.map(x=>x.textContent));
     assert.equal(log.some(x=>/undone/.test(x)),mode==='fixed','undo recorded');
     await open('customer-inbox');await page.select('#inbox-customer','A-101');await settle();
     assert.equal(await page.$$eval('#inbox-list .subj',s=>s.length),1);
