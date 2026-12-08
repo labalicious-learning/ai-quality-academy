@@ -33,7 +33,7 @@ Ask: “Trace Send inquiry update from the click handler through the local route
 
 ## 3. Verify three references yourself
 
-Open `sandbox/index.html`, `sandbox/server.mjs` and `sandbox/domain.mjs`. Use your editor's Find command for `send` or the name the assistant cited. Check that each claimed function and behavior exists.
+Open `sandbox/index.html` (the screens and buttons), `sandbox/app.js` (what each button does), `sandbox/server.mjs` and `sandbox/domain.mjs`. Use your editor's Find command for `send` or the name the assistant cited. Check that each claimed function and behavior exists.
 
 Create `investigation.md` with this table:
 

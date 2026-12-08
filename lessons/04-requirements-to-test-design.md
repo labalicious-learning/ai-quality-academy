@@ -35,7 +35,7 @@ Give teams the fictional Community Launch story: “A concierge can reserve an a
 
 ## Independent lab — after class
 
-Lab: teams build a test charter, risk table, and priority order. Require one accessibility, security, and integration case. Budget about 35 minutes of focused practice; setup and troubleshooting may need additional time. Work solo or arrange a partner outside class. Use the lab’s linked resources and step-by-step walkthrough. Save the existing deliverables and use the [submission workflow](../SUBMISSIONS.md). Bring one verified result or a specific blocker to the next class; arrange help if you cannot finish. Product Studio homework remains separate.
+Lab: teams build a test charter, risk table, and priority order, then run their first three tests on the practice app's Events screen against Candidate A and Candidate B. Require one accessibility, security, and integration case. Budget about 35 minutes for the charter and 20 for the runs; setup and troubleshooting may need additional time. Work solo or arrange a partner outside class. Use the lab’s linked resources and step-by-step walkthrough. Save the existing deliverables and use the [submission workflow](../SUBMISSIONS.md). Bring one verified result or a specific blocker to the next class; arrange help if you cannot finish. Product Studio homework remains separate.
 
 
 ## Formative coaching

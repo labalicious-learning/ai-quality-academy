@@ -118,6 +118,7 @@
       [areaDone > 0 && sourced, 'Every risk says whether its expected result comes from a rule or a question'],
       [f.aiRows.filter(r => filled(r.suggestion) && r.verdict).length >= 1, 'AI (or partner) suggestions are marked keep, reject or needs clarification, with a reason'],
       [f.tests.every(t => ['name', 'reason', 'rule', 'setup', 'steps', 'expected', 'evidence', 'how'].every(k => filled(t[k]))), 'Your first three tests are fully written up: name, reason, rule or question, setup, steps, expected result, evidence and how to run it'],
+      [f.tests.every(t => filled(t.seen)), 'You ran your first three tests in the practice app and wrote what you saw'],
       [filled(f.decisions), 'Open decisions and who makes them are listed']
     ];
     document.getElementById('cb-checklist').innerHTML = '';
@@ -145,9 +146,9 @@
     L.push('', '**Test write-ups (first three tests):**', '');
     f.tests.forEach(t => {
       L.push(`- **Test:** ${t.name || ''}`, `- **Requirement or open question:** ${t.rule || ''}`, `- **Setup:** ${t.setup || ''}`, `- **Steps:** ${t.steps || ''}`,
-        `- **Expected result:** ${t.expected || ''}`, `- **Evidence to capture:** ${t.evidence || ''}`, `- **Run it as:** ${t.how || ''}`, '');
+        `- **Expected result:** ${t.expected || ''}`, `- **Evidence to capture:** ${t.evidence || ''}`, `- **What I saw when I ran it (Candidate A / Candidate B):** ${t.seen || ''}`, `- **Run it as:** ${t.how || ''}`, '');
     });
-    L.push('**Definition of done:**', '', 'Every required area has a row; every expected result cites a requirement or is a question with a decision owner and a conditional test; the first three tests are chosen, explained and written up.', '');
+    L.push('**Definition of done:**', '', 'Every required area has a row; every expected result cites a requirement or is a question with a decision owner and a conditional test; the first three tests are chosen, explained, written up and run on both candidates.', '');
     return L.join('\n');
   }
 

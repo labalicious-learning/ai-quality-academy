@@ -1,55 +1,366 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community Launch Lab</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172a35;font:18px/1.5 Arial,sans-serif}header{background:#172a35;color:white;padding:32px}main{max-width:1000px;margin:auto;padding:24px}h1{margin:0}h2{font-size:24px}label{display:inline-block;margin:8px}select,input,button,textarea{font:inherit;padding:9px;border:1px solid #789;border-radius:6px}button{background:#168478;color:white;cursor:pointer;margin:5px}button:focus-visible,a:focus-visible{outline:4px solid #e95c22;outline-offset:3px}article{background:white;padding:22px;border-radius:12px;margin:20px 0;box-shadow:0 3px 12px #172a3510}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8efea;padding:15px}textarea{width:100%;height:140px}.showroom{padding:24px;background:#dce8e5;position:relative}.bad .showroom{width:720px}.bad .caption{color:#c4d2ce}small{display:block}nav a{margin-right:15px}output{display:block}
-</style>
-<header><small>LABALICIOUS ACADEMY · LOCAL SIMULATION</small><h1 id="brand">Community Launch Lab</h1><p>Practice with a launch workflow. Every person, event and message is fictional.</p></header>
-<main><nav><a href="#crm">CRM</a><a href="#showroom">Showroom</a><a href="#integration">Integration</a></nav>
-<article><h2>Choose your mission</h2>
-<label>Theme <select id="theme"><option>Community festival</option><option>Gaming tournament</option><option>Creative pop-up shop</option><option>Community Launch owners event</option></select></label>
-<label>Candidate <select id="mode"><option value="buggy">Candidate A</option><option value="fixed">Candidate B</option></select></label>
-<label>Organization <select id="tenant"><option>Atlas</option><option>Beacon</option></select></label>
-<label>Training role <select id="role"><option>staff</option><option>concierge</option><option>owner</option></select></label>
-<p>These selectors simulate identities. They are not real login, OAuth or database security.</p></article>
-<article id="crm"><h2>Allocation dashboard</h2><button id="load">Load allocation</button><output id="allocation" aria-live="polite">Not loaded</output>
-<h2>Contacts</h2><button id="list">List contacts</button><label>Contact ID <input id="contact" value="A-101"></label><button id="detail">View contact</button><pre id="contacts">No request yet</pre>
-<button id="send">Send inquiry update (simulation)</button><output id="send-result" aria-live="polite"></output></article>
-<article id="showroom"><h2>Launch preview</h2><div class="showroom"><h3>Your next great experience</h3><p class="caption">Select your preferred package. Spaces are limited.</p><button id="choose">Choose package</button><output id="choice" aria-live="polite">No package selected</output></div></article>
-<article id="integration"><h2>Inbox → CRM simulator</h2><label for="event">Synthetic event JSON</label><textarea id="event">{"messageId":"m-001","consent":false,"confidence":0.95}</textarea><button id="ingest">Deliver event</button><button id="events">View stored events</button><pre id="event-result">No request yet</pre><p>Events stay in memory until the server restarts. Nothing is sent externally.</p></article>
-</main>
-<script>
-const el=id=>document.getElementById(id);
-const options=()=>new URLSearchParams({mode:el('mode').value,tenant:el('tenant').value,role:el('role').value});
-async function request(path,init){const r=await fetch(path+'?'+options(),init);return {status:r.status,body:await r.json()};}
-let selectionVersion=0;
-const pending=new Map();
-async function show(target,path,init,format=r=>JSON.stringify(r,null,2)) {
-  const version=selectionVersion, ticket=Symbol();
-  pending.set(target,ticket);
-  el(target).textContent='Loading…';
-  try {
-    const result=await request(path,init);
-    if(version===selectionVersion && pending.get(target)===ticket) el(target).textContent=format(result);
-  } catch {
-    if(version===selectionVersion && pending.get(target)===ticket) el(target).textContent='Request failed. Check the local server; no API outcome verified.';
-  }
-}
-el('load').onclick=()=>show('allocation','/api/allocation',undefined,r=>r.status===200?'Allocation '+r.body.id+': '+r.body.status:'Unable to load allocation');
-el('list').onclick=()=>show('contacts','/api/contacts');
-el('detail').onclick=()=>show('contacts','/api/contacts/'+encodeURIComponent(el('contact').value));
-el('send').onclick=()=>show('send-result','/api/send');
-el('choose').onclick=()=>el('choice').textContent='Package selected';
-el('ingest').onclick=()=>show('event-result','/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:el('event').value});
-el('events').onclick=()=>show('event-result','/api/events');
-el('theme').onchange=()=>el('brand').textContent=el('theme').value;
-function resetObservations(){
-  selectionVersion++;
-  pending.clear();
-  document.body.className=el('mode').value==='buggy'?'bad':'';
-  el('allocation').textContent='Not loaded';
-  for(const id of ['contacts','send-result','event-result']) el(id).textContent='No request yet';
-  el('choice').textContent='No package selected';
-}
-for(const id of ['mode','tenant','role']) el(id).onchange=resetObservations;
-el('mode').onchange();
-</script></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community Launch Lab · practice app</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v11" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.6c2.4.2 4 1.9 4.6 5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5"/><path d="M5.5 5h13l2 8.5V19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-5.5z"/><path d="M12 7.5v5m-2.3-2.3L12 12.5l2.3-2.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5h13v15h-13a2 2 0 0 0-2 2z"/><path d="M4.5 20.5v-15M8.5 8h7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5.5L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L13.5 9V3.5"/><path d="m9.5 15 2 2 3.5-4"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<div class="practice-strip">
+  <span class="strip-text"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg><b>Practice app</b> <span class="strip-more">· Labalicious AI Quality Academy · every person, event and payment here is made up</span></span>
+  <span id="build-badge" class="build-badge" data-mode="buggy">Candidate A</span>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="product" href="#start">
+      <span class="product-mark" aria-hidden="true">CL</span>
+      <span><span class="product-name">Community Launch</span><span class="product-sub">Event bookings &amp; customers</span></span>
+    </a>
+    <nav class="nav" aria-label="Screens">
+      <p class="nav-group">Get started</p>
+      <a href="#start" data-view="start"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Start here</a>
+      <p class="nav-group">Bookings</p>
+      <a href="#reservations" data-view="reservations"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Events</a>
+      <a href="#crm" data-view="crm"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>Allocations</a>
+      <a href="#customer-inbox" data-view="customer-inbox"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Customer inbox</a>
+      <a href="#activity" data-view="activity"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Activity log</a>
+      <p class="nav-group">Customers</p>
+      <a href="#contacts-screen" data-view="contacts-screen"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Contacts</a>
+      <a href="#integration" data-view="integration"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox → CRM</a>
+      <p class="nav-group">Marketing</p>
+      <a href="#showroom" data-view="showroom"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>Launch preview</a>
+    </nav>
+    <button type="button" class="sidebar-help" id="show-intro">How to use this practice app</button>
+  </aside>
+
+  <div class="main-col">
+    <section class="setup" aria-labelledby="setup-title">
+      <div class="setup-head">
+        <h2 id="setup-title">Test setup <span class="tip" data-tip="setup"></span></h2>
+        <p id="build-note" class="build-note"></p>
+      </div>
+      <div class="setup-fields">
+        <div class="field">
+          <span class="field-label"><label for="mode">Candidate</label><span class="tip" data-tip="candidate"></span></span>
+          <select id="mode"><option value="buggy">Candidate A</option><option value="fixed">Candidate B</option></select>
+        </div>
+        <div class="field">
+          <span class="field-label"><label for="tenant">Organization</label><span class="tip" data-tip="organization"></span></span>
+          <select id="tenant"><option>Atlas</option><option>Beacon</option></select>
+        </div>
+        <div class="field">
+          <span class="field-label"><label for="role">Training role</label><span class="tip" data-tip="role"></span></span>
+          <select id="role"><option value="staff">Staff</option><option value="concierge">Concierge</option><option value="owner">Owner</option><option value="customer">Customer</option></select>
+        </div>
+      </div>
+      <p id="setup-changed" class="setup-changed" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside id="lab-banner" class="lab-banner" hidden aria-label="Your lab">
+      <div class="lab-banner-main">
+        <span class="lab-chip" id="lab-chip"></span>
+        <div><b id="lab-banner-title"></b><span id="lab-banner-where" class="lab-banner-where"></span></div>
+      </div>
+      <div class="lab-banner-actions">
+        <a id="lab-banner-steps" class="btn btn-quiet btn-sm" href="#start">See my steps</a>
+        <a id="lab-banner-link" class="btn btn-quiet btn-sm" target="_blank" rel="noopener">Lab page <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+
+<!-- ================= START HERE ================= -->
+<section class="view" id="view-start" data-view="start" aria-labelledby="start-title">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Welcome</p>
+      <h1 id="start-title">Start here</h1>
+      <p class="lead">This is a pretend event-booking business called <b>Community Launch</b>. You test it the way you would inspect a job site: look, try things, and write down what you see.</p>
+    </div>
+  </header>
+
+  <section id="intro" class="intro card" aria-labelledby="intro-title">
+    <div class="intro-head">
+      <h2 id="intro-title">How to use this practice app</h2>
+      <button type="button" class="btn btn-quiet btn-sm" id="hide-intro">Got it, hide this</button>
+    </div>
+    <ol class="intro-steps">
+      <li><span class="num">1</span><div><b>Pick your lab below.</b> The app shows you which screen to open and what to click, step by step.</div></li>
+      <li><span class="num">2</span><div><b>Set the Test setup bar</b> at the top. It decides which version of the app you are testing and who you are pretending to be.</div></li>
+      <li><span class="num">3</span><div><b>Do one thing at a time.</b> After each click, a message tells you what happened. Every screen has an <span class="i-demo" aria-hidden="true">i</span> button that explains it.</div></li>
+      <li><span class="num">4</span><div><b>Write down what you saw,</b> not what you expected. Take a screenshot that shows the Test setup bar.</div></li>
+    </ol>
+    <p class="intro-note"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Nothing here is real. No money moves, no email leaves your computer, and no real person is involved. You cannot break anything: if things get messy, stop the server and start it again.</span></p>
+  </section>
+
+  <section aria-labelledby="labs-title">
+    <div class="section-head"><h2 id="labs-title">Which lab are you doing?</h2><p>Choose one. You can change it any time.</p></div>
+    <div id="lab-guide" class="lab-guide card" hidden aria-live="polite"></div>
+    <div id="lab-grid" class="lab-grid"></div>
+  </section>
+
+  <section aria-labelledby="map-title">
+    <div class="section-head"><h2 id="map-title">What's in this app</h2><p>Each screen is one part of the business.</p></div>
+    <div id="screen-map" class="screen-map"></div>
+  </section>
+</section>
+
+<!-- ================= EVENTS / RESERVATIONS (LAB 04) ================= -->
+<section class="view" id="view-reservations" data-view="reservations" aria-labelledby="events-title" hidden>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Bookings · used in Lab 04</p>
+      <h1 id="events-title">Events</h1>
+      <p class="lead">Reserve a seat for a customer, confirm their deposit, and send them an update.</p>
+    </div>
+    <div class="page-actions"><button type="button" class="btn btn-quiet" id="rs-reset">Start Lab 04 over</button></div>
+  </header>
+  <details class="info" data-about="reservations"></details>
+
+  <div id="rs-empty" class="empty card" hidden></div>
+  <div id="rs-area">
+    <article class="event-card card" aria-labelledby="event-name">
+      <div class="event-date" aria-hidden="true"><span>MAY</span><b>15</b></div>
+      <div class="event-body">
+        <p class="eyebrow"><span id="event-org" class="org-chip">Atlas</span> <span id="event-id">EV-01</span></p>
+        <h2 id="event-name">Spring Community Festival</h2>
+        <p class="event-meta"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span id="event-when"></span></span><span><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span id="event-venue"></span></span></p>
+      </div>
+      <div class="seats">
+        <span class="seats-label">Seats left <span class="tip" data-tip="seats"></span></span>
+        <span class="seats-num"><b id="seats-left">–</b> <span>of <span id="seats-total">20</span></span></span>
+        <span class="meter" aria-hidden="true"><span id="seats-meter"></span></span>
+      </div>
+    </article>
+
+    <div class="rs-grid">
+      <article class="card" aria-labelledby="new-rs-title">
+        <h2 id="new-rs-title" class="card-title">New reservation <span class="tip" data-tip="reservation"></span></h2>
+        <ol class="stepper" aria-label="Reservation steps">
+          <li id="st-1" class="is-current"><span>1</span>Reserve a seat</li>
+          <li id="st-2"><span>2</span>Confirm deposit</li>
+          <li id="st-3"><span>3</span>Customer updated</li>
+        </ol>
+
+        <div class="step-block">
+          <div class="field">
+            <span class="field-label"><label for="rs-customer">Customer</label><span class="tip" data-tip="customer"></span></span>
+            <select id="rs-customer"></select>
+          </div>
+          <button type="button" class="btn btn-primary" id="reserve">Reserve a seat</button>
+        </div>
+        <p id="rs-feedback" class="feedback" role="status" aria-live="polite"></p>
+
+        <fieldset class="step-block deposit" id="deposit-panel" disabled>
+          <legend>Confirm the deposit for <b id="deposit-for">the held seat</b> <span class="tip" data-tip="deposit"></span></legend>
+          <p class="deposit-locked">Step 2 opens after you reserve a seat.</p>
+          <p class="hint">Pretend you are the payment desk. Pick what the payment company told you, then press Confirm deposit.</p>
+          <div class="radios">
+            <label><input type="radio" name="outcome" value="received" checked> <span><b>Deposit received</b><small>The money arrived.</small></span></label>
+            <label><input type="radio" name="outcome" value="failed"> <span><b>Deposit failed</b><small>The card was declined.</small></span></label>
+            <label><input type="radio" name="outcome" value="delayed"> <span><b>Still processing</b><small>The bank has not answered yet.</small></span></label>
+          </div>
+          <button type="button" class="btn btn-primary" id="confirm-deposit">Confirm deposit</button>
+          <p class="r8-note"><b>Not decided yet (R8):</b> the business has not said what should happen when a deposit fails or is late, when a seat is undone, or when two people reserve at once. Whatever this build does is one behavior to observe. It is not the rule.</p>
+        </fieldset>
+
+        <div id="reserve-confirm" class="rs-confirm" hidden></div>
+      </article>
+
+      <article class="card" aria-labelledby="rs-list-title">
+        <h2 id="rs-list-title" class="card-title">Reservations for this event <span class="tip" data-tip="statuses"></span></h2>
+        <div class="table-wrap"><table class="table" id="rs-table">
+          <thead><tr><th scope="col">Seat</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col">Deposit</th><th scope="col">Update</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="table-foot">After each step, also check the <a href="#customer-inbox">Customer inbox</a> and the <a href="#activity">Activity log</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALLOCATIONS ================= -->
+<section class="view" id="view-crm" data-view="crm" aria-labelledby="crm-title" hidden>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Bookings · used in Labs 00, 01, 05 and 07</p>
+      <h1 id="crm-title">Allocation dashboard</h1>
+      <p class="lead">Look up seat <b>AL-01</b>, a reservation that is already in the system.</p>
+    </div>
+    <div class="page-actions"><button type="button" class="btn btn-primary" id="load">Load allocation</button></div>
+  </header>
+  <details class="info" data-about="crm"></details>
+  <article class="card result-card" aria-labelledby="alloc-card-title">
+    <h2 id="alloc-card-title" class="card-title">Allocation AL-01 <span class="tip" data-tip="allocation"></span></h2>
+    <div class="result" id="alloc-result" data-state="idle">
+      <svg class="ico result-ico" aria-hidden="true"><use href="#i-ticket"/></svg>
+      <div><output id="allocation" aria-live="polite">Not loaded</output><p id="allocation-help" class="result-help">Press <b>Load allocation</b> to ask the server for this record.</p></div>
+    </div>
+    <details class="tech"><summary>Technical details</summary><pre id="allocation-raw">No request yet</pre></details>
+  </article>
+</section>
+
+<!-- ================= CONTACTS ================= -->
+<section class="view" id="view-contacts-screen" data-view="contacts-screen" aria-labelledby="contacts-title" hidden>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Customers · used in Labs 02, 05 and 06</p>
+      <h1 id="contacts-title">Contacts</h1>
+      <p class="lead">The customer list for the organization picked in Test setup.</p>
+    </div>
+    <div class="page-actions"><button type="button" class="btn btn-primary" id="list">List contacts</button></div>
+  </header>
+  <details class="info" data-about="contacts"></details>
+  <article class="card">
+    <div class="lookup">
+      <div class="field">
+        <span class="field-label"><label for="contact">Contact ID</label><span class="tip" data-tip="contactId"></span></span>
+        <input id="contact" value="A-101" autocomplete="off" spellcheck="false">
+      </div>
+      <button type="button" class="btn btn-secondary" id="detail">View contact</button>
+    </div>
+    <p id="contacts-summary" class="feedback" role="status" aria-live="polite"></p>
+    <div class="table-wrap"><table class="table" id="contacts-table" hidden>
+      <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Organization</th><th scope="col">Interest</th><th scope="col">Accepts messages <span class="tip" data-tip="consent"></span></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <details class="tech"><summary>Technical details</summary><pre id="contacts">No request yet</pre></details>
+  </article>
+  <article class="card" aria-labelledby="send-title">
+    <h2 id="send-title" class="card-title">Send an inquiry update <span class="tip" data-tip="send"></span></h2>
+    <p class="hint">Asks the server whether your Training role may message customers. It is a simulation: nothing is actually sent.</p>
+    <button type="button" class="btn btn-secondary" id="send">Send inquiry update (simulation)</button>
+    <p id="send-summary" class="feedback" role="status" aria-live="polite"></p>
+    <details class="tech"><summary>Technical details</summary><pre id="send-result">No request yet</pre></details>
+  </article>
+</section>
+
+<!-- ================= CUSTOMER INBOX ================= -->
+<section class="view" id="view-customer-inbox" data-view="customer-inbox" aria-labelledby="inbox-title" hidden>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Bookings · used in Lab 04</p>
+      <h1 id="inbox-title">Customer inbox</h1>
+      <p class="lead">What a customer would see in their email. Pick a customer to look over their shoulder.</p>
+    </div>
+    <div class="page-actions"><button type="button" class="btn btn-secondary" id="inbox-refresh">Refresh inbox</button></div>
+  </header>
+  <details class="info" data-about="inbox"></details>
+  <article class="card mail">
+    <div class="field mail-pick">
+      <span class="field-label"><label for="inbox-customer">Customer</label><span class="tip" data-tip="inboxCustomer"></span></span>
+      <select id="inbox-customer"><option value="A-101">Alex Example (A-101, Atlas)</option><option value="A-102">Avery Example (A-102, Atlas)</option><option value="B-201">Blair Example (B-201, Beacon)</option></select>
+    </div>
+    <ul id="inbox-list" class="mail-list" aria-live="polite"></ul>
+  </article>
+</section>
+
+<!-- ================= ACTIVITY LOG ================= -->
+<section class="view" id="view-activity" data-view="activity" aria-labelledby="activity-title" hidden>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Bookings · used in Lab 04</p>
+      <h1 id="activity-title">Activity log</h1>
+      <p class="lead">Every reservation step, who did it, and when. Also called an <b>audit trail</b>.</p>
+    </div>
+    <div class="page-actions"><button type="button" class="btn btn-secondary" id="audit-refresh">Refresh log</button></div>
+  </header>
+  <details class="info" data-about="audit"></details>
+  <article class="card">
+    <div class="table-wrap"><table class="table" id="audit-table">
+      <thead><tr><th scope="col">#</th><th scope="col">Who</th><th scope="col">What happened</th><th scope="col">Seat</th><th scope="col">Customer</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </article>
+</section>
+
+<!-- ================= INBOX -> CRM ================= -->
+<section class="view" id="view-integration" data-view="integration" aria-labelledby="integration-title" hidden>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Customers · used in Lab 09</p>
+      <h1 id="integration-title">Inbox → CRM</h1>
+      <p class="lead">Pretend an email just arrived. Deliver it to the customer system and see what gets saved.</p>
+    </div>
+  </header>
+  <details class="info" data-about="integration"></details>
+  <div class="two-col">
+    <article class="card">
+      <h2 class="card-title"><label for="event">Synthetic event JSON</label> <span class="tip" data-tip="json"></span></h2>
+      <p class="hint">Paste a case from the lab's case cards, replacing everything in the box.</p>
+      <textarea id="event" spellcheck="false">{"messageId":"m-001","consent":false,"confidence":0.95}</textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="ingest">Deliver event</button>
+        <button type="button" class="btn btn-secondary" id="events">View stored events</button>
+      </div>
+      <p id="event-summary" class="feedback" role="status" aria-live="polite"></p>
+      <details class="tech"><summary>Technical details</summary><pre id="event-result">No request yet</pre></details>
+    </article>
+    <article class="card">
+      <h2 class="card-title">Stored events <span class="tip" data-tip="stored"></span></h2>
+      <div class="table-wrap"><table class="table" id="events-table">
+        <thead><tr><th scope="col">Message ID</th><th scope="col">State</th><th scope="col">Queued update</th><th scope="col">Consent</th><th scope="col">Confidence</th></tr></thead>
+        <tbody><tr class="empty-row"><td colspan="5">Press <b>View stored events</b> to see what the server has saved.</td></tr></tbody>
+      </table></div>
+      <p class="table-foot">Events stay in memory until the server restarts. Nothing is sent anywhere.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= LAUNCH PREVIEW ================= -->
+<section class="view" id="view-showroom" data-view="showroom" aria-labelledby="showroom-title" hidden>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Marketing · used in Lab 08</p>
+      <h1 id="showroom-title">Launch preview</h1>
+      <p class="lead">The public page visitors see. Check that it looks right and works on a phone and with a keyboard.</p>
+    </div>
+    <div class="field theme-field">
+      <span class="field-label"><label for="theme">Theme</label><span class="tip" data-tip="theme"></span></span>
+      <select id="theme"><option>Community festival</option><option>Gaming tournament</option><option>Creative pop-up shop</option><option>Community Launch owners event</option></select>
+    </div>
+  </header>
+  <details class="info" data-about="showroom"></details>
+  <div class="browser" aria-label="Preview of the public page" role="group">
+    <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>communitylaunch.example/launch</em></div>
+    <div class="showroom">
+      <p class="showroom-kicker">Community Launch presents</p>
+      <h2 id="brand">Community festival</h2>
+      <h3>Your next great experience</h3>
+      <p class="caption">Select your preferred package. Spaces are limited.</p>
+      <button type="button" class="btn btn-primary" id="choose">Choose package</button>
+      <output id="choice" aria-live="polite">No package selected</output>
+    </div>
+  </div>
+</section>
+
+    </main>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

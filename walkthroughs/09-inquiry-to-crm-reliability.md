@@ -16,7 +16,7 @@ Draw or write the future inquiry-to-CRM path. Label each component **implemented
 
 ## 2. Start from an empty server
 
-Stop your earlier local server with Control+C and restart using `npm start` (`npm.cmd start` if needed). Open http://127.0.0.1:4178, select **Candidate B**, then click **Integration** or scroll to **Inbox → CRM simulator**.
+Stop your earlier local server with Control+C and restart using `npm start` (`npm.cmd start` if needed). Open http://127.0.0.1:4178, select **Candidate B**, then click **Inbox → CRM** in the menu (under Customers) to open that screen. The message under the buttons explains each answer; **Technical details** shows the raw response.
 
 Click **View stored events** and record the starting count. Create a table with: candidate, attempt, message ID, POST status/body, stored count before/after, consent, confidence, state, queued and conclusion.
 
