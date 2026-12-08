@@ -496,6 +496,42 @@ textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,M
 .setup-fields{gap:16px}
 .setup-fields .field-label{gap:6px}
 
+/* ---- Round 4 ---- */
+.rs-grid{grid-template-columns:minmax(0,1fr) 320px}
+.main-stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.main-stack .card{margin:0}
+.rs-facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px;font-size:14px}
+.rs-facts em{font-style:normal;display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.rs-item .pill{font-size:13px;padding:4px 10px}
+.toolbar{align-items:flex-end;justify-content:space-between;gap:16px}
+.toolbar-all{display:flex;align-items:center;gap:10px}
+.toolbar-or{padding:0}
+.lookup-row input{width:180px}
+.result{padding:12px 14px;background:#fff;border:1px solid var(--line)}
+.result[data-state=bad]{background:#fff;border-color:#efc4bf;box-shadow:inset 4px 0 0 var(--red)}
+.result[data-state=ok]{background:#fff;border-color:#bfe3d2;box-shadow:inset 4px 0 0 var(--teal)}
+.result output{font-size:17px}
+.result-help{font-size:14px}
+.mail-list{background:#f7f6f2}
+.mail-list li{border-bottom:1px solid var(--line)}
+.mail-item.is-open{background:#fff;box-shadow:inset 4px 0 0 var(--teal)}
+.mail-layout{min-height:0}
+.mail-read{border-left:1px solid var(--line)}
+.mail-list:empty+.mail-read{border-left:0}
+.tl-item{grid-template-columns:24px minmax(0,1fr);padding-bottom:14px}
+.tl-item::before{top:26px;bottom:0}
+.tl-dot{margin-top:2px}
+.tl-step{display:block;margin-bottom:2px}
+.tl-item.latest .tl-body{margin:-6px 0 0 -4px;padding:6px 12px 8px}
+.setup{grid-template-columns:minmax(0,1fr) auto}
+.build-note{max-width:640px}
+.setup-fields select{min-width:150px}
+.field-label{color:#3f4d55}
+.lookup .field-label{justify-content:flex-start}
+.guide-head{grid-column:1/-1;margin-bottom:-14px;display:block}
+.guide-head h3{margin:0}
+.lab-card span.uses{color:var(--teal-dark);font-weight:600}
+
 /* Narrow screens */
 @media (max-width:1100px){
   .setup{grid-template-columns:1fr}
@@ -513,7 +549,7 @@ textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,M
   .product-mark{width:32px;height:32px;font-size:13px}
   .product-sub{display:none}
   .sidebar-help{margin:0 0 0 auto;padding:6px 10px;font-size:13px}
-  .nav{order:3;width:100%;flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px;scrollbar-width:thin}
+  .nav{order:3;width:100%;flex-direction:row;flex-wrap:wrap;gap:6px;padding-bottom:4px}
   .nav-group{display:none}
   .nav a{white-space:nowrap;padding:7px 11px;font-size:14px;background:#ffffff0d}
   .nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--mint)}
@@ -594,11 +630,6 @@ textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,M
   .mail-top{padding:14px 16px}
   .mail-pick{min-width:0;width:100%}
   .mail-read{padding:16px}
-  .tl-item{grid-template-columns:20px minmax(0,1fr)}
-  .tl-step{grid-column:2;grid-row:1}
-  .tl-dot{grid-column:1;grid-row:1/3;align-self:start;margin-top:22px}
-  .tl-body{grid-column:2;grid-row:2}
-  .tl-item::before{top:46px;bottom:-22px}
   .table-wrap{margin:0;padding:0;overflow:visible}
   .table thead{display:none}
   .table tr{display:block;padding:10px 0;border-bottom:1px solid #eeede8}
@@ -620,6 +651,14 @@ textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,M
   .table tr{display:flex;flex-direction:column}
   .theme-field{min-width:0}
   .bad .rs-confirm{display:none}
+  .nav a{padding:6px 10px;font-size:13px;gap:6px}
+  .nav a .ico{width:14px;height:14px}
+  .setup-fields select{min-width:0}
+  .lookup,.lookup-row{width:100%}
+  .toolbar-all{justify-content:space-between;padding-top:12px;border-top:1px solid #eeede8}
+  .lab-guide .guide-head{order:-2;margin:0}
+  .lab-guide .guide-side{order:-1;padding:0 0 16px;border-top:0;border-bottom:1px solid var(--line)}
+  .rs-facts{gap:4px 14px}
   .table td{display:grid;grid-template-columns:132px minmax(0,1fr);justify-content:start;justify-items:start;text-align:left;gap:10px}
   .table td::before{font-size:11px;letter-spacing:.04em}
   .table td.primary{display:flex}

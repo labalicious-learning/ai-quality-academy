@@ -163,6 +163,7 @@
     </article>
 
     <div class="rs-grid">
+      <div class="main-stack">
       <article class="card flow" aria-labelledby="new-rs-title">
         <h2 id="new-rs-title" class="card-title">Book a seat for a customer <span class="tip" data-tip="reservation"></span></h2>
         <p id="rs-next" class="next-step" aria-live="polite"></p>
@@ -197,12 +198,13 @@
           <div id="reserve-confirm" class="rs-confirm" hidden></div>
         </section>
       </article>
+      <article class="card" aria-labelledby="rs-list-title">
+        <h2 id="rs-list-title" class="card-title">Reservations <span class="count" id="rs-count">0</span> <span class="tip" data-tip="statuses"></span></h2>
+        <ul class="rs-list" id="rs-list"></ul>
+      </article>
 
+      </div>
       <div class="side-stack">
-        <article class="card" aria-labelledby="rs-list-title">
-          <h2 id="rs-list-title" class="card-title">Reservations <span class="count" id="rs-count">0</span> <span class="tip" data-tip="statuses"></span></h2>
-          <ul class="rs-list" id="rs-list"></ul>
-        </article>
         <article class="card check-card" aria-labelledby="check-title">
           <h2 id="check-title" class="card-title">After each step, check</h2>
           <a class="check-link" href="#customer-inbox"><span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>Customer inbox</b><span class="d">Did the right customer get one update?</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -259,12 +261,11 @@
   </header>
   <article class="card">
     <div class="toolbar">
-      <button type="button" class="btn btn-secondary" id="list">List contacts</button>
-      <span class="toolbar-or">or look up one</span>
       <div class="lookup">
-        <span class="field-label"><label for="contact">Contact ID</label><span class="tip" data-tip="contactId"></span></span>
+        <span class="field-label"><label for="contact">Look up a contact by ID</label><span class="tip" data-tip="contactId"></span></span>
         <div class="lookup-row"><input id="contact" value="A-101" autocomplete="off" spellcheck="false"><button type="button" class="btn btn-primary" id="detail">View contact</button></div>
       </div>
+      <div class="toolbar-all"><span class="toolbar-or">Or see everyone</span><button type="button" class="btn btn-secondary" id="list">List contacts</button></div>
     </div>
     <p id="contacts-summary" class="feedback" role="status" aria-live="polite"></p>
     <div id="contacts-empty" class="empty-inline">No contacts shown yet. Press <b>List contacts</b>, or type an ID and press <b>View contact</b>.</div>

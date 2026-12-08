@@ -155,7 +155,7 @@ function renderLabs() {
   // With a lab chosen, the picker shrinks to a row of chips so the lab's own steps are the one focus.
   el('lab-grid').className = lab ? 'lab-chips' : 'lab-grid';
   el('lab-grid').innerHTML = LABS.map(l => '<button type="button" class="lab-card' + (l.screen ? '' : ' no-app') + '" data-lab="' + l.no + '" aria-pressed="' + (l.no === chosen) + '"' + (lab ? ' aria-label="Lab ' + l.no + ': ' + esc(l.title) + '"' : '') + '>' +
-    '<span class="lab-no">' + (lab ? '' : 'Lab ') + l.no + '</span>' + (lab ? '' : '<b>' + esc(l.title) + '</b><span class="uses">' + (l.screen ? 'Uses: ' + esc(SCREENS.find(s => s[0] === l.screen)[1]) : 'Does not use this app') + '</span>') + '</button>').join('');
+    '<span class="lab-no">' + (lab ? '' : 'Lab ') + l.no + '</span>' + (lab ? '' : '<b>' + esc(l.title) + '</b><span class="uses">' + (l.screen ? 'Opens: ' + esc(SCREENS.find(s => s[0] === l.screen)[1]) : 'Lab page only, no app') + '</span>') + '</button>').join('');
   for (const b of el('lab-grid').querySelectorAll('button')) b.onclick = () => {store.set('clab-lab', b.dataset.lab); renderLabs(); el('lab-guide').scrollIntoView({block:'nearest'});};
   el('lab-guide').hidden = !lab;
   el('labs-sub').textContent = lab ? 'Switch labs with the numbers below.' : 'Choose one. You can change it any time.';
@@ -169,7 +169,7 @@ function renderLabs() {
   } else {
     const s = {mode:'buggy', tenant:'Atlas', role:'staff', ...lab.setup};
     const screen = SCREENS.find(x => x[0] === lab.screen)[1];
-    el('lab-guide').innerHTML = '<div class="guide-main"><p class="eyebrow">You\'re doing Lab ' + lab.no + ': start here</p><h3>' + esc(lab.title) + '</h3>' +
+    el('lab-guide').innerHTML = '<div class="guide-head"><p class="eyebrow">You\'re doing Lab ' + lab.no + ': start here</p><h3>' + esc(lab.title) + '</h3></div><div class="guide-main">' +
       '<ol class="guide-steps">' + lab.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' +
       '<div class="guide-side"><dl class="guide-facts"><div><dt>Screen</dt><dd>' + esc(screen) + '</dd></div><div><dt>Set up as</dt><dd>' + (s.mode === 'fixed' ? 'Candidate B' : 'Candidate A') + ' · ' + s.tenant + ' · ' + roleName[s.role] + '</dd></div></dl>' +
       '<button type="button" class="btn btn-primary" id="start-lab">Set up and open ' + esc(screen) + ' ' + icon('i-arrow') + '</button>' + links +
@@ -207,7 +207,7 @@ function showAllocation(r) {
   el('allocation').textContent = ok ? 'Allocation ' + r.body.id + ': ' + r.body.status : 'Unable to load allocation';
   el('alloc-actions').hidden = ok;
   el('allocation-help').textContent = ok ? 'Loaded. The server sent back the record (status ' + r.status + ', OK).' :
-    'The server answered with an error (status ' + r.status + '). The record did not load. Write down exactly what you see, then try again or look at the server\'s full answer.';
+    'The server answered with an error (status ' + r.status + '). Write down what you see.';
 }
 
 // ---------- Contacts ----------
@@ -255,7 +255,7 @@ function loadEvent() {
     el('seats-sub').textContent = (event.capacity - event.seatsLeft) + ' taken · ' + event.capacity + ' total';
     el('rs-count').textContent = reservations.filter(x => x.status !== 'cancelled').length;
     el('rs-list').innerHTML = reservations.length ? reservations.slice().reverse().map(x => '<li class="rs-item" data-id="' + esc(x.id) + '" data-status="' + esc(x.status) + '">' +
-      '<span class="rs-seat mono">' + esc(x.id) + '</span><span class="rs-main"><b>' + esc(x.customer) + '</b><span class="rs-meta">Deposit: ' + esc(x.deposit) + ' · Update: ' + esc(x.update) + '</span></span>' +
+      '<span class="rs-seat mono">' + esc(x.id) + '</span><span class="rs-main"><b>' + esc(x.customer) + '</b><span class="rs-facts"><span><em>Deposit</em>' + esc(x.deposit) + '</span><span><em>Customer update</em>' + esc(x.update) + '</span></span></span>' +
       '<span class="rs-side">' + pill(x.status) + (x.status === 'cancelled' ? '' : '<button type="button" class="btn btn-danger btn-sm" data-undo="' + esc(x.id) + '">Undo</button>') + '</span></li>').join('') :
       '<li class="rs-empty">No reservations yet. They appear here as soon as you reserve a seat.</li>';
     for (const b of el('rs-list').querySelectorAll('[data-undo]')) b.onclick = () => undoReservation(b.dataset.undo);
@@ -347,8 +347,8 @@ function loadInbox() {
 function loadAudit() {
   run('audit', '/api/audit', undefined, r => {
     const kind = a => /undone|cancel/i.test(a) ? 'undo' : /not sent|failed|processing/i.test(a) ? 'warn' : /sent|reserved|paid/i.test(a) ? 'ok' : '';
-    el('audit-list').innerHTML = r.body.length ? r.body.map((a, i) => '<li class="tl-item ' + kind(a.action) + (i === 0 ? ' latest' : '') + '"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><span class="what">' + esc(a.action) + '</span>' +
-      '<span class="tl-meta"><span>' + esc(a.actor) + '</span><span>Seat <b class="mono">' + esc(a.record) + '</b></span><span>' + esc(a.detail) + '</span></span></div><span class="tl-step">' + (i === 0 ? '<span class="tl-latest">Latest</span>' : '') + 'Step ' + a.seq + '</span></li>').join('') :
+    el('audit-list').innerHTML = r.body.length ? r.body.map((a, i) => '<li class="tl-item ' + kind(a.action) + (i === 0 ? ' latest' : '') + '"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><span class="tl-step">' + (i === 0 ? '<span class="tl-latest">Latest</span>' : '') + 'Step ' + a.seq + '</span><span class="what">' + esc(a.action) + '</span>' +
+      '<span class="tl-meta"><span>' + esc(a.actor) + '</span><span>Seat <b class="mono">' + esc(a.record) + '</b></span><span>' + esc(a.detail) + '</span></span></div></li>').join('') :
       '<li class="tl-empty">Nothing recorded for ' + esc(el('tenant').value) + ' yet. Reserve a seat on <a href="#reservations">Events</a>, then come back.</li>';
   }, () => {el('audit-list').innerHTML = '<li class="tl-empty">Could not reach the practice server.</li>';});
 }
