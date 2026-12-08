@@ -168,9 +168,9 @@ function renderLabs() {
       '<p class="hint">Screen: <b>' + esc(screen) + '</b>. Set up as: <b>' + (s.mode === 'fixed' ? 'Candidate B' : 'Candidate A') + ' · ' + s.tenant + ' · ' + roleName[s.role] + '</b>.</p></div></div>' +
       '<ol class="guide-steps">' + lab.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
       '<div class="guide-actions"><button type="button" class="btn btn-primary" id="start-lab">Set up and open ' + esc(screen) + ' ' + icon('i-arrow') + '</button>' +
-      (lab.charter ? '<a class="btn btn-secondary" href="' + SITE + 'charter-builder.html" target="_blank" rel="noopener">Charter builder ' + icon('i-external') + '</a>' : '') +
-      '<a class="btn btn-quiet" href="' + link + '" target="_blank" rel="noopener">Lab page ' + icon('i-external') + '</a><a class="btn btn-quiet" href="' + help + '" target="_blank" rel="noopener">Step-by-step help ' + icon('i-external') + '</a>' +
-      '<button type="button" class="btn btn-quiet" id="clear-lab">Choose another lab</button></div>';
+      '<button type="button" class="btn btn-quiet" id="clear-lab">Choose another lab</button></div>' +
+      '<p class="guide-links">' + (lab.charter ? '<a href="' + SITE + 'charter-builder.html" target="_blank" rel="noopener">Charter builder ' + icon('i-external') + '</a>' : '') +
+      '<a href="' + link + '" target="_blank" rel="noopener">Lab page ' + icon('i-external') + '</a><a href="' + help + '" target="_blank" rel="noopener">Step-by-step help ' + icon('i-external') + '</a></p>';
     el('start-lab').onclick = () => {
       for (const [k, v] of Object.entries(s)) el(k).value = v;
       resetObservations();
@@ -203,13 +203,13 @@ function showAllocation(r) {
   el('alloc-result').dataset.state = ok ? 'ok' : 'bad';
   el('allocation').textContent = ok ? 'Allocation ' + r.body.id + ': ' + r.body.status : 'Unable to load allocation';
   el('allocation-help').textContent = ok ? 'Loaded. The server sent back the record (status ' + r.status + ', OK).' :
-    'The server answered with an error (status ' + r.status + '). The record did not load. Write down exactly what you see.';
+    'The server answered with an error (status ' + r.status + '). The record did not load. Write down exactly what you see, then open Technical details below for the server\'s full answer.';
 }
 
 // ---------- Contacts ----------
 function contactRows(list) {
   el('contacts-table').hidden = false;
-  el('contacts-table').tBodies[0].innerHTML = list.length ? list.map(c => '<tr><td class="mono">' + esc(c.id) + '</td><td>' + esc(c.name) + '</td><td>' + esc(c.tenant) + '</td><td>' + esc(c.interest) + '</td><td>' + (c.consent ? '<span class="pill ok">yes</span>' : '<span class="pill">no</span>') + '</td></tr>').join('') :
+  el('contacts-table').tBodies[0].innerHTML = list.length ? list.map(c => '<tr><td class="mono">' + esc(c.id) + '</td><td class="primary">' + esc(c.name) + '</td><td>' + esc(c.tenant) + '</td><td>' + esc(c.interest) + '</td><td>' + (c.consent ? '<span class="pill ok">yes</span>' : '<span class="pill">no</span>') + '</td></tr>').join('') :
     '<tr class="empty-row"><td colspan="5">No contacts.</td></tr>';
   labelCells(el('contacts-table'));
 }
@@ -248,7 +248,7 @@ function loadEvent() {
     const picked = el('rs-customer').value;
     el('rs-customer').innerHTML = customers.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + ' · ' + (c.consent ? 'accepts messages' : 'opted out') + '</option>').join('');
     if (customers.some(c => c.id === picked)) el('rs-customer').value = picked;
-    el('rs-table').tBodies[0].innerHTML = reservations.length ? reservations.slice().reverse().map(x => '<tr><td class="mono">' + esc(x.id) + '</td><td>' + esc(x.customer) + '</td><td>' + pill(x.status) + '</td><td>' + esc(x.deposit) + '</td><td>' + esc(x.update) + '</td><td>' +
+    el('rs-table').tBodies[0].innerHTML = reservations.length ? reservations.slice().reverse().map(x => '<tr><td class="mono">' + esc(x.id) + '</td><td class="primary">' + esc(x.customer) + '</td><td>' + pill(x.status) + '</td><td>' + esc(x.deposit) + '</td><td>' + esc(x.update) + '</td><td>' +
       (x.status === 'cancelled' ? '' : '<button type="button" class="btn btn-danger btn-sm" data-undo="' + esc(x.id) + '">Undo</button>') + '</td></tr>').join('') :
       '<tr class="empty-row"><td colspan="6">No reservations yet. Pick a customer and press <b>Reserve a seat</b>.</td></tr>';
     labelCells(el('rs-table'));
@@ -315,7 +315,7 @@ function loadInbox() {
 }
 function loadAudit() {
   run('audit', '/api/audit', undefined, r => {
-    el('audit-table').tBodies[0].innerHTML = r.body.length ? r.body.map(a => '<tr><td class="mono">' + a.seq + '</td><td>' + esc(a.actor) + '</td><td>' + esc(a.action) + '</td><td class="mono">' + esc(a.record) + '</td><td>' + esc(a.detail) + '</td></tr>').join('') :
+    el('audit-table').tBodies[0].innerHTML = r.body.length ? r.body.map(a => '<tr><td class="mono">' + a.seq + '</td><td>' + esc(a.actor) + '</td><td class="primary">' + esc(a.action) + '</td><td class="mono">' + esc(a.record) + '</td><td>' + esc(a.detail) + '</td></tr>').join('') :
       '<tr class="empty-row"><td colspan="5">Nothing recorded for ' + esc(el('tenant').value) + ' yet. Reserve a seat on <a href="#reservations">Events</a>, then come back.</td></tr>';
     labelCells(el('audit-table'));
   }, () => {el('audit-table').tBodies[0].innerHTML = '<tr class="empty-row"><td colspan="5">Could not reach the practice server.</td></tr>';});
