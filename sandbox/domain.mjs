@@ -1,6 +1,7 @@
 // Intentionally faulty teaching functions. See instructor/ANSWER_KEY.md.
 export const contacts = [
   {id:'A-101', tenant:'Atlas', name:'Alex Example', interest:'event', consent:true},
+  {id:'A-102', tenant:'Atlas', name:'Avery Example', interest:'event', consent:false},
   {id:'B-201', tenant:'Beacon', name:'Blair Example', interest:'parts', consent:false}
 ];
 export function contactDetail(id, tenant, mode) {

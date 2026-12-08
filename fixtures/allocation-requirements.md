@@ -14,4 +14,6 @@ Contact PATCH is an authorization-only probe: only an owner in the contact's org
 
 R4–R6 are exercised through in-memory event state and a queued-decision flag. Contact updates, actual queue delivery, review resolution and classifier accuracy remain broader requirements not implemented or proven here. Accepted events are deduplicated by message ID, not updated on redelivery. A rejected OAuth/attachment attempt saves no event. Restart clears event state.
 
+The Lab 04 Events screen simulates a reservation for one event (EV-01, 3 of 20 seats left): a concierge holds a seat for a customer, a pretend payment desk reports a deposit as received, failed or still processing, a customer update may appear in a simulated customer inbox, and an activity log records each step. No money moves and no message leaves the computer. Where R8 is unresolved, the simulation shows one behavior; that behavior is not an approved rule and does not resolve R8. State is in memory, separate per candidate, and cleared by "Start Lab 04 over" or a restart.
+
 Theme selection intentionally changes the page heading. This is an approved content change, not a visual regression. Candidate/tenant/role changes must clear old observations; responses from earlier selections must not appear under a new selection.

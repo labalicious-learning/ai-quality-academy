@@ -33,7 +33,7 @@ node scripts/lab-request.mjs detail-beacon buggy
 node scripts/lab-request.mjs send-staff buggy
 ```
 
-Map the first two to the read lock, the next two to write-permission boundaries, the before/PATCH/after group to the positive control, and the last to UI/API agreement. In the browser at http://127.0.0.1:4178, select **Candidate A / Beacon / staff**, click **Send inquiry update (simulation)** and compare with the final request.
+Map the first two to the read lock, the next two to write-permission boundaries, the before/PATCH/after group to the positive control, and the last to UI/API agreement. In the browser at http://127.0.0.1:4178, select **Candidate A / Beacon / Staff** in the Test setup bar, open **Contacts**, click **Send inquiry update (simulation)** and compare with the final request.
 
 **Checkpoint:** you have results for every subcheck, including a permitted same-organization owner probe and an unchanged reread. `allowed:true` does not mean persistence; check `persisted:false`.
 
