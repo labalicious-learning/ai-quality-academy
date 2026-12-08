@@ -205,21 +205,22 @@ function showAllocation(r) {
   const ok = r.status === 200;
   el('alloc-result').dataset.state = ok ? 'ok' : 'bad';
   el('allocation').textContent = ok ? 'Allocation ' + r.body.id + ': ' + r.body.status : 'Unable to load allocation';
+  el('alloc-actions').hidden = ok;
   el('allocation-help').textContent = ok ? 'Loaded. The server sent back the record (status ' + r.status + ', OK).' :
-    'The server answered with an error (status ' + r.status + '). The record did not load. Write down exactly what you see, then open Technical details below for the server\'s full answer.';
+    'The server answered with an error (status ' + r.status + '). The record did not load. Write down exactly what you see, then try again or look at the server\'s full answer.';
 }
 
 // ---------- Contacts ----------
 function contactRows(list) {
   el('contacts-table').hidden = false; el('contacts-empty').hidden = true;
-  el('contacts-table').tBodies[0].innerHTML = list.length ? list.map(c => '<tr><td class="mono">' + esc(c.id) + '</td><td class="primary">' + esc(c.name) + '</td><td>' + esc(c.tenant) + '</td><td>' + esc(c.interest) + '</td><td>' + (c.consent ? '<span class="pill ok">yes</span>' : '<span class="pill">no, opted out</span>') + '</td></tr>').join('') :
+  el('contacts-table').tBodies[0].innerHTML = list.length ? list.map(c => '<tr><td class="mono m-hide">' + esc(c.id) + '</td><td class="primary">' + esc(c.name) + '<span class="m-sub">' + esc(c.id) + ' · ' + esc(c.tenant) + ' · ' + esc(c.interest) + '</span></td><td class="m-hide">' + esc(c.tenant) + '</td><td class="m-hide">' + esc(c.interest) + '</td><td class="m-pill">' + (c.consent ? '<span class="pill ok">yes</span>' : '<span class="pill">no, opted out</span>') + '</td></tr>').join('') :
     '<tr class="empty-row"><td colspan="5">No contacts.</td></tr>';
   labelCells(el('contacts-table'));
 }
 
 // ---------- Inbox → CRM ----------
 function eventRows(list) {
-  el('events-table').tBodies[0].innerHTML = list.length ? list.map(e => '<tr><td class="mono">' + esc(e.messageId) + '</td><td>' + (e.state === 'review' ? '<span class="pill wait">needs review</span>' : '<span class="pill ok">filed</span>') + '</td><td>' + (e.queued ? 'queued' : 'not queued') + '</td><td>' + (e.consent ? 'yes' : 'no') + '</td><td>' + esc(e.confidence) + '</td></tr>').join('') :
+  el('events-table').tBodies[0].innerHTML = list.length ? list.map(e => '<tr><td class="mono primary">' + esc(e.messageId) + '</td><td>' + (e.state === 'review' ? '<span class="pill wait">needs review</span>' : '<span class="pill ok">filed</span>') + '</td><td>' + (e.queued ? 'queued' : 'not queued') + '</td><td>' + (e.consent ? 'yes' : 'no') + '</td><td>' + esc(e.confidence) + '</td></tr>').join('') :
     '<tr class="empty-row"><td colspan="5">No events stored yet for this candidate.</td></tr>';
   labelCells(el('events-table'));
 }
@@ -261,17 +262,19 @@ function loadEvent() {
     const target = reservations.slice().reverse().find(x => ['deposit pending', 'deposit failed'].includes(x.status));
     el('deposit-panel').disabled = !target;
     el('deposit-panel').dataset.target = target ? target.id : '';
+    el('deposit-panel').querySelector('.deposit-locked').textContent = finished && !target ? 'Deposit confirmed for ' + finished + '.' : 'Opens after you reserve a seat.';
     el('deposit-for').textContent = target ? ' for ' + target.id + ' · ' + target.customer : '';
     const step = target ? 2 : finished ? 4 : 1;
     ['st-1', 'st-2', 'st-3'].forEach((id, i) => {
       const state = i + 1 < step ? 'is-done' : i + 1 === step ? 'is-current' : '';
-      el(id).className = state;
-      el(id).querySelector('.st-state').textContent = state === 'is-done' ? 'Done' : state ? 'Now' : 'Up next';
+      el(id).className = 'st-state ' + state;
+      el(id).textContent = state === 'is-done' ? 'Done' : state ? 'Now' : 'Up next';
     });
     el('panel-1').classList.toggle('is-current', step === 1);
     el('deposit-panel').classList.toggle('is-current', step === 2);
-    el('rs-next').innerHTML = step === 1 ? '<b>Next:</b> pick a customer and press <b>Reserve a seat</b>.' :
-      step === 2 ? '<b>Next:</b> confirm the deposit for <b>' + esc(target.id) + '</b> (' + esc(target.customer) + ')' + (target.status === 'deposit failed' ? '. The last deposit failed; choose what the payment desk reports now.' : '.') :
+    el('panel-1').classList.toggle('is-done', step > 1); el('panel-3').classList.toggle('is-done', step > 3);
+    el('rs-next').innerHTML = step === 1 ? '<b>Next:</b> pick a customer and press <b>Reserve a seat</b> in step 1.' :
+      step === 2 ? '<b>Next:</b> step 2, confirm the deposit for <b>' + esc(target.id) + '</b> (' + esc(target.customer) + ')' + (target.status === 'deposit failed' ? '. The last deposit failed; choose what the payment desk reports now.' : '.') :
       '<b>Done:</b> ' + esc(finished) + ' is reserved. Check the Customer inbox and the Activity log.';
   }, () => {el('rs-area').hidden = true; el('rs-empty').hidden = false; el('rs-empty').innerHTML = icon('i-alert') + '<h2>Could not reach the practice server</h2><p>Check that the terminal running npm start is still open, then reload this page.</p>';});
 }
@@ -344,8 +347,8 @@ function loadInbox() {
 function loadAudit() {
   run('audit', '/api/audit', undefined, r => {
     const kind = a => /undone|cancel/i.test(a) ? 'undo' : /not sent|failed|processing/i.test(a) ? 'warn' : /sent|reserved|paid/i.test(a) ? 'ok' : '';
-    el('audit-list').innerHTML = r.body.length ? r.body.map(a => '<li class="tl-item ' + kind(a.action) + '"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><span class="what">' + esc(a.action) + '</span>' +
-      '<span class="tl-meta"><span>' + esc(a.actor) + '</span><span>Seat <b class="mono">' + esc(a.record) + '</b></span><span>' + esc(a.detail) + '</span></span></div><span class="tl-step">Step ' + a.seq + '</span></li>').join('') :
+    el('audit-list').innerHTML = r.body.length ? r.body.map((a, i) => '<li class="tl-item ' + kind(a.action) + (i === 0 ? ' latest' : '') + '"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><span class="what">' + esc(a.action) + '</span>' +
+      '<span class="tl-meta"><span>' + esc(a.actor) + '</span><span>Seat <b class="mono">' + esc(a.record) + '</b></span><span>' + esc(a.detail) + '</span></span></div><span class="tl-step">' + (i === 0 ? '<span class="tl-latest">Latest</span>' : '') + 'Step ' + a.seq + '</span></li>').join('') :
       '<li class="tl-empty">Nothing recorded for ' + esc(el('tenant').value) + ' yet. Reserve a seat on <a href="#reservations">Events</a>, then come back.</li>';
   }, () => {el('audit-list').innerHTML = '<li class="tl-empty">Could not reach the practice server.</li>';});
 }
@@ -360,9 +363,12 @@ function describeEvent() {
 el('event').addEventListener('input', describeEvent);
 
 // ---------- Button handlers ----------
+el('alloc-retry').onclick = () => el('load').click();
+el('alloc-tech').onclick = () => {el('alloc-tech-box').open = true; el('alloc-tech-box').querySelector('summary').focus();};
 el('load').onclick = () => {
+  el('alloc-actions').hidden = true;
   el('allocation').textContent = 'Loading…'; el('alloc-result').dataset.state = 'idle'; el('allocation-help').textContent = 'Asking the server…';
-  run('allocation', '/api/allocation', undefined, showAllocation, () => {el('allocation').textContent = 'Request failed'; el('alloc-result').dataset.state = 'bad'; el('allocation-help').textContent = 'Could not reach the local server. Is npm start still running? No result was recorded.'; el('allocation-raw').textContent = 'Request failed. Check the local server; no API outcome verified.';});
+  run('allocation', '/api/allocation', undefined, showAllocation, () => {el('allocation').textContent = 'Request failed'; el('alloc-result').dataset.state = 'bad'; el('alloc-actions').hidden = false; el('allocation-help').textContent = 'Could not reach the local server. Is npm start still running? No result was recorded.'; el('allocation-raw').textContent = 'Request failed. Check the local server; no API outcome verified.';});
 };
 el('list').onclick = () => {
   el('contacts').textContent = 'Loading…';
@@ -429,7 +435,7 @@ function resetObservations() {
   pending.clear();
   describeBuild();
   el('allocation').textContent = 'Not loaded'; el('alloc-result').dataset.state = 'idle';
-  el('allocation-help').innerHTML = 'Press <b>Load allocation</b> to ask the server for this record.';
+  el('allocation-help').innerHTML = 'Press <b>Load allocation</b> to ask the server for this record.'; el('alloc-actions').hidden = true;
   for (const id of ['contacts', 'send-result', 'event-result', 'allocation-raw']) el(id).textContent = 'No request yet';
   for (const id of ['contacts-summary', 'send-summary', 'event-summary', 'rs-feedback']) el(id).textContent = '';
   el('contacts-table').hidden = true; el('contacts-empty').hidden = false;

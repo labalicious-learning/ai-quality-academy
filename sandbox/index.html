@@ -103,24 +103,25 @@
     </div>
   </header>
 
+
+  <section aria-labelledby="labs-title">
+    <div class="section-head"><h2 id="labs-title">Which lab are you doing?</h2><p id="labs-sub">Choose one. You can change it any time.</p></div>
+    <div id="lab-grid" class="lab-grid"></div>
+    <div id="lab-guide" class="lab-guide card" hidden aria-live="polite"></div>
+  </section>
+
   <section id="intro" class="intro card" aria-labelledby="intro-title">
     <div class="intro-head">
       <h2 id="intro-title">How to use this practice app</h2>
       <button type="button" class="btn btn-quiet btn-sm" id="hide-intro">Got it, hide this</button>
     </div>
     <ol class="intro-steps">
-      <li><span class="num">1</span><div><b>Pick your lab below.</b> The app shows you which screen to open and what to click, step by step.</div></li>
+      <li><span class="num">1</span><div><b>Pick your lab above.</b> The app shows you which screen to open and what to click, step by step.</div></li>
       <li><span class="num">2</span><div><b>Set the Test setup bar</b> at the top. It decides which version of the app you are testing and who you are pretending to be.</div></li>
       <li><span class="num">3</span><div><b>Do one thing at a time.</b> After each click, a message tells you what happened. Every screen has an <span class="i-demo" aria-hidden="true">i</span> button that explains it.</div></li>
       <li><span class="num">4</span><div><b>Write down what you saw,</b> not what you expected. Take a screenshot that shows the Test setup bar.</div></li>
     </ol>
     <p class="intro-note"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Nothing here is real. No money moves, no email leaves your computer, and no real person is involved. You cannot break anything: if things get messy, stop the server and start it again.</span></p>
-  </section>
-
-  <section aria-labelledby="labs-title">
-    <div class="section-head"><h2 id="labs-title">Which lab are you doing?</h2><p id="labs-sub">Choose one. You can change it any time.</p></div>
-    <div id="lab-grid" class="lab-grid"></div>
-    <div id="lab-guide" class="lab-guide card" hidden aria-live="polite"></div>
   </section>
 
   <section aria-labelledby="map-title">
@@ -163,16 +164,11 @@
 
     <div class="rs-grid">
       <article class="card flow" aria-labelledby="new-rs-title">
-        <h2 id="new-rs-title" class="card-title">New reservation <span class="tip" data-tip="reservation"></span></h2>
-        <ol class="stepper" aria-label="Reservation progress">
-          <li id="st-1"><span class="dot">1</span><span class="st-text">Reserve a seat<small class="st-state"></small></span></li>
-          <li id="st-2"><span class="dot">2</span><span class="st-text">Confirm deposit<small class="st-state"></small></span></li>
-          <li id="st-3"><span class="dot">3</span><span class="st-text">Customer updated<small class="st-state"></small></span></li>
-        </ol>
-        <p id="rs-next" class="next-step"></p>
+        <h2 id="new-rs-title" class="card-title">Book a seat for a customer <span class="tip" data-tip="reservation"></span></h2>
+        <p id="rs-next" class="next-step" aria-live="polite"></p>
 
         <section class="step-panel" id="panel-1" aria-labelledby="panel-1-title">
-          <h3 id="panel-1-title" class="step-title"><span class="dot">1</span>Reserve a seat</h3>
+          <h3 id="panel-1-title" class="step-title"><span class="dot">1</span>Hold a seat<span class="st-state" id="st-1"></span></h3>
           <div class="step-block">
             <div class="field">
               <span class="field-label"><label for="rs-customer">Customer</label><span class="tip" data-tip="customer"></span></span>
@@ -184,7 +180,7 @@
         </section>
 
         <fieldset class="step-panel deposit" id="deposit-panel" disabled>
-          <legend class="step-title"><span class="dot">2</span>Confirm the deposit<span class="deposit-for" id="deposit-for"></span> <span class="tip" data-tip="deposit"></span></legend>
+          <legend class="step-title"><span class="dot">2</span>Take the deposit<span class="deposit-for" id="deposit-for"></span> <span class="tip" data-tip="deposit"></span><span class="st-state" id="st-2"></span></legend>
           <p class="deposit-locked">Opens after you reserve a seat.</p>
           <p class="hint">You are the payment desk. Pick what the payment company reported, then press Confirm deposit.</p>
           <div class="radios">
@@ -195,7 +191,11 @@
           <button type="button" class="btn btn-primary" id="confirm-deposit">Confirm deposit</button>
         </fieldset>
 
-        <div id="reserve-confirm" class="rs-confirm" hidden></div>
+        <section class="step-panel" id="panel-3" aria-labelledby="panel-3-title">
+          <h3 id="panel-3-title" class="step-title"><span class="dot">3</span>Customer gets an update<span class="st-state" id="st-3"></span></h3>
+          <p class="hint step3-hint">Sent by the system once the deposit is confirmed. Check it in the <a href="#customer-inbox">Customer inbox</a>.</p>
+          <div id="reserve-confirm" class="rs-confirm" hidden></div>
+        </section>
       </article>
 
       <div class="side-stack">
@@ -240,9 +240,10 @@
     </dl>
     <div class="result" id="alloc-result" data-state="idle">
       <svg class="ico result-ico" aria-hidden="true"><use href="#i-ticket"/></svg>
-      <div><output id="allocation" aria-live="polite">Not loaded</output><p id="allocation-help" class="result-help">Press <b>Load allocation</b> to ask the server for this record.</p></div>
+      <div class="result-text"><output id="allocation" aria-live="polite">Not loaded</output><p id="allocation-help" class="result-help">Press <b>Load allocation</b> to ask the server for this record.</p>
+        <p class="result-actions" id="alloc-actions" hidden><button type="button" class="btn btn-secondary btn-sm" id="alloc-retry">Try again</button><button type="button" class="btn btn-quiet btn-sm" id="alloc-tech">Show technical details</button></p></div>
     </div>
-    <details class="tech"><summary>Technical details</summary><pre id="allocation-raw">No request yet</pre></details>
+    <details class="tech" id="alloc-tech-box"><summary>Technical details</summary><pre id="allocation-raw">No request yet</pre></details>
   </article>
 </section>
 
@@ -258,11 +259,11 @@
   </header>
   <article class="card">
     <div class="toolbar">
-      <button type="button" class="btn btn-primary" id="list">List contacts</button>
+      <button type="button" class="btn btn-secondary" id="list">List contacts</button>
       <span class="toolbar-or">or look up one</span>
       <div class="lookup">
         <span class="field-label"><label for="contact">Contact ID</label><span class="tip" data-tip="contactId"></span></span>
-        <div class="lookup-row"><input id="contact" value="A-101" autocomplete="off" spellcheck="false"><button type="button" class="btn btn-secondary" id="detail">View contact</button></div>
+        <div class="lookup-row"><input id="contact" value="A-101" autocomplete="off" spellcheck="false"><button type="button" class="btn btn-primary" id="detail">View contact</button></div>
       </div>
     </div>
     <p id="contacts-summary" class="feedback" role="status" aria-live="polite"></p>
@@ -374,11 +375,14 @@
       <p class="lead">The public page visitors see. Check that it looks right and works on a phone and with a keyboard.</p>
       <details class="info" data-about="showroom"></details>
     </div>
+  </header>
+  <div class="preview-bar">
     <div class="field theme-field">
-      <span class="field-label"><label for="theme">Theme</label><span class="tip" data-tip="theme"></span></span>
+      <span class="field-label"><label for="theme">Preview theme</label><span class="tip" data-tip="theme"></span></span>
       <select id="theme"><option>Community festival</option><option>Gaming tournament</option><option>Creative pop-up shop</option><option>Community Launch owners event</option></select>
     </div>
-  </header>
+    <p class="hint">Changing the theme updates the page below.</p>
+  </div>
   <div class="browser" aria-label="Preview of the public page" role="group">
     <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>communitylaunch.example/launch</em></div>
     <div class="showroom">
