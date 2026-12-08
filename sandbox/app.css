@@ -532,6 +532,16 @@ textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,M
 .guide-head h3{margin:0}
 .lab-card span.uses{color:var(--teal-dark);font-weight:600}
 
+/* ---- Round 5 ---- */
+.intro{margin-top:24px}
+.guide-sub{margin:4px 0 0;font-size:14px;font-weight:750;color:var(--muted)}
+.flow-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:800}
+.two-col{position:relative}
+#view-activity .card{max-width:780px}
+.pill{color:#2f3b42}
+.pill.ok{color:#0b4a43}
+.pill.wait{color:#6a4300}
+.step-title .st-state.is-done{color:#0b4a43}
 /* Narrow screens */
 @media (max-width:1100px){
   .setup{grid-template-columns:1fr}
@@ -595,7 +605,7 @@ textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,M
   .setup-fields .field{min-width:0;gap:2px}
   .setup-fields select{min-height:36px;padding:6px 20px 6px 8px;font-size:13px;background-position:calc(100% - 12px) 15px,calc(100% - 8px) 15px;background-size:4px 4px}
   .intro-head{flex-wrap:wrap}
-  .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lab-grid{grid-template-columns:1fr;gap:8px}
   .lab-card{padding:10px 12px;gap:4px}
   .lab-card b{font-size:14px}
   .lab-card span.uses{font-size:12px}
@@ -657,6 +667,7 @@ textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,M
   .lookup,.lookup-row{width:100%}
   .toolbar-all{justify-content:space-between;padding-top:12px;border-top:1px solid #eeede8}
   .lab-guide .guide-head{order:-2;margin:0}
+  .check-card{background:none;box-shadow:none;border-style:dashed}
   .lab-guide .guide-side{order:-1;padding:0 0 16px;border-top:0;border-bottom:1px solid var(--line)}
   .rs-facts{gap:4px 14px}
   .table td{display:grid;grid-template-columns:132px minmax(0,1fr);justify-content:start;justify-items:start;text-align:left;gap:10px}

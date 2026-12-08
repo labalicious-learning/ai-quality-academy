@@ -170,7 +170,7 @@ function renderLabs() {
     const s = {mode:'buggy', tenant:'Atlas', role:'staff', ...lab.setup};
     const screen = SCREENS.find(x => x[0] === lab.screen)[1];
     el('lab-guide').innerHTML = '<div class="guide-head"><p class="eyebrow">You\'re doing Lab ' + lab.no + ': start here</p><h3>' + esc(lab.title) + '</h3></div><div class="guide-main">' +
-      '<ol class="guide-steps">' + lab.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' +
+      '<h4 class="guide-sub">What you will do</h4><ol class="guide-steps">' + lab.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' +
       '<div class="guide-side"><dl class="guide-facts"><div><dt>Screen</dt><dd>' + esc(screen) + '</dd></div><div><dt>Set up as</dt><dd>' + (s.mode === 'fixed' ? 'Candidate B' : 'Candidate A') + ' · ' + s.tenant + ' · ' + roleName[s.role] + '</dd></div></dl>' +
       '<button type="button" class="btn btn-primary" id="start-lab">Set up and open ' + esc(screen) + ' ' + icon('i-arrow') + '</button>' + links +
       '<button type="button" class="btn btn-quiet btn-sm" id="clear-lab">Choose another lab</button></div>';
