@@ -13,7 +13,7 @@ const files = {
 
 export function createServer() {
   // Separate in-memory state for the two candidates; no external calls.
-  const events = {buggy:[], fixed:[]};
+  const events = {buggy:{Atlas:[], Beacon:[]}, fixed:{Atlas:[], Beacon:[]}};
   const bookings = {buggy:freshState(), fixed:freshState()};
   return http.createServer(async (req,res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
@@ -53,11 +53,11 @@ export function createServer() {
       }
       if (p === '/api/send') return json(canSend(role,mode)?200:403,{allowed:canSend(role,mode), sent:false, destination:'local simulation'});
       if (p === '/api/allocation') {const a=allocation(mode); return json(a.status,a.body);}
-      if (p === '/api/events' && req.method === 'GET') return json(200,events[mode]);
+      if (p === '/api/events' && req.method === 'GET') return json(200,events[mode][tenant]);
       if (p === '/api/events' && req.method === 'POST') {
         const e=await readBody();
         if(!e.messageId || typeof e.consent!=='boolean' || typeof e.confidence!=='number') return json(400,{error:'messageId, consent:boolean, confidence:number required'});
-        const result=ingest(events[mode],e,mode); return json(result.status,result.body);
+        const result=ingest(events[mode][tenant],e,mode); return json(result.status,result.body);
       }
       // Lab 04: event page, reservation, deposit, customer update and activity log.
       const state = bookings[mode];
@@ -65,7 +65,7 @@ export function createServer() {
       if (p === '/api/reservations') return reply(reserve(state,await readBody(),role,tenant,mode));
       if (step && step[2] === 'deposit') return reply(confirmDeposit(state,step[1],await readBody(),role,tenant,mode));
       if (step && step[2] === 'undo') return reply(undo(state,step[1],role,tenant,mode));
-      if (p === '/api/inbox') return json(200,inbox(state,url.searchParams.get('contact')));
+      if (p === '/api/inbox') return json(200,inbox(state,url.searchParams.get('contact'),tenant));
       if (p === '/api/audit') return json(200,audit(state,tenant));
       if (p === '/api/practice/reset') {bookings[mode]=freshState(); return json(200,{reset:true});}
       return json(404,{error:'not found'});

@@ -90,5 +90,8 @@ export function undo(state, id, role, tenant, mode) {
   return {status: 200, body: r};
 }
 
-export const inbox = (state, contactId) => state.inbox[contactId] || [];
+export function inbox(state, contactId, tenant = EVENT.tenant) {
+  if (!contacts.some(c => c.tenant === tenant && c.id === contactId)) return [];
+  return state.inbox[contactId] || [];
+}
 export const audit = (state, tenant) => state.audit.filter(a => a.org === tenant).slice().reverse();
