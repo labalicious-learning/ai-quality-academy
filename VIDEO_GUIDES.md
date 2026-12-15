@@ -1,6 +1,6 @@
 # Video guides for every lab
 
-Start with **How to do a Labalicious lab**, then choose your session. These short, AI-narrated guides explain where to find the materials, how to approach the work, what to check, and how to finish. Pause and perform the steps yourself.
+Start with **How to do a Labalicious lab**, then choose your session. These AI-narrated guides explain where to find the materials, how to approach the work, what to check, and how to finish. Pause and perform the steps yourself.
 
 Every player includes English captions, chapter buttons, playback speed, a transcript, a video download, and direct resource links. Mac, Linux, and Windows differences are explained where needed. The written walkthrough remains the reference for exact commands and later updates.
 
@@ -12,21 +12,23 @@ Covers getting the course, cloning or downloading a repository, opening the righ
 
 ## Choose your lab
 
-| Lab guide | Length | Written walkthrough |
+For Lab 04, watch **Before you start** for a tour of Community Launch. Use **Step by step** as you write your charter and run your tests. Other labs have one guide each. Select a lab title to open its written walkthrough.
+
+| Lab and written walkthrough | Before you start | Step by step or single guide |
 | --- | --- | --- |
-| [Lab 00 · Set up and verify your workspace](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/00/) | 3:38 | [Step-by-step instructions](walkthroughs/00-course-setup.md) |
-| [Lab 01 · Investigate AI claims](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/01/) | 3:00 | [Step-by-step instructions](walkthroughs/01-ai-claim-detective.md) |
-| [Lab 02 · Trace a code path with AI](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/02/) | 2:58 | [Step-by-step instructions](walkthroughs/02-codebase-detective.md) |
-| [Lab 03 · Turn business files into a defensible memo](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/03/) | 3:02 | [Step-by-step instructions](walkthroughs/03-operations-intelligence.md) |
-| [Lab 04 · Design a risk-ranked test charter](https://labalicious-videos.jaredcluff.com/lab-guides-20261214/04/) | 5:29 | [Step-by-step instructions](walkthroughs/04-allocation-test-charter.md) |
-| [Lab 05 · Explore a CRM journey](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/05/) | 3:03 | [Step-by-step instructions](walkthroughs/05-crm-journey-expedition.md) |
-| [Lab 06 · Check simulated authorization boundaries](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/06/) | 2:57 | [Step-by-step instructions](walkthroughs/06-tenant-boundary-escape-room.md) |
-| [Lab 07 · Build a meaningful regression check](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/07/) | 2:58 | [Step-by-step instructions](walkthroughs/07-durable-regression-check.md) |
-| [Lab 08 · Review visual and keyboard behavior](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/08/) | 2:55 | [Step-by-step instructions](walkthroughs/08-digital-showroom-visual-review.md) |
-| [Lab 09 · Investigate event reliability](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/09/) | 2:53 | [Step-by-step instructions](walkthroughs/09-inquiry-to-crm-reliability.md) |
-| [Lab 10 · Make a defensible release recommendation](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/10/) | 2:51 | [Step-by-step instructions](walkthroughs/10-ship-no-ship-release-room.md) |
-| [Lab 11 · Evaluate model outputs fairly](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/11/) | 2:55 | [Step-by-step instructions](walkthroughs/11-model-olympics.md) |
-| [Lab 12 · Prepare your product showcase](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/12/) | 3:01 | [Step-by-step instructions](walkthroughs/12-defensible-qa-verdict.md) |
+| [Lab 00 · Set up and verify your workspace](walkthroughs/00-course-setup.md) | — | [Lab guide · 3:38](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/00/) |
+| [Lab 01 · Investigate AI claims](walkthroughs/01-ai-claim-detective.md) | — | [Lab guide · 3:00](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/01/) |
+| [Lab 02 · Trace a code path with AI](walkthroughs/02-codebase-detective.md) | — | [Lab guide · 2:58](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/02/) |
+| [Lab 03 · Turn business files into a defensible memo](walkthroughs/03-operations-intelligence.md) | — | [Lab guide · 3:02](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/03/) |
+| [Lab 04 · Design a risk-ranked test charter](walkthroughs/04-allocation-test-charter.md) | [Before you start · 3:14](https://labalicious-videos.jaredcluff.com/lab-videos-20261214/04-intro/) | [Step by step · 24:25](https://labalicious-videos.jaredcluff.com/lab-videos-20261214/04-walkthrough/) |
+| [Lab 05 · Explore a CRM journey](walkthroughs/05-crm-journey-expedition.md) | — | [Lab guide · 3:03](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/05/) |
+| [Lab 06 · Check simulated authorization boundaries](walkthroughs/06-tenant-boundary-escape-room.md) | — | [Lab guide · 2:57](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/06/) |
+| [Lab 07 · Build a meaningful regression check](walkthroughs/07-durable-regression-check.md) | — | [Lab guide · 2:58](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/07/) |
+| [Lab 08 · Review visual and keyboard behavior](walkthroughs/08-digital-showroom-visual-review.md) | — | [Lab guide · 2:55](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/08/) |
+| [Lab 09 · Investigate event reliability](walkthroughs/09-inquiry-to-crm-reliability.md) | — | [Lab guide · 2:53](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/09/) |
+| [Lab 10 · Make a defensible release recommendation](walkthroughs/10-ship-no-ship-release-room.md) | — | [Lab guide · 2:51](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/10/) |
+| [Lab 11 · Evaluate model outputs fairly](walkthroughs/11-model-olympics.md) | — | [Lab guide · 2:55](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/11/) |
+| [Lab 12 · Prepare your product showcase](walkthroughs/12-defensible-qa-verdict.md) | — | [Lab guide · 3:01](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/12/) |
 
 ## How to use the guides
 

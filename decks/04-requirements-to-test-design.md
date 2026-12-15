@@ -42,7 +42,7 @@ Open on this slide while people join. Say: "Tonight has more new words than any 
 
 - Open: these slides, the [lab](https://learn.labalicious.com/labs/04-allocation-test-charter.html), the [charter builder](https://learn.labalicious.com/charter-builder.html), the [worked example](https://learn.labalicious.com/walkthroughs/04-charter-example.html), and `fixtures/allocation-requirements.md` scrolled to **R8**.
 - Have your AI client open in the course folder for the demo. The local app is **not** needed tonight: this is a plan-on-paper session.
-- The [Lab 04 video guide](https://labalicious-videos.jaredcluff.com/lab-guides-20261214/04/) (5:29) shows how to use the charter builder and run the first three tests in the practice app.
+- Lab 04 videos · [Before you start · 3:14](https://labalicious-videos.jaredcluff.com/lab-videos-20261214/04-intro/) · [Step by step · 24:25](https://labalicious-videos.jaredcluff.com/lab-videos-20261214/04-walkthrough/)
 - Answer key: [instructor/ANSWER_KEY.md § 4](https://learn.labalicious.com/instructor/ANSWER_KEY.html). Keep it out of any AI prompt.
 
 ---

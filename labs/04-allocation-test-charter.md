@@ -1,6 +1,6 @@
 # Lab 4 — Allocation-to-Delivery Test Charter
 
-> **Watch the lab guide:** [Lab 04 · Design a risk-ranked test charter · 5:29](https://labalicious-videos.jaredcluff.com/lab-guides-20261214/04/) — captions, chapters, transcript, and linked resources. New to labs? [Start with the general guide](../VIDEO_GUIDES.md#start-here).
+> **Lab 04 videos** · [Before you start · 3:14](https://labalicious-videos.jaredcluff.com/lab-videos-20261214/04-intro/) · [Step by step · 24:25](https://labalicious-videos.jaredcluff.com/lab-videos-20261214/04-walkthrough/) · [New to labs? Start here](../VIDEO_GUIDES.md#start-here).
 
 **When to do this:** Complete this lab on your own time after the Monday class. Live classes run 7:30–9:00 p.m. Central. Use the linked resources and walkthrough, then bring a result or blocker to the next class. Work solo or arrange a partner outside class.
 
