@@ -64,8 +64,8 @@ npm.cmd start
 
 Leave that terminal running. Open http://127.0.0.1:4178 in a browser on the same computer. This is different from the public course website. You do not need `npm install` or `npm ci` for this practice app.
 
-1. Find **Candidate** and select **Candidate B**.
-2. Click **Load allocation**.
+1. In the **Test setup** bar at the top, find **Candidate** and select **Candidate B**.
+2. In the menu, open **Allocations**, then click **Load allocation**. (Or, on **Start here**, choose **Lab 00** and press **Set up and open Allocations**.)
 3. Look for **Allocation AL-01: reserved**.
 4. Return to the server terminal and press **Control+C** (also Control+C on Mac).
 5. Run the start command again and reload the browser.

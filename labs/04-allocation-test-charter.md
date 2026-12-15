@@ -12,7 +12,9 @@
 
 **First action:** Read the feature request and R8, then open the [charter builder](https://learn.labalicious.com/charter-builder.html). It walks you through every part of the charter, with a plain-language explanation and example for each box. Prefer a plain file? Copy [the charter template](../templates/test-charter.md) instead.
 
-**Finish with:** A risk-ranked charter covering every required area and your first three tests.
+**Then:** Start the practice app (`npm start`), open http://127.0.0.1:4178, choose **Lab 04** on the Start here screen, and run your first three tests on the **Events** screen. The app now has a Reserve button, a pretend deposit step, a customer inbox and an activity log.
+
+**Finish with:** A risk-ranked charter covering every required area, your first three tests, and what you saw when you ran them on Candidate A and Candidate B.
 
 [Step-by-step help for Session 04](../walkthroughs/04-allocation-test-charter.md) — smaller steps, checkpoints and troubleshooting. [See what a good charter looks like](../walkthroughs/04-charter-example.md) — a partly filled-in example of the template. [Saving and asking for help](../LAB_HELP.md).
 
@@ -30,7 +32,13 @@ Feature request: “A concierge can reserve an event allocation after confirming
 
 ## Mission
 
-Create a risk-based test charter that a manual tester, an automation engineer, and a product owner can all use.
+Create a risk-based test charter that a manual tester, an automation engineer, and a product owner can all use. Then run your first three tests against the practice app and record what you saw.
+
+## The practice app for this lab
+
+The **Events** screen shows one fictional event, Atlas's Spring Community Festival, with its seats left. A concierge picks a customer and presses **Reserve a seat**. A pretend payment desk then lets you choose what the payment company reported: deposit received, failed or still processing. Press **Confirm deposit**. A customer who accepts messages should get an update in the **Customer inbox**, and every step is listed in the **Activity log**. Use the **Test setup** bar to switch between Candidate A and Candidate B, between the Atlas and Beacon organizations, and between the concierge, staff, owner and customer roles. **Start Lab 04 over** puts the event back to its starting state for the candidate you are on.
+
+The app shows **one behavior** for each situation R8 leaves open. That behavior is something to observe and question. It is not the business rule, and it does not settle R8.
 
 ## Required coverage
 
@@ -49,10 +57,11 @@ Create a risk-based test charter that a manual tester, an automation engineer, a
 3. Rank the top risks by harm, likelihood, and detectability.
 4. Use [the charter template](../templates/test-charter.md) to specify evidence and synthetic data needs. It has places for your AI suggestion labels, your first three tests and their write-ups. [Worked example](../walkthroughs/04-charter-example.md).
 5. Present the three tests you would run first and why.
+6. Run those three tests in the practice app, first on Candidate A, then on Candidate B. Press **Start Lab 04 over** before each test. For each run, record the Test setup (candidate, organization, role), what you did, what you saw on the Events screen, in the Customer inbox and in the Activity log, and a screenshot. Where a test waits on an R8 decision, record the behavior you saw and your question; do not call it a pass or a fail.
 
 ## Deliverables and rubric
 
-Ready for review when risks are tied to people/business outcomes, not generic “test everything” language. For each coverage area, give either a requirement-backed observable result or an explicit clarification blocker with the decision owner and a conditional test. R8 deliberately leaves deposit/refund/concurrency rules unresolved: a well-scoped question demonstrates good reasoning; an invented business rule does not. Label proposed criteria as proposals, not approved requirements. This is a design lab; no payment execution or separate learner examination is required.
+Ready for review when risks are tied to people/business outcomes, not generic “test everything” language. For each coverage area, give either a requirement-backed observable result or an explicit clarification blocker with the decision owner and a conditional test. R8 deliberately leaves deposit/refund/concurrency rules unresolved: a well-scoped question demonstrates good reasoning; an invented business rule does not. Label proposed criteria as proposals, not approved requirements. The run results are evidence, not a release verdict: report what each candidate did against an approved requirement, or the behavior you observed for an open R8 question. No real payment happens, and no separate learner examination is required.
 
 ## Stretch
 

@@ -61,7 +61,7 @@ Open a terminal inside that folder. Confirm package.json is present. You do not 
 ```text
 npm start
 ```
-Open http://127.0.0.1:4178. Leave the terminal running. Select Candidate B, click Load allocation and confirm a reserved record appears. This is a startup check, not an investigation of the teaching defects. Nothing is sent to a real business.
+Open http://127.0.0.1:4178. Leave the terminal running. Select Candidate B in the Test setup bar, open Allocations, click Load allocation and confirm a reserved record appears. This is a startup check, not an investigation of the teaching defects. Nothing is sent to a real business.
 
 Press Ctrl+C in the terminal to stop. Run npm start again to restart.
 On Mac this is Control+C, not Command+C. In Windows PowerShell, use `npm.cmd` if script policy blocks `npm`; do not weaken execution policy. Command Prompt is also supported.

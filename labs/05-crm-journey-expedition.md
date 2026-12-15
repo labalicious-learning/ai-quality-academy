@@ -35,9 +35,9 @@ Execute one bounded journey and gather enough evidence to decide whether it work
 ## Journey checkpoints
 
 1. Start the local app. Select Candidate A, Atlas and concierge. Record these selectors with every result; they are not authentication.
-2. Click List contacts, then View contact for A-101. Compare list/detail organization and interest fields. Do not edit the record.
-3. Click Load allocation. Record the visible state and the `/api/allocation` response against R3. Switch driver/verifier here.
-4. Click Send inquiry update (simulation). Compare its permission decision with R1; `sent:false` means no message was sent, even if permission is allowed.
+2. On the Contacts screen, click List contacts, then View contact for A-101. Compare list/detail organization and interest fields. Do not edit the record.
+3. Open the Allocations screen and click Load allocation. Record the visible state and the `/api/allocation` response against R3. Switch driver/verifier here.
+4. On the Contacts screen, click Send inquiry update (simulation). Compare its permission decision with R1; `sent:false` means no message was sent, even if permission is allowed.
 5. Select staff and repeat the send check. A denial can be correct behavior.
 6. Repeat steps 2–5 on Candidate B. Capture one relevant Network response and console observation; no console error is not proof of success.
 7. Repeat contact lookup or the send check at 375px. Record what you tested and any layout limitation separately from the API outcome.

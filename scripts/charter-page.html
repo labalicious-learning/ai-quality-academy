@@ -48,9 +48,10 @@
     <figcaption>Green: what is supposed to happen. Red: what could go wrong at that step. Each red box is a possible row for your risk table.</figcaption>
   </figure>
   <aside class="cb-callout cb-callout-amber">
-    <h3>This lab is a plan on paper</h3>
-    <p>The practice app does <b>not</b> have a Reserve button, a deposit, or an update screen yet. You are planning the checks you would run once the feature is built, the way an inspector plans inspections from the blueprints before the house is framed.</p>
-    <p>In the evidence boxes, write what you <i>would</i> capture once it exists. Do not claim you ran these tests. One piece you <i>can</i> try today: in the practice app, pick role <b>staff</b> and press <b>Send inquiry update</b>. You should be refused (403).</p>
+    <h3>Plan first, then run your first three tests</h3>
+    <p>Write the charter before you touch the app, the way an inspector plans inspections from the blueprints before walking the site.</p>
+    <p>Then run your first three tests in the practice app. Start it with <code>npm start</code>, open <b>http://127.0.0.1:4178</b>, choose <b>Lab 04</b> on the Start here screen and press <b>Set up and open Events</b>. The Events screen has a <b>Reserve a seat</b> button, a pretend deposit step, a <b>Customer inbox</b> and an <b>Activity log</b>. Run each test on Candidate A and on Candidate B, and write what you saw in the <b>What you saw</b> box.</p>
+    <p>Where R8 has no rule, the app shows one behavior. It is not the rule. Record the behavior and your question, not a pass or a fail.</p>
   </aside>
 </section>
 
@@ -187,8 +188,8 @@
           <label><input type="radio" data-k="source" value="question"> No rule: I am asking (R8)</label>
         </div>
         <textarea data-k="expected" rows="3"></textarea></div>
-      <div class="cb-field cb-span2"><label>Evidence that would prove it (once built)</label>
-        <details class="cb-info"><summary>What goes here?</summary><p>What you would look at, or capture, to know for sure once the feature exists. A screenshot, a count, a record. <b>Everyday:</b> "A photo of the inspector's sign-off."</p></details>
+      <div class="cb-field cb-span2"><label>Evidence that would prove it</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>What you would look at, or capture, to know for sure. A screenshot, a count, a record. <b>Everyday:</b> "A photo of the inspector's sign-off."</p></details>
         <textarea data-k="evidence" rows="2"></textarea></div>
     </div>
   </details>
@@ -303,6 +304,9 @@
       <div class="cb-field"><label>Evidence to capture</label>
         <details class="cb-info"><summary>What goes here?</summary><p>What you save to prove it: screenshot, count, record. Like before-and-after photos for the job file.</p></details>
         <textarea data-k="evidence" rows="3"></textarea></div>
+      <div class="cb-field cb-span2"><label>What you saw when you ran it</label>
+        <details class="cb-info"><summary>What goes here?</summary><p>Fill this in after you run the test in the practice app. Write what you actually saw on Candidate A and on Candidate B, and the Test setup you used. <b>Everyday:</b> "Leaned on the rail at each post: post 3 moved about an inch." If the test waits on an R8 question, write the behavior and the question, not pass or fail.</p></details>
+        <textarea data-k="seen" rows="3"></textarea></div>
       <div class="cb-field cb-span2"><label>How to run it</label>
         <details class="cb-info"><summary>What goes here?</summary><p><b>Manual:</b> a person does it by hand. <b>Automated:</b> a computer repeats it every time the software changes, like a smoke detector that is always on. <b>AI-assisted:</b> AI helps explore. <b>Human approval:</b> a person must sign off.</p></details>
         <select data-k="how"><option value="">Choose…</option><option>Manual exploration</option><option>Automated check</option><option>AI-assisted exploration</option><option>Human approval</option></select></div>

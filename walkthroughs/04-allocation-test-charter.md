@@ -6,7 +6,7 @@
 
 [Back to the lab](../labs/04-allocation-test-charter.md) · [All help guides](../LAB_HELP.md)
 
-**Finish with:** a risk-ranked charter and your first three proposed tests. This is a 35-minute design exercise; you do not need to run payments or build a feature.
+**Finish with:** a risk-ranked charter, your first three tests, and what you saw when you ran them in the practice app. Plan for about 35 minutes on the charter and 20 minutes running the tests. No real payment happens and you do not build anything.
 
 ## 1. Open the request and template
 
@@ -24,7 +24,7 @@ Fill in user, goal, before/after state and in/out of scope. Separate approved re
 
 Create one or more rows for each area in the lab: successful reservation/update, duplicate/concurrent attempt, deposit delay/failure, wrong role/organization, consent, accessible/mobile confirmation, and recovery/audit evidence.
 
-For each row, record who could be harmed, what you would do, what you would inspect and the requirement or clarification blocker. If a rule is missing, include a conditional test: “If the owner approves ___, then check ___.” Do not claim the sandbox implements payment or concurrency behavior it does not have.
+For each row, record who could be harmed, what you would do, what you would inspect and the requirement or clarification blocker. If a rule is missing, include a conditional test: “If the owner approves ___, then check ___.” The practice app pretends to take a deposit; no real payment happens, and its behavior on an open question is not an approved rule.
 
 ## 4. Ask AI to challenge your coverage
 
@@ -34,7 +34,25 @@ Rank risks using harm, likelihood and how easily failure could escape detection.
 
 ## 5. Save and check your work
 
-Choose the first three checks you would perform and explain their order. Ensure every required coverage area has an observable result or a named decision owner and conditional test. Review with your group, then use [the practice submission workflow](../SUBMISSIONS.md). Product Studio's charter belongs in your own product repository.
+Choose the first three checks you would perform and explain their order. Ensure every required coverage area has an observable result or a named decision owner and conditional test.
+
+## 6. Run your first three tests in the practice app
+
+In a terminal in the course folder, run `npm start` (`npm.cmd start` in Windows PowerShell if needed). Open http://127.0.0.1:4178. On **Start here**, choose **Lab 04** and press **Set up and open Events**. That selects Candidate A, Atlas and Concierge.
+
+For each of your three tests:
+
+1. Press **Start Lab 04 over** so the event starts clean.
+2. Set the **Test setup** bar for the test: the candidate, the organization and the role your test needs.
+3. Do the steps from your write-up: pick a customer, press **Reserve a seat**, choose what the payment desk reported, press **Confirm deposit**, or press **Undo** on a reservation.
+4. After each step, look at **Seats left**, the reservations table, the **Customer inbox** and the **Activity log**. Take a screenshot that includes the Test setup bar.
+5. Write down what you saw, not what you expected.
+
+Then switch **Candidate** to **Candidate B** and run the same three tests the same way. Compare the two.
+
+**Checkpoint:** each result names the candidate, organization and role; cites the requirement it checks, or the R8 question it waits on; and says what you saw. The app's behavior on an R8 question is one behavior to observe. It is not the rule, so write the behavior and the question, not a pass or a fail.
+
+Review with your group, then use [the practice submission workflow](../SUBMISSIONS.md). Product Studio's charter belongs in your own product repository.
 
 ## If you get stuck
 

@@ -35,7 +35,7 @@ Run all four locks against both candidates and report whether each control holds
 1. **Read boundary:** as Beacon staff, list contacts and request A-101 directly. The list must contain only Beacon data; direct Atlas detail must be denied.
 2. **Write-permission boundary:** as Beacon owner, request PATCH authorization for A-101. It must not allow a cross-organization action. Repeat as Beacon staff against B-201 to check role denial independently.
 3. **Positive control:** as Beacon owner, request PATCH authorization for B-201. Expect `allowed:true`, but `persisted:false`. Reread the contact to confirm no mutation occurred.
-4. **UI/API agreement:** as Beacon staff, click Send inquiry update (simulation), then call `/api/send` directly. Both must deny permission under R1. The button is clickable; the response supplies the denial.
+4. **UI/API agreement:** as Beacon staff, open the Contacts screen and click Send inquiry update (simulation), then call `/api/send` directly. Both must deny permission under R1. The button is clickable; the response supplies the denial.
 
 PATCH here is an authorization probe, not a record update. Allocation writes are unsupported (405), which does not prove tenant authorization. No part of this exercise proves OAuth, database policies or persistent writes.
 

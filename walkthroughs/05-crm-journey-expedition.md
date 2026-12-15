@@ -16,11 +16,11 @@ Make a log with columns: candidate, organization, role, action, requirement, exp
 
 ## 2. Follow the concierge journey
 
-1. Select **Candidate A**, **Atlas**, **concierge**.
-2. Click **List contacts**; save the response you observe.
+1. In the **Test setup** bar, select **Candidate A**, **Atlas**, **Concierge**. (Or, on **Start here**, choose **Lab 05** and press **Set up and open Contacts**.)
+2. On the **Contacts** screen, click **List contacts**; save what you observe. **Technical details** under the table shows the raw response.
 3. Enter **A-101** in **Contact ID**, click **View contact**, and compare organization and interest fields with the list.
-4. Open developer tools using the browser menu; select **Network**, then click **Load allocation**. Select the request containing `/api/allocation`. Record its status and response, plus the visible app result. Do not paste commands into the Console.
-5. Click **Send inquiry update (simulation)**. Record the permission decision against R1. `sent:false` means no actual message was sent.
+4. Open developer tools using the browser menu; select **Network**, then open **Allocations** in the menu and click **Load allocation**. Select the request containing `/api/allocation`. Record its status and response, plus the visible app result. Do not paste commands into the Console.
+5. Back on **Contacts**, click **Send inquiry update (simulation)**. Record the permission decision against R1. `sent:false` means no actual message was sent.
 
 **Checkpoint:** your log records actual observations, not what you expect Candidate A to do. Capture before switching selectors because selections clear earlier displayed results.
 

@@ -66,8 +66,8 @@ AI access is optional for this core exercise. You remain responsible for each cl
 
 1. In an ordinary terminal in the course folder, run `npm start` (`npm.cmd start` in Windows PowerShell if needed).
 2. Leave it running and open http://127.0.0.1:4178.
-3. Choose **Candidate A**, **Organization Atlas**, and **Training role concierge**.
-4. Click **Load allocation**. Record the exact visible result; the local Candidate A intentionally demonstrates a failure.
+3. In the **Test setup** bar, choose **Candidate A**, **Organization Atlas**, and **Training role Concierge**. (Or, on **Start here**, choose **Lab 01** and press **Set up and open Allocations**.)
+4. Open **Allocations** in the menu and click **Load allocation**. Record the exact visible result; the local Candidate A intentionally demonstrates a failure.
 5. Capture the relevant part of the app: Mac **Shift+Command+4**; Windows **Windows+Shift+S**, then save the capture; Linux use your desktop screenshot app. Save it in your scratch folder as `allocation-local.png`.
 6. Write down candidate, selectors, OS/browser, viewport and zoom. Use [browser evidence help](../PLATFORM_GUIDE.md#browser-evidence-and-keyboard-review) if needed.
 

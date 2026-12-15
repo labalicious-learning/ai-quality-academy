@@ -79,8 +79,9 @@ _Write each so someone else could run it without asking you anything. Copy this 
 - **Steps:**
 - **Expected result:**
 - **Evidence to capture:**
+- **What I saw when I ran it (Candidate A / Candidate B):**
 - **Run it as:** manual exploration, automated check, AI-assisted exploration, or human approval
 
 **Definition of done:**
 
-_Every required area has a row; every expected result cites a requirement or is a question with a decision owner and a conditional test; the first three tests are chosen, explained and written up._
+_Every required area has a row; every expected result cites a requirement or is a question with a decision owner and a conditional test; the first three tests are chosen, explained, written up and run on Candidate A and Candidate B in the practice app._

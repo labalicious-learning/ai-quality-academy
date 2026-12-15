@@ -104,7 +104,8 @@ The ideas are easy. **The words are the wall.** Most of tonight's vocabulary com
 | A list of 40 tests | "If you could only run three tonight, which three, and who gets hurt if you skip the rest?" |
 | "The page should work" | "What would you *see* if it worked? Count it, name it, point at it." |
 | Pasting the AI's list as-is | "Which of these did you reject? Why?" |
-| "I can't test it, there's no Reserve button" | "Right. Tonight is the plan on paper, like a bid before the build." |
+| "Can I just start clicking Reserve?" | "Plan first, like a bid before the build. Then run your top three tests on Candidate A and B." |
+| "Candidate B kept the seat after a failed deposit, so that's the rule" | "That's one behavior. R8 hasn't decided. Write what you saw and the question." |
 
 ---
 
@@ -328,18 +329,19 @@ Out: the wording of the message · real email or text delivery.
 
 ---
 
-# The lab: a plan on paper
+# The lab: plan it, then run it
 
-You'll build a **test charter**: a one-page plan for testing this booking feature, like a bid and a punch list before the build.
+You'll build a **test charter**: a one-page plan for testing this booking feature, like a bid and a punch list before the build. Then you run your first three tests in the practice app.
 
 - Start here: **learn.labalicious.com/charter-builder.html**
 - It explains every box, with an example
 - Download your charter when you're done; it's saved only in your browser
-- About 35 minutes of focused work, often more the first time
+- About 35 minutes for the charter, then about 20 to run three tests
 
 <!--
 8:30–8:35. Show the builder on screen. Open one "What goes here?" box so they see the help exists. Show the Download button and the backup warning.
-Say: "There is no Reserve button in the app. You're not supposed to find one. You're planning the tests, like writing the inspection checklist before the house is built."
+Say: "Plan first. The practice app has a Reserve button now, but don't touch it until your charter says what you're checking and why. Then run your top three tests on Candidate A and Candidate B and write down what you saw."
+Demo only on Candidate B, so you don't hand out the answers: npm start → Start here → Lab 04 → Set up and open Events → switch Candidate to B → Reserve a seat for Alex → Deposit received → Confirm deposit → open Customer inbox, then Activity log. Planted Candidate A defects are in instructor/ANSWER_KEY.md, section 4.
 -->
 
 ---
@@ -355,6 +357,23 @@ Say: "There is no Reserve button in the app. You're not supposed to find one. Yo
 7. A record of who did what, and how to undo a mistake
 
 Each one gets a **rule** it must follow, or a **question** and who decides.
+
+---
+
+# Then run your first three tests
+
+1. `npm start`, open **127.0.0.1:4178**, choose **Lab 04**, press **Set up and open Events**
+2. Press **Start Lab 04 over** before each test
+3. Do the steps from your write-up: **Reserve a seat**, **Confirm deposit**, **Undo**
+4. Check **Seats left**, the **Customer inbox** and the **Activity log**
+5. Same three tests on **Candidate A**, then **Candidate B**. Write what you saw.
+
+Where R8 has no rule, the app shows **one behavior**. It is not the rule.
+
+<!--
+Homework, not class time, unless you finish early. The Test setup bar switches candidate, organization (Atlas/Beacon) and role (concierge, staff, owner, customer).
+If a student reports "B is right because it does X" on an R8 item, send them back to the question and the decision owner.
+-->
 
 <!--
 These are the lab's seven required areas in plain words, in the same order as the risk cards in the builder.

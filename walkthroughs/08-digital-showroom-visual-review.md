@@ -10,7 +10,7 @@
 
 ## 1. Open the local preview
 
-Start the local server and open http://127.0.0.1:4178. Read [R7 and the theme contract](../fixtures/allocation-requirements.md). Click the **Showroom** navigation link or scroll to **Launch preview**. Create local `submissions/session-08` for images and `visual-review.md`.
+Start the local server and open http://127.0.0.1:4178. Read [R7 and the theme contract](../fixtures/allocation-requirements.md). Click **Launch preview** in the menu (under Marketing). Create local `submissions/session-08` for images and `visual-review.md`.
 
 Record OS/browser, zoom and display scaling. [Platform help](../PLATFORM_GUIDE.md#browser-evidence-and-keyboard-review) covers screenshot shortcuts and responsive tools.
 
