@@ -18,7 +18,7 @@ Covers getting the course, cloning or downloading a repository, opening the righ
 | [Lab 01 · Investigate AI claims](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/01/) | 3:00 | [Step-by-step instructions](walkthroughs/01-ai-claim-detective.md) |
 | [Lab 02 · Trace a code path with AI](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/02/) | 2:58 | [Step-by-step instructions](walkthroughs/02-codebase-detective.md) |
 | [Lab 03 · Turn business files into a defensible memo](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/03/) | 3:02 | [Step-by-step instructions](walkthroughs/03-operations-intelligence.md) |
-| [Lab 04 · Design a risk-ranked test charter](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/04/) | 2:53 | [Step-by-step instructions](walkthroughs/04-allocation-test-charter.md) |
+| [Lab 04 · Design a risk-ranked test charter](https://labalicious-videos.jaredcluff.com/lab-guides-20261214/04/) | 5:29 | [Step-by-step instructions](walkthroughs/04-allocation-test-charter.md) |
 | [Lab 05 · Explore a CRM journey](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/05/) | 3:03 | [Step-by-step instructions](walkthroughs/05-crm-journey-expedition.md) |
 | [Lab 06 · Check simulated authorization boundaries](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/06/) | 2:57 | [Step-by-step instructions](walkthroughs/06-tenant-boundary-escape-room.md) |
 | [Lab 07 · Build a meaningful regression check](https://labalicious-videos.jaredcluff.com/lab-guides-20261102/07/) | 2:58 | [Step-by-step instructions](walkthroughs/07-durable-regression-check.md) |
