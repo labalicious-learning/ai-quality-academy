@@ -44,7 +44,7 @@ try {
     await open(view);
     assert.ok(await page.$('#view-'+view+' .info summary'),view+' has an About this screen box');
   }
-  assert.equal(await page.$$eval('.tip summary .sr',s=>s.filter(x=>!x.textContent.startsWith('What is')).length),0);
+  assert.equal(await page.$$eval('details.tip summary .sr',s=>s.filter(x=>!x.textContent.startsWith('What is')).length),0);
   // The lab picker sets up the selectors and opens the right screen.
   await open('start');
   await page.click('[data-lab="05"]');
@@ -88,6 +88,10 @@ try {
       await page.select('#mode',mode);
       const actual=await page.evaluate(()=>({width:innerWidth,document:document.documentElement.scrollWidth}));
       assert.equal(actual.document>actual.width,mode==='buggy'&&width===375,'intended overflow comparison at '+width+' '+mode);
+      if (width === 375) {
+        assert.ok(await page.$eval('.package-list', list => list.offsetWidth >= 260), 'package benefits have room to read');
+        assert.ok(await page.$eval('.package h3', title => title.offsetHeight < 60), 'package name fits one or two lines');
+      }
       await page.focus('#theme');
       for(let tab=0;tab<20 && await page.evaluate(()=>document.activeElement.id!=='choose');tab++) await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'choose');
@@ -187,8 +191,86 @@ try {
   assert.equal(await page.$eval('#contacts-summary',e=>e.textContent),'');
   page.off('request',handler);await page.setRequestInterception(false);
   assert.equal(JSON.parse(await result('detail','contacts')).status,404);
+  // The mobile picker and menu must work with a real pointer and with the keyboard.
+  await page.setViewport({width:390,height:844});
+  await open('start');
+  assert.equal(await page.$eval('#menu', b => b.getAttribute('aria-expanded')), 'false');
+  const presets = {
+    '00':['crm','fixed','Atlas','staff'],
+    '01':['crm','buggy','Atlas','concierge'],
+    '02':['contacts-screen','buggy','Atlas','staff'],
+    '04':['reservations','buggy','Atlas','concierge'],
+    '05':['contacts-screen','buggy','Atlas','concierge'],
+    '06':['contacts-screen','buggy','Beacon','staff'],
+    '07':['crm','buggy','Atlas','staff'],
+    '08':['showroom','buggy','Atlas','staff'],
+    '09':['integration','fixed','Atlas','staff']
+  };
+  for (const number of ['03','10','11','12']) {
+    await page.select('#mobile-lab',number);
+    assert.equal(await page.$('#start-lab'), null);
+    assert.match(await page.$eval('#lab-guide a', a => a.pathname), new RegExp('^/labs/' + number + '-'));
+  }
+  for (const [number,[view,...settings]] of Object.entries(presets)) {
+    await page.select('#mobile-lab',number);
+    await page.click('#start-lab');
+    await page.waitForSelector('#view-' + view,{visible:true});
+    assert.deepEqual(await page.evaluate(() => ['mode','tenant','role'].map(id => document.getElementById(id).value)),settings);
+    assert.equal(await page.$eval('#lab-banner-title', e => e.innerText),'Lab ' + number);
+    await page.click('#lab-banner');
+    await page.waitForSelector('#mobile-lab',{visible:true});
+    assert.equal(await page.$eval('#mobile-lab', s => s.value),number);
+  }
+  await page.focus('#setup-toggle');
+  await page.keyboard.press('Enter');
+  const organizationHelp = '#setup-fields .field:nth-child(2) summary';
+  await page.focus(organizationHelp);
+  await page.keyboard.press('Space');
+  await page.waitForSelector('.tip[open] .tip-pop',{visible:true});
+  assert.ok(await page.$eval('.tip[open] .tip-pop', pop => {
+    const r = pop.getBoundingClientRect();
+    return r.left >= 0 && r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth && pop.innerText.includes('contractors');
+  }));
+  await page.keyboard.press('Escape');
+  assert.equal(await page.$('details.tip[open]'), null);
+  assert.ok(await page.$eval(organizationHelp, s => s === document.activeElement));
+  await page.keyboard.press('Escape');
+  assert.equal(await page.$eval('#setup-toggle', b => b.getAttribute('aria-expanded')), 'false');
+  await page.focus('#menu');
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.$eval('#menu', b => b.getAttribute('aria-expanded')), 'false');
+  await page.select('#mobile-lab','04');
+  await page.click('#start-lab');
+  await page.waitForSelector('#rs-customer',{visible:true});
+  await page.click('#rs-reset');
+  await page.waitForSelector('#reset-feedback .msg');
+  await page.waitForSelector('#reserve',{visible:true});
+  await page.click('#reserve',{count:2});
+  await page.waitForFunction(() => document.querySelectorAll('.rs-item').length === 2);
+  await page.click('#confirm-deposit');
+  await page.waitForSelector('[data-status=reserved]');
+  assert.equal(await page.$eval('#reserve-confirm', e => e.getBoundingClientRect().height),0);
+  assert.equal(await page.$eval('#rs-raw', e => JSON.parse(e.textContent).body.status),'reserved');
+  await open('customer-inbox');
+  await page.waitForSelector('.subj');
+  await page.click('#view-customer-inbox .tech summary');
+  assert.equal(await page.$eval('#inbox-raw', e => JSON.parse(e.textContent).body.length),1);
+  await page.click('#setup-toggle');
+  await page.select('#tenant','Beacon');
+  assert.deepEqual(await page.$$eval('#inbox-customer option', opts => opts.map(o => o.value)),['B-201']);
+  assert.equal(await page.$('.tech[open]'),null);
+  await page.waitForSelector('.mail-empty');
+  assert.equal(await page.$eval('#inbox-raw', e => JSON.parse(e.textContent).body.length),0);
+  for (const id of ['inbox-read','inbox-list','rs-list','rs-raw','event-raw','audit-raw']) {
+    assert.doesNotMatch(await page.$eval('#'+id, e => e.textContent),/Alex|Avery|AL-02/);
+  }
+  await page.click('#setup-toggle');
+  await open('activity');
+  await page.waitForSelector('.tl-empty');
+  assert.equal(await page.$eval('#audit-raw', e => JSON.parse(e.textContent).body.length),0);
   assert.deepEqual(errors,[]);
-  console.log('Lab browser checks passed: intro, lab picker, help boxes, CRM observations, allocation red/green, send roles, event replay, Lab 04 reservation flow, 3 viewports, keyboard, theme change and stale-response protection.');
+  console.log('Lab browser checks passed: intro, lab picker, help boxes, CRM observations, allocation red/green, send roles, event replay, Lab 04 reservation flow, 4 viewports, mobile presets, inbox isolation, keyboard, theme change and stale-response protection.');
 } finally {
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

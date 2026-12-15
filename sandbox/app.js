@@ -7,6 +7,7 @@ const roleName = {staff:'Staff', concierge:'Concierge', owner:'Owner', customer:
 
 // ---------- Plain-language help text: what it is, why a tester cares, a job-site comparison ----------
 const TIPS = {
+  depositState: ['Recorded deposit', 'Waiting means no answer yet. Still processing means the bank is checking. Failed means payment did not go through. Paid means the app recorded payment.', 'Compare this with the report you submitted.', 'Like matching a receipt to the entry in a cash book.'],
   lab: ['Lab number', 'Match the number on your handout. The guide shows the first screen and starting settings.', 'Opening a lab sets the controls for you. You still run each check yourself.', 'Like matching a work order to the right job site.'],
   start: ['Lab setup', 'Apply the settings shown here and open the first screen.', 'This clears displayed results. It keeps saved bookings and incoming emails.', 'Like picking up the right keys and plans before leaving the shop.'],
   reset: ['Start Lab 04 over', 'Return the seats, messages and activity for this candidate to the beginning.', 'Save your evidence first. This also resets other windows using the same candidate.', 'Like clearing the practice board for the next crew.'],
@@ -26,6 +27,10 @@ const TIPS = {
   mail: ['Messages', 'This count belongs to one customer. Pick a message to read who sent it and which seat it covers.', 'Compare the seat number with the reservation.', 'Like matching a receipt to a job number.'],
   refreshAudit: ['Refresh log', 'Check for new entries from this organization.', 'Use it after someone takes a booking action in another window.', 'Like asking the office for the latest shift notes.'],
   log: ['Activity entries', 'The step number gives the order. Each entry shows the action, role, company, seat and customer.', 'Compare these entries with the steps you actually took.', 'Like checking the foreman’s daily log against the crew’s work.'],
+  confidence: ['Confidence', 'This number says how sure the system is about the type of request. Zero is unsure and one is certain.', 'Compare how different scores affect the saved decision.', 'Like deciding whether a blurry part number needs a second look.'],
+  messageId: ['Message ID', 'A code for one incoming email. A second delivery of that email carries the same code.', 'Compare the number of stored records before and after each delivery.', 'Like a packing slip number on two copies of the same order.'],
+  oauth: ['Login', 'An expired login means the connection to the sample mailbox needs approval again.', 'Check the reply and saved count before retrying.', 'Like renewing an expired site pass.'],
+  attachment: ['Attachment', 'A file that came with the email. Malformed means the file could not be read.', 'Check whether the system kept anything from that request.', 'Like receiving plans with a torn page.'],
   parsed: ['Email fields', 'Message ID identifies the email. Consent is permission to send updates. Confidence measures certainty from zero to one. Login and attachment appear on some cards.', 'Check these fields before you deliver a case.', 'Like reading a delivery docket back to the driver.'],
   deliver: ['Deliver event', 'Submit the sample once. Submitting it again simulates a second delivery.', 'Save the reply before viewing stored events. The next request replaces it.', 'Like handing an order slip to the shop clerk.'],
   queued: ['Stored decisions', 'Filed means the message was sorted. Needs review means someone should check it. Queued means the app marked an update for sending. Nothing is sent.', 'Compare these decisions with permission and confidence for each message ID.', 'Like marking a job ready for dispatch before a truck leaves.'],
@@ -63,7 +68,7 @@ const LABS = [
   {no:'01', file:'01-ai-claim-detective', title:'The AI Claim Detective', screen:'crm', setup:{mode:'buggy', tenant:'Atlas', role:'concierge'}, steps:['Press Load allocation.', 'Write down exactly what the screen says.', 'Take a screenshot that includes the Test setup bar. Label it "local Candidate A".', 'Optional: open Technical details, or the browser\'s Network tab, to see the status code.']},
   {no:'02', file:'02-codebase-detective', title:'Codebase Detective', screen:'contacts-screen', setup:{mode:'buggy', tenant:'Atlas', role:'staff'}, steps:['Press Send inquiry update (simulation) and read the message.', 'Switch Training role to Concierge and press it again.', 'Then follow the code: the button is in sandbox/index.html, its click handler is in sandbox/app.js, the server route is in sandbox/server.mjs, and the permission check (canSend) is in sandbox/domain.mjs.']},
   {no:'03', file:'03-operations-intelligence', title:'Operations Intelligence Sprint'},
-  {no:'04', file:'04-allocation-test-charter', title:'Test charter, then run it', screen:'reservations', setup:{mode:'buggy', tenant:'Atlas', role:'concierge'}, charter:true, steps:['Plan first: build your charter in the charter builder and pick your first three tests.', 'Press Start Lab 04 over so the event starts clean.', 'Run your first test on Candidate A: Reserve a seat, Confirm deposit, then check Customer inbox and Activity log.', 'Start over between tests. Use the Test setup bar when a test needs another role or organization.', 'Switch to Candidate B and run the same three tests. Compare what you saw.', 'Where R8 has no rule, record the behavior and your question. Do not call it pass or fail.']},
+  {no:'04', file:'04-allocation-test-charter', title:'Test event reservations', screen:'reservations', setup:{mode:'buggy', tenant:'Atlas', role:'concierge'}, charter:true, steps:['Plan first: build your charter in the charter builder and pick your first three tests.', 'Press Start Lab 04 over so the event starts clean.', 'Run your first test on Candidate A: Reserve a seat, Confirm deposit, then check Customer inbox and Activity log.', 'Start over between tests. Use the Test setup bar when a test needs another role or organization.', 'Switch to Candidate B and run the same three tests. Compare what you saw.', 'Where R8 has no rule, record the behavior and your question. Do not call it pass or fail.']},
   {no:'05', file:'05-crm-journey-expedition', title:'CRM Journey Expedition', screen:'contacts-screen', setup:{mode:'buggy', tenant:'Atlas', role:'concierge'}, steps:['Press List contacts.', 'Type A-101 in Contact ID and press View contact. Compare it with the list.', 'Open Allocations and press Load allocation.', 'Come back to Contacts and press Send inquiry update (simulation).', 'Switch Training role to Staff and send again.', 'Repeat everything on Candidate B.']},
   {no:'06', file:'06-tenant-boundary-escape-room', title:'Tenant-Boundary Escape Room', screen:'contacts-screen', setup:{mode:'buggy', tenant:'Beacon', role:'staff'}, steps:['Most of this lab runs in a second terminal with node scripts/lab-request.mjs. The lab page has the commands.', 'Here, as Beacon staff, press Send inquiry update (simulation).', 'Compare the message with the send-staff request from the terminal.', 'Repeat on Candidate B.']},
   {no:'07', file:'07-durable-regression-check', title:'One Durable Regression Check', screen:'crm', setup:{mode:'buggy'}, steps:['This is the screen the starter test opens (sandbox/starter.spec.mjs).', 'Press Load allocation on Candidate A, then on Candidate B. Note what differs.', 'Your test should check what a person would check here, not just that the heading appears.']},
@@ -88,12 +93,14 @@ async function run(key, path, init, onResult, onFailure) {
   const version = selectionVersion, ticket = Symbol();
   pending.set(key, ticket);
   const current = () => version === selectionVersion && pending.get(key) === ticket;
+  let result;
   try {
-    const result = await request(path, init);
-    if (current()) onResult(result);
+    result = await request(path, init);
   } catch {
     if (current()) onFailure();
+    return;
   }
+  if (current()) onResult(result);
 }
 const icon = name => '<svg class="ico" aria-hidden="true"><use href="#' + name + '"/></svg>';
 function message(target, kind, title, text) {
@@ -123,6 +130,7 @@ for (const id of ['menu', 'setup-toggle']) {
   };
 }
 function go(name, focus) {
+  for (const box of document.querySelectorAll('details.tip[open]')) box.open = false;
   const view = views.find(v => v.dataset.view === name) || views[0];
   for (const v of views) v.hidden = v !== view;
   for (const a of document.querySelectorAll('.nav a')) {
@@ -134,6 +142,7 @@ function go(name, focus) {
   if (view.id === 'view-customer-inbox') loadInbox();
   if (view.id === 'view-activity') loadAudit();
   if (focus) {
+    el('setup-changed').textContent = '';
     expand(el('menu'), false);
     expand(el('setup-toggle'), false);
     el('main').focus({preventScroll:true});
@@ -170,15 +179,24 @@ function placeTip() {
   if (!open) return;
   const anchor = open.querySelector('summary').getBoundingClientRect();
   const pop = open.querySelector('.tip-pop');
-  const above = anchor.top > innerHeight - anchor.bottom;
-  pop.style.maxHeight = Math.max(90, (above ? anchor.top : innerHeight - anchor.bottom) - 20) + 'px';
+  const top = open.closest('.setup') ? 0 : Math.max(0, document.querySelector('.setup').getBoundingClientRect().bottom);
+  if (anchor.bottom <= top || anchor.top >= innerHeight) {
+    open.open = false;
+    return;
+  }
+  const above = anchor.top - top > innerHeight - anchor.bottom;
+  pop.style.maxHeight = Math.max(90, (above ? anchor.top - top : innerHeight - anchor.bottom) - 20) + 'px';
   pop.style.top = (above ? anchor.top - pop.offsetHeight - 6 : anchor.bottom + 6) + 'px';
   pop.style.left = Math.max(12, Math.min(anchor.left - 24, innerWidth - pop.offsetWidth - 12)) + 'px';
 }
 window.addEventListener('resize', placeTip);
 document.addEventListener('scroll', placeTip, true);
 document.addEventListener('toggle', e => {
-  if (!e.target.matches('details.tip[open]')) return;
+  if (!e.target.matches('details.tip')) return;
+  if (!e.target.open) {
+    e.target.querySelector('.tip-pop').removeAttribute('style');
+    return;
+  }
   for (const other of document.querySelectorAll('details.tip[open]')) if (other !== e.target) other.open = false;
   placeTip();
 }, true);
@@ -210,7 +228,7 @@ function selectLab(no) {
   const screen = document.querySelector('.nav [data-view="' + lab.screen + '"]')?.textContent;
   el('lab-guide').innerHTML = `
     <p class="eyebrow">Lab ${lab.no}</p><h2>${esc(lab.title)}</h2>
-    ${screen ? `<p class="setup-plan">Start with <b>Candidate ${setup.mode === 'fixed' ? 'B' : 'A'}</b> as <b>${roleName[setup.role]}</b> at <b>${setup.tenant}</b>.</p>
+    ${screen ? `<p class="setup-plan">The button below selects <b>Candidate ${setup.mode === 'fixed' ? 'B' : 'A'}</b>, <b>${setup.tenant}</b> and <b>${roleName[setup.role]}</b>.</p>
       <div class="action"><button class="btn primary" id="start-lab">Set up and open ${esc(screen)} ${icon('i-arrow')}</button>${tip('start')}</div>
       <h3>What you’ll do</h3>
       <ol>${lab.steps.map(step => '<li>' + esc(step) + '</li>').join('')}</ol>`
@@ -223,8 +241,7 @@ function selectLab(no) {
     </div>`;
   if (screen) el('start-lab').onclick = () => {
     store.set('clab-lab', lab.no);
-    el('lab-banner-title').textContent = 'Lab ' + lab.no;
-    el('lab-banner').hidden = false;
+    showActiveLab(lab.no);
     for (const [key, value] of Object.entries(setup)) el(key).value = value;
     resetObservations();
     location.hash = lab.screen;
@@ -234,8 +251,13 @@ function renderLabs() {
   el('mobile-lab').innerHTML = LABS.map(l => `<option value="${l.no}">Lab ${l.no} · ${esc(l.title)}</option>`).join('');
   el('mobile-lab').onchange = e => selectLab(e.target.value);
   el('lab-grid').innerHTML = LABS.map(l => `<button data-lab="${l.no}" aria-controls="lab-guide"><span>Lab ${l.no}</span>${esc(l.title)}${icon('i-arrow')}</button>`).join('');
-  for (const button of el('lab-grid').children) button.onclick = () => selectLab(button.dataset.lab);
-  selectLab(store.get('clab-lab'));
+  for (const button of el('lab-grid').children) button.onclick = event => {
+    selectLab(button.dataset.lab);
+    if (event.detail === 0) el('lab-guide').querySelector('.btn').focus();
+  };
+  const saved = store.get('clab-lab');
+  selectLab(saved);
+  if (LABS.some(l => l.no === saved && l.screen)) showActiveLab(saved);
 }
 function setIntro(show) {
   store.set('clab-intro-hidden', show ? null : '1');
@@ -252,7 +274,12 @@ el('show-intro').onclick = () => {
   go('start', true);
   el('hide-intro').focus();
 };
-el('lab-banner').onclick = () => selectLab(store.get('clab-lab'));
+function showActiveLab(no) {
+  el('lab-banner-title').textContent = 'Lab ' + no;
+  el('lab-banner').setAttribute('aria-label', 'Lab ' + no + ' · View steps');
+  el('lab-banner').hidden = false;
+  el('lab-banner').onclick = () => selectLab(no);
+}
 
 // ---------- Allocations ----------
 function showAllocation(r) {
@@ -277,13 +304,13 @@ function contactRows(list) {
 
 // ---------- Inbox → CRM ----------
 function eventRows(list) {
-  el('events-table').tBodies[0].innerHTML = list.length ? list.map(e => '<tr><td class="mono primary">' + esc(e.messageId) + '</td><td>' + (e.state === 'review' ? '<span class="pill wait">needs review</span>' : '<span class="pill ok">filed</span>') + '</td><td>' + (e.queued ? 'queued' : 'not queued') + '</td><td>' + (e.consent ? 'yes' : 'no') + '</td><td>' + esc(e.confidence) + '</td></tr>').join('') :
+  el('events-table').tBodies[0].innerHTML = list.length ? list.map(e => '<tr><td>' + esc(e.messageId) + '</td><td>' + (e.state === 'review' ? '<span class="pill wait">needs review</span>' : '<span class="pill ok">filed</span>') + '</td><td>' + (e.queued ? 'queued' : 'not queued') + '</td><td>' + (e.consent ? 'yes' : 'no') + '</td><td>' + esc(e.confidence) + '</td></tr>').join('') :
     '<tr class="empty-row"><td colspan="5">No events stored yet for this candidate.</td></tr>';
   labelCells(el('events-table'));
 }
 function explainIngest(r) {
   const b = r.body, id = b.messageId || 'this message';
-  if (r.status === 201) return message('event-summary', 'ok', 'Saved (201).', ' Message ' + id + ' was stored with state "' + b.state + '". Queued customer update: ' + (b.queued ? 'yes' : 'no') + '. Press View stored events to check the list.');
+  if (r.status === 201) return message('event-summary', 'ok', 'Saved (201).', ' Message ' + id + (b.state === 'review' ? ' needs review.' : ' was filed.') + (b.queued ? ' Marked for a customer update.' : ' No update queued.') + ' Check View stored events for the saved record.');
   if (r.status === 200) return message('event-summary', 'neutral', 'Already received (200).', ' Message ' + id + ' was delivered before. Press View stored events to check nothing new was saved.');
   if (r.status === 401) return message('event-summary', 'wait', 'Needs sign-in again (401).', ' The pretend email account\'s login has expired, so the message was not filed.');
   if (r.status === 422) return message('event-summary', 'wait', 'Attachment needs review (422).', ' The attachment could not be read, so the message was not filed.');
@@ -299,9 +326,11 @@ function loadEvent() {
     el('rs-empty').hidden = r.status === 200;
     el('rs-area').hidden = r.status !== 200;
     if (r.status !== 200) {
+      el('rs-empty').after(el('reset-feedback'));
       el('rs-empty').innerHTML = icon('i-calendar') + '<h2>No events for ' + esc(el('tenant').value) + '</h2><p>There are no events to open for this organization.</p>';
       return;
     }
+    el('panel-1').append(el('reset-feedback'));
     const {event, customers, reservations} = r.body;
     el('event-org').textContent = event.tenant;
     el('event-id').textContent = event.id;
@@ -318,7 +347,7 @@ function loadEvent() {
     el('rs-list').innerHTML = reservations.length ? reservations.reverse().map(x => `
       <li class="rs-item" data-id="${esc(x.id)}" data-status="${esc(x.status)}">
         <div><b>${esc(x.customer)}</b><br>${esc(x.id)}</div>
-        <div>Deposit<br><b>${esc(x.deposit)}</b></div>
+        <div>Deposit<br><b>${esc(x.deposit)}</b>${tip('depositState')}</div>
         <div>Customer update<br><b>${esc(x.update)}</b>${tip('update')}</div>
         <div>${pill(x.status)}${tip('statuses')}</div>
         ${x.status === 'cancelled' ? '' : `<div class="action"><button class="btn secondary" data-undo="${esc(x.id)}">Undo</button>${tip('undo')}</div>`}
@@ -334,7 +363,8 @@ function loadEvent() {
     el('deposit-panel').querySelector('.deposit-locked').textContent = finished ? 'Deposit recorded. Check the update below.' : 'Reserve a seat to open the payment desk.';
     el('deposit-for').textContent = target ? 'What did the payment desk report for ' + target.customer + ' (' + target.id + ')?' : '';
     el('reserve').className = target ? 'btn secondary' : 'btn primary';
-    el('rs-next').textContent = target ? 'You can hold another seat here.' : 'Next: pick a customer to book a seat.';
+    el('rs-next').textContent = target ? 'This seat is on hold. Continue to step 2.' :
+      finished ? 'To start another booking, pick a customer.' : 'Next: pick a customer to book a seat.';
   }, () => {
     el('rs-area').hidden = true;
     el('rs-empty').hidden = false;
@@ -342,11 +372,16 @@ function loadEvent() {
     offline('rs-empty');
   });
 }
+function clearActionMessage() {
+  for (const id of ['reset-feedback', 'rs-feedback', 'deposit-feedback', 'undo-feedback', 'rs-raw', 'reserve-confirm']) el(id).replaceChildren();
+  el('reserve-confirm').hidden = true;
+  finished = null;
+}
 function reserveSeat() {
   const button = el('reserve');
   const guard = el('mode').value === 'fixed';
   if (guard) button.disabled = true;
-  el('reserve-confirm').hidden = true; finished = null;
+  clearActionMessage();
   run('reserve', '/api/reservations', postJSON({contactId:el('rs-customer').value}), r => {
     button.disabled = false;
     const b = r.body;
@@ -363,33 +398,32 @@ function confirmDeposit() {
   const id = el('deposit-panel').dataset.target;
   const outcome = document.querySelector('input[name=outcome]:checked').value;
   el('confirm-deposit').disabled = true;
-  el('reserve-confirm').hidden = true; finished = null;
+  clearActionMessage();
   run('deposit', '/api/reservations/' + encodeURIComponent(id) + '/deposit', postJSON({outcome}), r => {
     el('confirm-deposit').disabled = false;
     const b = r.body;
     if (r.status === 200 && b.status === 'reserved') {
       finished = b.id;
       if ([...el('inbox-customer').options].some(o => o.value === b.contactId)) el('inbox-customer').value = b.contactId;
-      el('rs-feedback').textContent = '';
       el('reserve-confirm').hidden = false;
-      el('reserve-confirm').innerHTML = '<span class="msg ok">' + icon('i-check') + '<span><b>Reserved: ' + esc(b.id) + ' for ' + esc(b.customer) + '.</b> Deposit: ' + esc(b.deposit) + '. Customer update: ' + esc(b.update) + '. Check the <a href="#customer-inbox">Customer inbox</a> and the <a href="#activity">Activity log</a>.</span></span>';
+      message('reserve-confirm', 'ok', 'Reserved: ' + b.id + ' for ' + b.customer + '.', 'Deposit: ' + b.deposit + '. Customer update: ' + b.update + '.');
     } else if (r.status === 200) {
-      message('rs-feedback', 'wait', b.deposit === 'failed' ? 'Deposit failed. ' + b.id + ' is not reserved.' : 'Deposit still processing. ' + b.id + ' is not reserved yet.', ' The seat is still held. R8 has not decided what should happen next; write down what you observe.');
-    } else if (r.status === 403) message('rs-feedback', 'wait', 'Refused (403).', ' ' + b.error + '. Nothing changed.');
-    else message('rs-feedback', 'wait', 'Not done (' + r.status + ').', ' ' + (b.error || ''));
+      message('deposit-feedback', 'wait', b.deposit === 'failed' ? 'Deposit failed. ' + b.id + ' is not reserved.' : 'Deposit still processing. ' + b.id + ' is not reserved yet.', ' The seat is still held. R8 has not decided what should happen next; write down what you observe.');
+    } else if (r.status === 403) message('deposit-feedback', 'wait', 'Refused (403).', ' ' + b.error + '. Nothing changed.');
+    else message('deposit-feedback', 'wait', 'Not done (' + r.status + ').', ' ' + (b.error || ''));
     raw('rs-raw', r);
     loadEvent();
-  }, () => {el('confirm-deposit').disabled = false; offline('rs-feedback');});
+  }, () => {el('confirm-deposit').disabled = false; offline('deposit-feedback');});
 }
 function undoReservation(id) {
-  el('reserve-confirm').hidden = true; finished = null;
+  clearActionMessage();
   run('undo', '/api/reservations/' + encodeURIComponent(id) + '/undo', {method:'POST'}, r => {
-    if (r.status === 200) message('rs-feedback', 'neutral', 'Undone: ' + id + ' is cancelled and its seat was released.', ' Refund: not decided (R8). No money moves in this practice app.');
-    else if (r.status === 403) message('rs-feedback', 'wait', 'Refused (403).', ' ' + r.body.error + '. Nothing changed.');
-    else message('rs-feedback', 'wait', 'Not done (' + r.status + ').', ' ' + (r.body.error || ''));
+    if (r.status === 200) message('undo-feedback', 'neutral', 'Undone: ' + id + ' is cancelled and its seat was released.', ' Refund: not decided (R8). No money moves in this practice app.');
+    else if (r.status === 403) message('undo-feedback', 'wait', 'Refused (403).', ' ' + r.body.error + '. Nothing changed.');
+    else message('undo-feedback', 'wait', 'Not done (' + r.status + ').', ' ' + (r.body.error || ''));
     raw('rs-raw', r);
     loadEvent();
-  }, () => offline('rs-feedback'));
+  }, () => offline('undo-feedback'));
 }
 function loadInbox() {
   const id = el('inbox-customer').value, opt = el('inbox-customer').selectedOptions[0].textContent, name = opt.split(' (')[0];
@@ -430,9 +464,16 @@ function loadAudit() {
 function describeEvent() {
   let e;
   try {e = JSON.parse(el('event').value) ?? {};} catch {el('event-parsed').innerHTML = '<div class="bad"><dt>Box</dt><dd>Not valid JSON yet. Check the quotes, commas and braces.</dd></div>'; return;}
-  const show = v => v === undefined ? '<i>missing</i>' : esc(JSON.stringify(v));
-  el('event-parsed').innerHTML = '<div><dt>Message ID</dt><dd>' + show(e.messageId) + '</dd></div><div><dt>Accepts messages</dt><dd>' + show(e.consent) + '</dd></div><div><dt>Confidence</dt><dd>' + show(e.confidence) + '</dd></div>' +
-    (e.oauth ? '<div><dt>Login</dt><dd>' + show(e.oauth) + '</dd></div>' : '') + (e.attachment ? '<div><dt>Attachment</dt><dd>' + show(e.attachment) + '</dd></div>' : '');
+  const show = v => {
+    if (v === undefined) return '<i>missing</i>';
+    if (typeof v === 'boolean') return v ? 'Yes (true)' : 'No (false)';
+    return esc(typeof v === 'string' ? v : JSON.stringify(v));
+  };
+  const fields = ['messageId', 'consent', 'confidence'];
+  if (e.oauth) fields.push('oauth');
+  if (e.attachment) fields.push('attachment');
+  el('event-parsed').innerHTML = fields.map(key =>
+    `<div><dt>${TIPS[key][0]}${tip(key)}</dt><dd>${show(e[key])}</dd></div>`).join('');
 }
 el('event').addEventListener('input', describeEvent);
 
@@ -452,7 +493,12 @@ el('list').onclick = () => {
 el('lookup').onsubmit = e => {
   e.preventDefault();
   const id = el('contact').value.trim();
-  if (!id || id === '.' || id === '..') return message('contacts-summary', 'wait', 'Enter a Contact ID.', ' Try A-101 or B-201.');
+  if (!id || id === '.' || id === '..') {
+    pending.delete('contacts');
+    el('contacts-table').hidden = el('contacts-empty').hidden = true;
+    el('contacts').textContent = 'No request yet';
+    return message('contacts-summary', 'wait', 'Enter a Contact ID.', ' Try A-101 or B-201.');
+  }
   el('contacts').textContent = 'Loading…';
   run('contacts', '/api/contacts/' + encodeURIComponent(id), undefined, r => {
     raw('contacts', r);
@@ -465,8 +511,8 @@ el('send').onclick = () => {
   const who = roleName[el('role').value] || el('role').value;
   run('send', '/api/send', undefined, r => {
     raw('send-result', r);
-    if (r.status === 200) message('send-summary', 'ok', 'Allowed (200).', ' The server says a ' + who + ' may send inquiry updates. Nothing was actually sent: this is a simulation.');
-    else message('send-summary', 'wait', 'Refused (403).', ' The server says a ' + who + ' may not send inquiry updates. Nothing was sent.');
+    if (r.status === 200) message('send-summary', 'ok', 'Allowed (200).', ' Your role (' + who + ') can send inquiry updates. No message was sent in this simulation.');
+    else message('send-summary', 'wait', 'Refused (403).', ' Your role (' + who + ') cannot send inquiry updates. Nothing was sent.');
   }, () => {el('send-result').textContent = 'Request failed. Check the local server; no API outcome verified.'; offline('send-summary');});
 };
 el('choose').onclick = () => el('choice').textContent = 'Package selected';
@@ -490,9 +536,9 @@ el('rs-reset').onclick = () => run('reset', '/api/practice/reset', {method:'POST
   clearBookingResults();
   raw('rs-raw', r);
   document.querySelector('[value="received"]').checked = true;
-  message('rs-feedback', 'neutral', 'Lab 04 data cleared for ' + (el('mode').value === 'fixed' ? 'Candidate B' : 'Candidate A') + '.', ' Seats, reservations, customer inbox and activity log are back to the start.');
+  message('reset-feedback', 'neutral', 'Lab 04 data cleared for ' + (el('mode').value === 'fixed' ? 'Candidate B' : 'Candidate A') + '.', ' Seats, reservations, customer inbox and activity log are back to the start.');
   go(views.find(v => !v.hidden).dataset.view);
-}, () => offline('rs-feedback'));
+}, () => offline('reset-feedback'));
 el('inbox-customer').onchange = loadInbox;
 el('inbox-refresh').onclick = loadInbox;
 el('audit-refresh').onclick = loadAudit;
@@ -512,12 +558,12 @@ function describeBuild() {
   }
 }
 function clearBookingResults() {
-  finished = null;
-  el('rs-area').hidden = el('rs-empty').hidden = el('reserve-confirm').hidden = true;
+  clearActionMessage();
+  el('rs-area').hidden = el('rs-empty').hidden = true;
   el('reserve').disabled = el('confirm-deposit').disabled = false;
   el('deposit-panel').disabled = true;
   el('deposit-panel').dataset.target = '';
-  for (const id of ['rs-list','rs-empty','rs-feedback','reserve-confirm','rs-customer','deposit-for','inbox-count','inbox-list','inbox-read','audit-list','rs-raw','event-raw','inbox-raw','audit-raw']) el(id).replaceChildren();
+  for (const id of ['rs-list','rs-empty','rs-customer','deposit-for','inbox-count','inbox-list','inbox-read','audit-list','event-raw','inbox-raw','audit-raw']) el(id).replaceChildren();
 }
 function clearStoredTable() {
   el('events-table').tBodies[0].innerHTML = '<tr class="empty-row"><td colspan="5">Press <b>View stored events</b> to check the latest list.</td></tr>';
@@ -528,6 +574,11 @@ function resetObservations() {
   describeBuild();
   for (const d of document.querySelectorAll('.tech[open], details.tip[open]')) d.open = false;
   el('setup-changed').textContent = '';
+  if (el('event').dataset.tenant !== el('tenant').value) {
+    el('event').dataset.tenant = el('tenant').value;
+    el('event').value = el('event').defaultValue;
+    describeEvent();
+  }
   el('allocation').textContent = 'Not loaded';
   el('alloc-result').dataset.state = 'idle';
   el('allocation-help').innerHTML = 'Press <b>Load allocation</b> to check the record.';
@@ -550,7 +601,7 @@ function resetObservations() {
 }
 for (const id of ['mode', 'tenant', 'role']) el(id).onchange = () => {
   resetObservations();
-  el('setup-changed').textContent = 'Test setup changed. Earlier results were cleared.';
+  el('setup-changed').textContent = 'Earlier results were cleared.';
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {el('setup-changed').textContent = '';}, 3500);
 };
@@ -559,5 +610,4 @@ buildTips();
 renderLabs();
 setIntro(store.get('clab-intro-hidden') !== '1');
 resetObservations();
-describeEvent();
 go(location.hash.slice(1));

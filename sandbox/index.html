@@ -38,27 +38,27 @@
     <div class="brand-row">
       <button id="menu" aria-expanded="false" aria-controls="navigation"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
       <a class="product" href="#start"><svg width="40" height="40" aria-hidden="true"><use href="#i-sun"/></svg>Community Launch</a>
-      <a id="lab-banner" href="#start" hidden><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span id="lab-banner-title"></span><span class="desktop"> · View steps</span></a>
+      <a id="lab-banner" href="#start" title="View lab steps" hidden><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span id="lab-banner-title"></span><span class="desktop"> · View steps</span></a>
     </div>
     <div id="navigation">
-    <nav class="nav" aria-label="Screens">
-      <a href="#start" data-view="start"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Start here</a>
-      <p class="nav-group">Bookings</p>
-      <a href="#reservations" data-view="reservations"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Events</a>
-      <a href="#crm" data-view="crm"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>Allocations</a>
-      <a href="#customer-inbox" data-view="customer-inbox"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Customer inbox</a>
-      <a href="#activity" data-view="activity"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Activity log</a>
-      <p class="nav-group">Customers</p>
-      <a href="#contacts-screen" data-view="contacts-screen"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Contacts</a>
-      <a href="#integration" data-view="integration"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox → CRM</a>
-      <p class="nav-group">Marketing</p>
-      <a href="#showroom" data-view="showroom"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>Launch preview</a>
-    </nav>
-    <footer>
-      <button id="show-intro"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>How to use this app</button>
-      <strong>Practice app</strong>
-      <span id="build-badge"></span>
-    </footer>
+      <nav class="nav" aria-label="Screens">
+        <a href="#start" data-view="start"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Start here</a>
+        <p class="nav-group">Bookings</p>
+        <a href="#reservations" data-view="reservations"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Events</a>
+        <a href="#crm" data-view="crm"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>Allocations</a>
+        <a href="#customer-inbox" data-view="customer-inbox"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Customer inbox</a>
+        <a href="#activity" data-view="activity"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Activity log</a>
+        <p class="nav-group">Customers</p>
+        <a href="#contacts-screen" data-view="contacts-screen"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Contacts</a>
+        <a href="#integration" data-view="integration"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox → CRM</a>
+        <p class="nav-group">Marketing</p>
+        <a href="#showroom" data-view="showroom"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>Launch preview</a>
+      </nav>
+      <footer>
+        <button id="show-intro"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>How to use this app</button>
+        <strong>Practice app</strong>
+        <span id="build-badge"></span>
+      </footer>
     </div>
   </aside>
 
@@ -68,19 +68,19 @@
         <h2 id="setup-title"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>Test setup <span class="tip" data-tip="setup"></span></h2>
         <button id="setup-toggle" aria-controls="setup-fields" aria-expanded="false">Test setup<span id="setup-summary"></span></button>
         <div id="setup-fields" class="setup-fields">
-        <div class="field">
-          <span class="field-label"><label for="mode">Candidate</label><span class="tip" data-tip="candidate"></span></span>
-          <select id="mode"><option value="buggy">Candidate A</option><option value="fixed">Candidate B</option></select>
+          <div class="field">
+            <span class="field-label"><label for="mode">Candidate</label><span class="tip" data-tip="candidate"></span></span>
+            <select id="mode"><option value="buggy">Candidate A</option><option value="fixed">Candidate B</option></select>
+          </div>
+          <div class="field">
+            <span class="field-label"><label for="tenant">Organization</label><span class="tip" data-tip="organization"></span></span>
+            <select id="tenant"><option>Atlas</option><option>Beacon</option></select>
+          </div>
+          <div class="field">
+            <span class="field-label"><label for="role">Training role</label><span class="tip" data-tip="role"></span></span>
+            <select id="role"><option value="staff">Staff</option><option value="concierge">Concierge</option><option value="owner">Owner</option><option value="customer">Customer</option></select>
+          </div>
         </div>
-        <div class="field">
-          <span class="field-label"><label for="tenant">Organization</label><span class="tip" data-tip="organization"></span></span>
-          <select id="tenant"><option>Atlas</option><option>Beacon</option></select>
-        </div>
-        <div class="field">
-          <span class="field-label"><label for="role">Training role</label><span class="tip" data-tip="role"></span></span>
-          <select id="role"><option value="staff">Staff</option><option value="concierge">Concierge</option><option value="owner">Owner</option><option value="customer">Customer</option></select>
-        </div>
-      </div>
       </div>
       <p id="setup-changed" role="status"></p>
     </section>
@@ -93,7 +93,7 @@
     <div>
       <p class="eyebrow">Community Launch · Practice app</p>
       <h1 id="start-title">Start here</h1>
-      <p>Book event seats, look up customers and check their messages. Everything here is fictional.</p>
+      <p>Practice booking seats and helping customers at a fictional event business.</p>
     </div>
   </header>
   <section id="picker" aria-labelledby="labs-title">
@@ -146,6 +146,7 @@
           <select id="rs-customer"></select>
         </div>
         <div class="action"><button class="btn primary" id="reserve">Reserve a seat</button><span class="tip" data-tip="reservation"></span></div>
+        <div id="rs-feedback" role="status"></div>
       </section>
       <fieldset id="deposit-panel" disabled>
         <legend><span class="dot">2</span>Confirm deposit <span class="tip" data-tip="deposit"></span></legend>
@@ -161,16 +162,18 @@
         </div>
       </fieldset>
     </div>
-    <div id="rs-feedback" role="status"></div>
+    <div id="deposit-feedback" role="status"></div>
     <div id="reserve-confirm" class="rs-confirm" hidden></div>
     <div class="follow-up"><h2><span class="dot">3</span>Check the update <span class="tip" data-tip="update"></span></h2>
       <a href="#customer-inbox"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Customer inbox</a>
       <a href="#activity"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Activity log</a>
     </div>
     <h2>Reservations <span id="rs-count"></span> <span class="tip" data-tip="statuses"></span></h2>
+    <div id="undo-feedback" role="status"></div>
     <ul id="rs-list"></ul>
     <p class="note"><b>Not decided yet (R8).</b> What happens to a seat if payment fails or arrives late? What about refunds, cancellations or two requests at once? Whatever this build does is one behavior to observe. It is not the rule.</p>
   </div>
+  <div id="reset-feedback" role="status"></div>
   <details class="tech"><summary>Technical details</summary><pre id="rs-raw"></pre><pre id="event-raw"></pre></details>
 </section>
 
@@ -179,7 +182,7 @@
   <header class="page-head">
     <div>
       <h1 id="crm-title">Allocation dashboard</h1>
-      <p class="lead">An allocation is a seat set aside for a customer. Check the saved status of seat AL-01.</p>
+      <p class="lead">An allocation is a seat set aside for a customer. Check if this one is reserved.</p>
       <details class="info" data-about="crm"></details>
     </div>
   </header>
@@ -283,11 +286,11 @@
     <div class="field">
       <span class="field-label"><label for="event">Synthetic event JSON</label><span class="tip" data-tip="json"></span></span>
       <textarea id="event" spellcheck="false" aria-describedby="event-hint">{
-  "messageId": "healthy-01",
-  "consent": true,
+  "messageId": "m-001",
+  "consent": false,
   "confidence": 0.95
 }</textarea>
-      <p class="hint" id="event-hint">Replace the whole sample with a case from Lab 09.</p>
+      <p class="hint" id="event-hint">Paste a Lab 09 case over this sample.</p>
     </div>
     <div>
       <h2>Incoming email <span class="tip" data-tip="parsed"></span></h2>
