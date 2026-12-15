@@ -4,10 +4,11 @@ import {fileURLToPath} from 'node:url';
 import {contacts, contactDetail, canSend, allocation, ingest} from './domain.mjs';
 import {freshState, eventDetail, reserve, confirmDeposit, undo, inbox, audit} from './reservations.mjs';
 
-// The practice app's page and its two helper files. Nothing else is served from disk.
+// The practice app's page and local assets. Nothing else is served from disk.
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.css': ['app.css', 'text/css; charset=utf-8'],
+  '/festival.svg': ['festival.svg', 'image/svg+xml'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8']
 };
 

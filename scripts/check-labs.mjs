@@ -24,7 +24,8 @@ try {
   const screenOf={load:'crm',list:'contacts-screen',detail:'contacts-screen',send:'contacts-screen',ingest:'integration',events:'integration',choose:'showroom'};
   const open=async view=>{
     if(await page.$eval('#view-'+view,v=>!v.hidden))return;
-    if(await page.$eval('.nav',n=>getComputedStyle(n).display!=='none'))await page.click('.nav a[data-view="'+view+'"]');
+    if (!await page.$eval('.nav', n => n.getClientRects().length > 0)) await page.click('#menu');
+    await page.click('.nav a[data-view="'+view+'"]');
     await page.waitForFunction(v=>!document.getElementById('view-'+v).hidden,{},view);
   };
   const result=async(button,target)=>{
