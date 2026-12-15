@@ -11,7 +11,13 @@ From the repository:
 ```text
 npm start
 ```
-Open http://127.0.0.1:4178 in your browser. The app opens on **Start here**: choose your lab and press the setup button, and it selects the right screen, candidate, organization and role for you. The **Test setup** bar at the top shows what you are testing. Candidate A contains defects; Candidate B is the fixed comparison. Every screen has an **About this screen** box and small **i** buttons that explain each field. Each learner runs a local copy. Restart the server to clear synthetic events and Lab 04 reservations (or press **Start Lab 04 over** on the Events screen). Ctrl+C stops it.
+Open http://127.0.0.1:4178 in your browser. On **Start here**, choose your lab and press **Set up and open**. The app selects the starting screen, candidate, organization and role. For a lab that takes place outside the app, follow the link to its handout.
+
+- **Test setup** shows which version, company and role you are testing. Candidate A contains planted defects. Candidate B is the comparison. Capture your results before changing a setting.
+- On a phone, tap **Menu** to switch screens and **Test setup** to change the settings. Tap the lab number to return to your steps.
+- Open **About this screen** or an **i** button for help. Press Escape to close it. Expand **Technical details** to inspect a reply from the local server.
+
+Each learner runs a local copy. Ctrl+C stops the server. Restart it to clear synthetic events and Lab 04 reservations. To reset just Lab 04 for the current candidate, press **Start Lab 04 over** on Events.
 
 Run fixture checks:
 ```text
